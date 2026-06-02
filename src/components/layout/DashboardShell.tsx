@@ -1,0 +1,68 @@
+import { AnimatePresence, motion } from "framer-motion";
+import type { ReactNode } from "react";
+import { useState } from "react";
+import { Sidebar, type PageId } from "./Sidebar";
+import { Header } from "./Header";
+import { usePreferences } from "../../hooks/usePreferences";
+import type { DataSourceType } from "../../types/survey";
+
+interface DashboardShellProps {
+  activePage: PageId;
+  onChangePage: (page: PageId) => void;
+  sourceName?: string;
+  sourceType?: DataSourceType;
+  totalRows: number;
+  dataBusy: boolean;
+  onUploadFile: (file: File) => void;
+  onResetExample: () => void;
+  children: ReactNode;
+}
+
+export function DashboardShell({
+  activePage,
+  onChangePage,
+  sourceName,
+  sourceType,
+  totalRows,
+  dataBusy,
+  onUploadFile,
+  onResetExample,
+  children,
+}: DashboardShellProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { preferences } = usePreferences();
+  const transition = preferences.animations ? { duration: 0.24 } : { duration: 0 };
+
+  return (
+    <div className="app-shell min-h-screen text-slate-900 dark:text-slate-100">
+      {menuOpen ? <button className="fixed inset-0 z-30 bg-slate-950/30 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Cerrar menú" /> : null}
+      <div className="flex">
+        <Sidebar activePage={activePage} onChangePage={onChangePage} open={menuOpen} onClose={() => setMenuOpen(false)} totalRows={totalRows} sourceType={sourceType} />
+        <main className="min-w-0 flex-1">
+          <Header
+            activePage={activePage}
+            sourceName={sourceName}
+            sourceType={sourceType}
+            totalRows={totalRows}
+            dataBusy={dataBusy}
+            onUploadFile={onUploadFile}
+            onResetExample={onResetExample}
+            onOpenMenu={() => setMenuOpen(true)}
+          />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activePage}
+              initial={{ opacity: 0, y: preferences.animations ? 10 : 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: preferences.animations ? -8 : 0 }}
+              transition={transition}
+              className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${preferences.density === "compact" ? "space-y-4" : "space-y-6"}`}
+            >
+              {children}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
+    </div>
+  );
+}
