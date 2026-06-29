@@ -4,7 +4,7 @@ import { loadSurveyWorkbookFromFile, loadSurveyWorkbookFromUrl, parseSurveyWorkb
 import { mean } from "../lib/stats";
 import { buildFrequencyTable, dominantCategory } from "../lib/frequencies";
 
-const UPLOADED_WORKBOOK_KEY = "openbikir-uploaded-workbook";
+const UPLOADED_WORKBOOK_KEY = "sofia-stats-uploaded-workbook";
 const EXCEL_EXTENSIONS = /\.(xlsx|xls)$/i;
 
 interface StoredWorkbook {

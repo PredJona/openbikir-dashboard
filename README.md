@@ -1,4 +1,4 @@
-# OpenBiKir Dashboard
+# Sofia Stats Dashboard
 
 Aplicación web para el proyecto **Análisis estadístico de factores académicos y hábitos de vida en estudiantes de Ingeniería en Sistemas**.
 
@@ -80,7 +80,7 @@ src/
 - Frecuencias absoluta, relativa, porcentual y acumuladas
 - Regresión lineal simple, Pearson, R² y Durbin-Watson
 
-## Capturas sugeridas
+## Capturas sugeridas (buscar en presentación o generar desde la app)
 
 - Dashboard principal con KPI y gráficas
 - Tabla de respuestas con filtros activos

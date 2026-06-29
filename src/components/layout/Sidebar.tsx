@@ -53,7 +53,7 @@ export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, so
           <BarChart3 className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-sm font-bold text-slate-950 dark:text-white">OpenBiKir</p>
+          <p className="text-sm font-bold text-slate-950 dark:text-white">Sofia Stats</p>
         </div>
       </div>
 

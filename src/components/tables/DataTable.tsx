@@ -45,7 +45,7 @@ function downloadCsv(rows: SurveyResponse[]) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "openbikir-respuestas.csv";
+  anchor.download = "sofia-stats-respuestas.csv";
   anchor.click();
   URL.revokeObjectURL(url);
 }

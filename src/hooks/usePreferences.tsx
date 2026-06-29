@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { UserPreferences } from "../types/survey";
 import { DEFAULT_ACCENT, applyAccentVariables } from "../lib/theme";
 
-const STORAGE_KEY = "openbikir-preferences";
+const STORAGE_KEY = "sofia-stats-preferences";
 const LEGACY_STORAGE_KEYS = ["sofia-stats-preferences"];
 
 const DEFAULT_PREFERENCES: UserPreferences = {
