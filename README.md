@@ -1,10 +1,46 @@
-# Sofia Stats Dashboard
+# StackDev Stats Dashboard
 
-Aplicación web para el proyecto **Análisis estadístico de factores académicos y hábitos de vida en estudiantes de Ingeniería en Sistemas**.
+Aplicación React/Vite/TypeScript para sustentar un proyecto semestral de Estadística Aplicada con datos del **Stack Overflow Developer Survey 2024**.
 
-## Objetivo estadístico
+## Fuente de datos
 
-La app carga la encuesta real incluida en `public/data/OpenBiKir/openbikir-encuesta.xlsx`, permite subir un Excel compatible desde la interfaz, normaliza sus columnas, recalcula tablas de frecuencia, medidas descriptivas, gráficas, correlación y regresión. No usa datos inventados ni gráficas estáticas.
+El workbook oficial está en:
+
+```text
+public/data/stackoverflow/Excel datos de semestral esatdistik.xlsx
+```
+
+La app trata ese Excel como fuente oficial y separa tres alcances:
+
+- `sample_500`: cálculos reproducibles desde `Muestra_limpia_500`, la única hoja con filas individuales.
+- `official_aggregate`: resultados oficiales calculados en el Excel sobre 65,437 respuestas.
+- `validated_reference`: resultados usados para validar o contrastar, como probabilidades recalculadas.
+
+El Excel no contiene las 65,437 filas crudas; por eso la app no afirma recalcular todo el dataset completo.
+
+## Hojas usadas
+
+- `Portada`: metadata y notas metodológicas.
+- `Diccionario`: variables, escalas y procedencia.
+- `Conteos_base`: conteos oficiales.
+- `Frecuencias`: frecuencias oficiales.
+- `Descriptiva`: descriptivos oficiales.
+- `Grupos_salario`: comparaciones salariales oficiales.
+- `Satisfaccion`: comparaciones de satisfacción.
+- `Correl_Regresion`: matriz de correlación y regresión oficial.
+- `Probabilidades`: probabilidades de referencia.
+- `Datos_graficas`: datos agregados para visualización.
+- `Muestra_limpia_500`: muestra limpia fila por fila.
+
+## Cálculos implementados
+
+- Frecuencias absolutas, relativas, porcentajes y acumuladas.
+- Media, mediana, moda, cuartiles, P90, P99, rango, varianza, desviación estándar, CV, sesgo, curtosis, IQR, outliers 1.5 IQR y Gini.
+- Comparaciones salariales por modalidad, IA, país e industria.
+- Regresión lineal simple salario-experiencia con Pearson, R², residuos, histograma de residuos y Durbin-Watson.
+- Probabilidades simples, conjuntas y condicionales recalculadas como `Numerador / Denominador`.
+
+La columna `Probabilidad Excel` del workbook se ignora porque contiene fórmulas incorrectas fuera del rango válido `[0,1]`.
 
 ## Tecnologías
 
@@ -17,85 +53,15 @@ La app carga la encuesta real incluida en `public/data/OpenBiKir/openbikir-encue
 - lucide-react
 - Vitest
 
-## Cómo instalar
+## Comandos
 
 ```bash
 npm install
-```
-
-## Cómo ejecutar
-
-```bash
 npm run dev
-```
-
-## Comandos útiles
-
-```bash
-npm run build
 npm run test
-npm run preview
+npm run build
 ```
-
-## Archivos Excel
-
-Los archivos originales del ZIP están en:
-
-```text
-public/data/OpenBiKir/
-```
-
-La aplicación lee el archivo de respuestas en el navegador. Si una columna requerida falta, muestra un error claro. Si aparece un dato inválido, por ejemplo una edad no numérica, lo conserva en tabla pero lo excluye de cálculos numéricos. El último Excel subido se conserva localmente para la siguiente visita y puede restablecerse al ejemplo base.
-
-## Estructura
-
-```text
-src/
-  components/
-    cards/
-    charts/
-    layout/
-    settings/
-    tables/
-  hooks/
-  lib/
-    excelLoader.ts
-    stats.ts
-    frequencies.ts
-    regression.ts
-    chartHelpers.ts
-    encodings.ts
-    interpretations.ts
-  pages/
-  tests/
-  types/
-```
-
-## Fórmulas implementadas
-
-- Media aritmética, ponderada, geométrica y armónica
-- Mediana, moda, cuartiles, deciles y percentiles
-- Rango, varianza muestral, desviación estándar y coeficiente de variación
-- Sesgo, curtosis y coeficiente de Gini exploratorio
-- Frecuencias absoluta, relativa, porcentual y acumuladas
-- Regresión lineal simple, Pearson, R² y Durbin-Watson
-
-## Capturas sugeridas (buscar en presentación o generar desde la app)
-
-- Dashboard principal con KPI y gráficas
-- Tabla de respuestas con filtros activos
-- Frecuencias de horas de sueño o uso de IA
-- Medidas descriptivas de índice académico
-- Regresión de horas de estudio vs índice académico
-- Checklist de ficha técnica
 
 ## Limitaciones
 
-La muestra tiene 45 respuestas, por lo que las conclusiones deben presentarse como exploratorias. Varias variables son ordinales y se calculan mediante marcas de clase o codificaciones aproximadas, lo cual se explica en la app.
-
-## Mejoras futuras
-
-- Exportar reportes PDF
-- Añadir intervalos de confianza
-- Comparar resultados contra los libros de Excel pretrabajados
-- Exportar el Excel normalizado además del CSV
+La muestra fila por fila tiene 500 registros y pocos salarios válidos. Las conclusiones deben presentarse como descriptivas y exploratorias, no causales. Los agregados oficiales se muestran como resultados del workbook, no como datos crudos.

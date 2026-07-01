@@ -1,4 +1,4 @@
-import type { RegressionPoint, RegressionResult } from "../types/survey";
+import type { RegressionPoint, RegressionResult } from "../types/developer";
 import { kurtosis, mean, skewness, variance } from "./stats";
 
 export function pearsonCorrelation(points: RegressionPoint[]): number {
@@ -63,6 +63,7 @@ export function linearRegression(points: RegressionPoint[]): RegressionResult {
           ? "La dispersión debe revisarse visualmente en residuos vs ajustados; la muestra es reducida."
           : "No hay suficientes residuos para evaluar homocedasticidad.",
     },
+    sampleSize: points.length,
   };
 }
 

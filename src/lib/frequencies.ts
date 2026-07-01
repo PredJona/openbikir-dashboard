@@ -1,4 +1,4 @@
-import type { FrequencyRow } from "../types/survey";
+import type { FrequencyRow } from "../types/developer";
 
 export function buildFrequencyTable(values: string[], preferredOrder?: string[]): FrequencyRow[] {
   const clean = values.map((value) => value.trim()).filter(Boolean);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { correlationStrength, durbinWatson, linearRegression, pearsonCorrelation } from "../lib/regression";
-import type { RegressionPoint } from "../types/survey";
+import type { RegressionPoint } from "../types/developer";
 
 const perfectCorrelation: RegressionPoint[] = [
   { x: 1, y: 2, label: "A" },
@@ -42,6 +42,7 @@ describe("linearRegression", () => {
     expect(result.slope).toBeCloseTo(2, 6);
     expect(result.intercept).toBeCloseTo(0, 6);
     expect(result.rSquared).toBeCloseTo(1, 6);
+    expect(result.sampleSize).toBe(4);
   });
 
   it("generates correct equation string", () => {

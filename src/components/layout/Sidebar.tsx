@@ -1,23 +1,25 @@
 import {
   BarChart3,
+  BadgeDollarSign,
   ClipboardCheck,
   Database,
   FileSpreadsheet,
   Home,
   LineChart,
-  PieChart,
+  Percent,
   Settings,
   Sigma,
 } from "lucide-react";
-import type { DataSourceType } from "../../types/survey";
+import type { DataSourceType } from "../../types/developer";
 
 export type PageId =
   | "dashboard"
   | "data"
   | "frequencies"
-  | "charts"
   | "descriptive"
+  | "salary"
   | "regression"
+  | "probabilities"
   | "technical"
   | "settings";
 
@@ -25,9 +27,10 @@ export const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: Home },
   { id: "data", label: "Base de datos", icon: Database },
   { id: "frequencies", label: "Frecuencias", icon: FileSpreadsheet },
-  { id: "charts", label: "Gráficas", icon: PieChart },
   { id: "descriptive", label: "Medidas descriptivas", icon: Sigma },
+  { id: "salary", label: "Comparaciones salariales", icon: BadgeDollarSign },
   { id: "regression", label: "Regresión y correlación", icon: LineChart },
+  { id: "probabilities", label: "Probabilidades", icon: Percent },
   { id: "technical", label: "Ficha técnica", icon: ClipboardCheck },
   { id: "settings", label: "Configuración", icon: Settings },
 ] satisfies Array<{ id: PageId; label: string; icon: typeof BarChart3 }>;
@@ -41,7 +44,7 @@ interface SidebarProps {
   sourceType?: DataSourceType;
 }
 
-export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, sourceType = "example" }: SidebarProps) {
+export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, sourceType = "official" }: SidebarProps) {
   return (
     <aside
       className={`fixed inset-y-0 left-0 z-40 w-72 border-r border-white/70 bg-white/90 px-4 py-5 shadow-soft backdrop-blur-xl transition dark:border-slate-700 dark:bg-ink-900/95 lg:sticky lg:top-0 lg:block lg:h-screen lg:translate-x-0 ${
@@ -53,7 +56,8 @@ export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, so
           <BarChart3 className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-sm font-bold text-slate-950 dark:text-white">Sofia Stats</p>
+          <p className="text-sm font-bold text-slate-950 dark:text-white">StackDev Stats</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Dashboard TIC</p>
         </div>
       </div>
 
@@ -85,7 +89,7 @@ export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, so
       <div className="absolute bottom-5 left-4 right-4 rounded-2xl border accent-border accent-soft p-4 text-sm dark:border-slate-700 dark:bg-slate-800">
         <p className="font-semibold accent-text">Datos activos</p>
         <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
-          {totalRows} respuestas {sourceType === "uploaded" ? "del Excel cargado" : "del Excel base"}.
+          {totalRows} filas de muestra · {sourceType === "uploaded" ? "workbook cargado" : "workbook oficial"}.
         </p>
       </div>
     </aside>

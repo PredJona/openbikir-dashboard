@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { UserPreferences } from "../types/survey";
+import type { UserPreferences } from "../types/developer";
 import { DEFAULT_ACCENT, applyAccentVariables } from "../lib/theme";
 
-const STORAGE_KEY = "sofia-stats-preferences";
+const STORAGE_KEY = "stackdev-stats-preferences";
 const LEGACY_STORAGE_KEYS = ["sofia-stats-preferences"];
 
 const DEFAULT_PREFERENCES: UserPreferences = {

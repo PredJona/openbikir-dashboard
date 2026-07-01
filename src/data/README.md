@@ -1,5 +1,9 @@
-# Datos
+# Datos StackDev
 
-Los archivos originales del proyecto se sirven desde `public/data/OpenBiKir/`.
+El workbook oficial se sirve desde:
 
-La aplicación lee `openbikir-encuesta.xlsx` (base de respuestas reales) o el Excel subido por el usuario en el navegador con `xlsx`, valida columnas esperadas y recalcula las métricas desde las respuestas crudas. Los otros archivos (Medidas Descriptivas.xlsx, Recolección y Organización de Datos.xlsx, etc.) se conservan como evidencia del proyecto.
+```text
+public/data/stackoverflow/Excel datos de semestral esatdistik.xlsx
+```
+
+La aplicación lee `Muestra_limpia_500` como datos fila por fila y carga el resto de hojas como agregados oficiales o referencias de validación. No se inventan filas ni se trata el total de 65,437 respuestas como si estuviera disponible a nivel crudo.

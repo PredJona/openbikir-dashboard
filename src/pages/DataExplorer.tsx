@@ -1,10 +1,21 @@
 import { AlertTriangle } from "lucide-react";
-import type { SurveyResponse } from "../types/survey";
+import type { DeveloperResponse } from "../types/developer";
 import { DataTable } from "../components/tables/DataTable";
 
-export function DataExplorer({ rows, warnings }: { rows: SurveyResponse[]; warnings: string[] }) {
+export function DataExplorer({ rows, warnings }: { rows: DeveloperResponse[]; warnings: string[] }) {
   return (
     <>
+      <section className="app-card p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold text-slate-950 dark:text-white">Base de datos normalizada</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              Scope: <strong>sample_500</strong>. Esta es la única hoja con registros fila por fila; los faltantes se mantienen para no alterar la muestra.
+            </p>
+          </div>
+          <span className="accent-pill">{rows.length} filas</span>
+        </div>
+      </section>
       {warnings.length ? (
         <section className="app-card border-amber-200 bg-amber-50 p-5 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
           <div className="flex gap-3">

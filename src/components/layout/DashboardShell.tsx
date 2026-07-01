@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Sidebar, type PageId } from "./Sidebar";
 import { Header } from "./Header";
 import { usePreferences } from "../../hooks/usePreferences";
-import type { DataSourceType } from "../../types/survey";
+import type { DataSourceType } from "../../types/developer";
 
 interface DashboardShellProps {
   activePage: PageId;
@@ -14,7 +14,7 @@ interface DashboardShellProps {
   totalRows: number;
   dataBusy: boolean;
   onUploadFile: (file: File) => void;
-  onResetExample: () => void;
+  onResetOfficial: () => void;
   children: ReactNode;
 }
 
@@ -26,7 +26,7 @@ export function DashboardShell({
   totalRows,
   dataBusy,
   onUploadFile,
-  onResetExample,
+  onResetOfficial,
   children,
 }: DashboardShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,7 +46,7 @@ export function DashboardShell({
             totalRows={totalRows}
             dataBusy={dataBusy}
             onUploadFile={onUploadFile}
-            onResetExample={onResetExample}
+            onResetOfficial={onResetOfficial}
             onOpenMenu={() => setMenuOpen(true)}
           />
           <AnimatePresence mode="wait">

@@ -1,17 +1,19 @@
 import { useMemo, useState } from "react";
-import type { SurveyResponse, SurveyVariableId } from "../types/survey";
+import type { DeveloperResponse, DeveloperVariableId, OfficialWorkbookData } from "../types/developer";
 import { FrequencyTable } from "../components/tables/FrequencyTable";
 import { BarChartCard } from "../components/charts/BarChartCard";
-import { VARIABLES, VARIABLE_BY_ID, getVariableValue } from "../lib/encodings";
+import { VARIABLES, VARIABLE_BY_ID, getVariableValue } from "../lib/developerVariables";
 import { buildFrequencyTable, dominantCategory, frequencyInterpretation } from "../lib/frequencies";
+import { frequencySummary } from "../lib/insights";
 
-export function FrequencyAnalysis({ rows }: { rows: SurveyResponse[] }) {
-  const [variableId, setVariableId] = useState<SurveyVariableId>("sleepHours");
+export function FrequencyAnalysis({ rows, official }: { rows: DeveloperResponse[]; official: OfficialWorkbookData }) {
+  const [variableId, setVariableId] = useState<DeveloperVariableId>("remoteWork");
   const variable = VARIABLE_BY_ID[variableId];
   const tableRows = useMemo(
     () => buildFrequencyTable(rows.map((row) => getVariableValue(row, variableId)), variable.order),
     [rows, variable.order, variableId],
   );
+  const officialRows = official.frequencies.find((section) => section.variable === variable.sourceColumn)?.rows ?? [];
   const dominant = dominantCategory(tableRows);
   const least = [...tableRows].sort((a, b) => a.absolute - b.absolute)[0];
 
@@ -21,14 +23,14 @@ export function FrequencyAnalysis({ rows }: { rows: SurveyResponse[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Tablas de frecuencia</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Selecciona una variable para recalcular frecuencias desde la base cruda.</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Muestra recalculada desde 500 filas y agregado oficial cuando existe en el workbook.</p>
           </div>
-          <select className="control" value={variableId} onChange={(event) => setVariableId(event.target.value as SurveyVariableId)}>
+          <select className="control" value={variableId} onChange={(event) => setVariableId(event.target.value as DeveloperVariableId)}>
             {VARIABLES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Total</p><p className="mt-1 text-xl font-bold">{rows.length}</p></div>
+          <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Scope</p><p className="mt-1 text-xl font-bold">sample_500</p></div>
           <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Mayor frecuencia</p><p className="mt-1 text-xl font-bold">{dominant?.category ?? "N/A"}</p></div>
           <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Menor frecuencia</p><p className="mt-1 text-xl font-bold">{least?.category ?? "N/A"}</p></div>
           <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Tipo</p><p className="mt-1 text-xl font-bold capitalize">{variable.kind}</p></div>
@@ -37,10 +39,33 @@ export function FrequencyAnalysis({ rows }: { rows: SurveyResponse[] }) {
       </section>
       <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
         <section className="app-card p-5">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h3 className="font-bold text-slate-950 dark:text-white">Frecuencia recalculada</h3>
+            <span className="accent-pill">sample_500</span>
+          </div>
           <FrequencyTable rows={tableRows} />
         </section>
         <BarChartCard title={`Frecuencia: ${variable.shortLabel}`} data={tableRows.map((row) => ({ name: row.category, value: row.absolute }))} />
       </div>
+      {officialRows.length ? (
+        <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+          <section className="app-card p-5">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <div>
+                <h3 className="font-bold text-slate-950 dark:text-white">Frecuencia oficial agregada</h3>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{frequencySummary(officialRows)}</p>
+              </div>
+              <span className="accent-pill">official_aggregate</span>
+            </div>
+            <FrequencyTable rows={officialRows} />
+          </section>
+          <BarChartCard title={`Agregado oficial: ${variable.shortLabel}`} data={officialRows.map((row) => ({ name: row.category, value: row.absolute }))} />
+        </div>
+      ) : (
+        <section className="app-card p-5 text-sm text-slate-600 dark:text-slate-300">
+          No existe tabla agregada oficial para esta variable en la hoja Frecuencias. Se muestra solo el cálculo reproducible desde la muestra.
+        </section>
+      )}
     </>
   );
 }

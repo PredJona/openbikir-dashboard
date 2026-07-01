@@ -1,31 +1,28 @@
 import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
-import type { NumericField, SurveyResponse } from "../types/survey";
+import { Activity, FunctionSquare, Percent, TrendingUp } from "lucide-react";
+import type { DeveloperResponse, OfficialWorkbookData } from "../types/developer";
 import { StatCard } from "../components/cards/StatCard";
 import { ScatterRegressionCard } from "../components/charts/ScatterRegressionCard";
 import { ChartCard } from "../components/charts/ChartCard";
 import { ResponsiveChart } from "../components/charts/ResponsiveChart";
-import { NUMERIC_LABELS } from "../lib/encodings";
 import { histogramBins, regressionPoints } from "../lib/chartHelpers";
 import { linearRegression } from "../lib/regression";
-import { Activity, FunctionSquare, Percent, TrendingUp } from "lucide-react";
 
-const PAIRS: Array<{ label: string; x: NumericField; y: NumericField }> = [
-  { label: "Horas de sueño vs índice académico", x: "sleepHoursValue", y: "academicIndexValue" },
-  { label: "Horas de estudio vs índice académico", x: "studyHoursValue", y: "academicIndexValue" },
-  { label: "Consumo de cafeína vs índice académico", x: "caffeineValue", y: "academicIndexValue" },
-  { label: "Uso de IA vs índice académico", x: "aiFrequencyValue", y: "academicIndexValue" },
-  { label: "Horas de sueño vs rendimiento académico", x: "sleepHoursValue", y: "academicPerformanceValue" },
-];
+const PAIRS = [
+  { label: "Salario anual vs experiencia profesional", x: "yearsCodeProNum", y: "convertedCompYearly" },
+  { label: "Satisfacción laboral vs experiencia profesional", x: "yearsCodeProNum", y: "jobSat" },
+] as const;
 
-export function RegressionCorrelation({ rows }: { rows: SurveyResponse[] }) {
+export function RegressionCorrelation({ rows, official }: { rows: DeveloperResponse[]; official: OfficialWorkbookData }) {
   const [pairIndex, setPairIndex] = useState(0);
   const pair = PAIRS[pairIndex];
   const result = useMemo(() => {
     const points = regressionPoints(rows, pair.x, pair.y);
-    return points.length >= 2 ? linearRegression(points) : null;
+    return points.length >= 2 ? { ...linearRegression(points), scope: "sample_500" as const } : null;
   }, [pair, rows]);
   const residualBins = result ? histogramBins(result.diagnostics.residuals.map((item) => item.residual), 6) : [];
+  const officialRegression = official.regressionSummary;
 
   return (
     <>
@@ -33,7 +30,7 @@ export function RegressionCorrelation({ rows }: { rows: SurveyResponse[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Regresión y correlación</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Modelo lineal simple con lectura exploratoria por tamaño de muestra.</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Modelo lineal simple; lectura exploratoria y no causal.</p>
           </div>
           <select className="control" value={pairIndex} onChange={(event) => setPairIndex(Number(event.target.value))}>
             {PAIRS.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
@@ -41,14 +38,25 @@ export function RegressionCorrelation({ rows }: { rows: SurveyResponse[] }) {
         </div>
       </section>
 
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard title="Modelo oficial" value={officialRegression.equation} detail={`n = ${officialRegression.n.toLocaleString("es-PA")}; official_aggregate.`} icon={FunctionSquare} />
+        <StatCard title="Pendiente oficial" value={officialRegression.slope.toFixed(2)} detail="USD por año adicional de experiencia." icon={TrendingUp} />
+        <StatCard title="Pearson oficial" value={officialRegression.pearson.toFixed(3)} detail="Correlación salario-experiencia." icon={Activity} />
+        <StatCard title="R² oficial" value={`${(officialRegression.rSquared * 100).toFixed(1)}%`} detail="Modelo lineal oficial del workbook." icon={Percent} />
+      </section>
+
       {result ? (
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard title="Ecuación" value={result.equation} detail={`${NUMERIC_LABELS[pair.x]} predice ${NUMERIC_LABELS[pair.y]}.`} icon={FunctionSquare} />
-          <StatCard title="Pendiente" value={result.slope.toFixed(3)} detail="Cambio estimado en Y por unidad de X." icon={TrendingUp} />
-          <StatCard title="Pearson" value={result.pearson.toFixed(3)} detail={`Relación ${result.strength}.`} icon={Activity} />
-          <StatCard title="R²" value={`${(result.rSquared * 100).toFixed(1)}%`} detail="Variación explicada por el modelo." icon={Percent} />
+          <StatCard title="Ecuación muestra" value={result.equation} detail={`n = ${result.sampleSize}; scope sample_500.`} icon={FunctionSquare} />
+          <StatCard title="Pendiente muestra" value={result.slope.toFixed(3)} detail="Cambio estimado en Y por unidad de X." icon={TrendingUp} />
+          <StatCard title="Pearson muestra" value={result.pearson.toFixed(3)} detail={`Relación ${result.strength}.`} icon={Activity} />
+          <StatCard title="R² muestra" value={`${(result.rSquared * 100).toFixed(1)}%`} detail="Variación explicada por el modelo." icon={Percent} />
         </section>
-      ) : null}
+      ) : (
+        <section className="app-card p-5 text-sm text-slate-600 dark:text-slate-300">
+          No hay suficientes pares válidos en la muestra para recalcular este modelo.
+        </section>
+      )}
 
       <ScatterRegressionCard title={pair.label} result={result} />
 
@@ -79,6 +87,9 @@ export function RegressionCorrelation({ rows }: { rows: SurveyResponse[] }) {
           <section className="app-card p-5 xl:col-span-2">
             <h3 className="text-base font-bold text-slate-950 dark:text-white">Conclusión automática</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{result.conclusion}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              Referencia oficial: {officialRegression.equation}; r = {officialRegression.pearson.toFixed(3)}, R² = {officialRegression.rSquared.toFixed(3)}. La diferencia entre muestra y oficial es esperable porque la app no tiene las 65,437 filas crudas.
+            </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900">Durbin-Watson: <strong>{result.diagnostics.durbinWatson?.toFixed(3) ?? "N/A"}</strong></div>
               <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900">Sesgo residuos: <strong>{result.diagnostics.residualSkewness?.toFixed(3) ?? "N/A"}</strong></div>

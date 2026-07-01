@@ -4,52 +4,58 @@ import type { ReactElement } from "react";
 import { DashboardShell } from "./components/layout/DashboardShell";
 import type { PageId } from "./components/layout/Sidebar";
 import { PreferencesProvider } from "./hooks/usePreferences";
-import { useSurveyData } from "./hooks/useSurveyData";
-import { Charts } from "./pages/Charts";
+import { useWorkbookData } from "./hooks/useWorkbookData";
 import { Dashboard } from "./pages/Dashboard";
 import { DataExplorer } from "./pages/DataExplorer";
 import { DescriptiveStats } from "./pages/DescriptiveStats";
 import { FrequencyAnalysis } from "./pages/FrequencyAnalysis";
+import { ProbabilityAnalysis } from "./pages/ProbabilityAnalysis";
 import { RegressionCorrelation } from "./pages/RegressionCorrelation";
+import { SalaryComparisons } from "./pages/SalaryComparisons";
 import { SettingsPage } from "./pages/Settings";
 import { TechnicalSheet } from "./pages/TechnicalSheet";
 
 function AppContent() {
   const [activePage, setActivePage] = useState<PageId>("dashboard");
-  const survey = useSurveyData();
+  const data = useWorkbookData();
 
-  if (survey.loading) {
+  if (data.loading) {
     return (
       <div className="app-shell grid min-h-screen place-items-center text-slate-900 dark:text-white">
         <div className="app-card max-w-sm p-6 text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin accent-text" />
-          <h1 className="mt-4 text-lg font-bold">Cargando datos reales</h1>
-          <p className="mt-2 text-sm text-slate-500">Leyendo el Excel de respuestas incluido en el ZIP.</p>
+          <h1 className="mt-4 text-lg font-bold">Cargando workbook oficial</h1>
+          <p className="mt-2 text-sm text-slate-500">Leyendo muestra, agregados, probabilidades y regresión desde Excel.</p>
         </div>
       </div>
     );
   }
 
-  if (survey.error && !survey.rows.length) {
+  if (data.error && !data.rows.length) {
     return (
       <div className="app-shell grid min-h-screen place-items-center px-4 text-slate-900 dark:text-white">
         <div className="app-card max-w-lg border-amber-200 p-6">
           <AlertTriangle className="h-8 w-8 text-amber-600" />
-          <h1 className="mt-4 text-lg font-bold">No se pudo cargar la encuesta</h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{survey.error}</p>
+          <h1 className="mt-4 text-lg font-bold">No se pudo cargar el workbook</h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{data.error}</p>
         </div>
       </div>
     );
   }
 
+  if (!data.workbook || !data.summary || !data.official) {
+    return null;
+  }
+
   const pages: Record<PageId, ReactElement> = {
-    dashboard: <Dashboard rows={survey.rows} summary={survey.summary} warnings={survey.warnings} />,
-    data: <DataExplorer rows={survey.rows} warnings={survey.warnings} />,
-    frequencies: <FrequencyAnalysis rows={survey.rows} />,
-    charts: <Charts rows={survey.rows} />,
-    descriptive: <DescriptiveStats rows={survey.rows} />,
-    regression: <RegressionCorrelation rows={survey.rows} />,
-    technical: <TechnicalSheet onNavigate={setActivePage} totalRows={survey.rows.length} sourceName={survey.source?.sourceName} sourceType={survey.source?.sourceType} />,
+    dashboard: <Dashboard workbook={data.workbook} summary={data.summary} warnings={data.warnings} />,
+    data: <DataExplorer rows={data.rows} warnings={data.warnings} />,
+    frequencies: <FrequencyAnalysis rows={data.rows} official={data.official} />,
+    descriptive: <DescriptiveStats rows={data.rows} official={data.official} />,
+    salary: <SalaryComparisons rows={data.rows} official={data.official} />,
+    regression: <RegressionCorrelation rows={data.rows} official={data.official} />,
+    probabilities: <ProbabilityAnalysis official={data.official} />,
+    technical: <TechnicalSheet onNavigate={setActivePage} totalRows={data.rows.length} sourceName={data.source?.sourceName} sourceType={data.source?.sourceType} official={data.official} />,
     settings: <SettingsPage />,
   };
 
@@ -57,16 +63,16 @@ function AppContent() {
     <DashboardShell
       activePage={activePage}
       onChangePage={setActivePage}
-      sourceName={survey.source?.sourceName}
-      sourceType={survey.source?.sourceType}
-      totalRows={survey.rows.length}
-      dataBusy={survey.uploading}
-      onUploadFile={survey.loadUploadedFile}
-      onResetExample={survey.resetToExample}
+      sourceName={data.source?.sourceName}
+      sourceType={data.source?.sourceType}
+      totalRows={data.rows.length}
+      dataBusy={data.uploading}
+      onUploadFile={data.loadUploadedFile}
+      onResetOfficial={data.resetToOfficial}
     >
-      {survey.error ? (
+      {data.error ? (
         <section className="app-card border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
-          {survey.error}
+          {data.error}
         </section>
       ) : null}
       {pages[activePage]}

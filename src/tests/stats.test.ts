@@ -16,6 +16,7 @@ import {
   sum,
   variance,
   weightedMean,
+  descriptiveSummary,
 } from "../lib/stats";
 
 describe("sum", () => {
@@ -124,6 +125,16 @@ describe("quantile", () => {
   it("returns null for out-of-range q", () => {
     expect(quantile([1], -0.1)).toBeNull();
     expect(quantile([1], 1.1)).toBeNull();
+  });
+});
+
+describe("descriptiveSummary", () => {
+  it("calculates p90, p99, IQR, and outliers", () => {
+    const summary = descriptiveSummary([1, 2, 3, 4, 5, 100]);
+    expect(summary.p90).toBeCloseTo(52.5, 2);
+    expect(summary.p99).toBeCloseTo(95.25, 2);
+    expect(summary.iqr).toBeCloseTo(2.5, 2);
+    expect(summary.outlierCount).toBe(1);
   });
 });
 

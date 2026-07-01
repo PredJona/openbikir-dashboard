@@ -1,5 +1,4 @@
-import type { DescriptiveMeasure } from "../types/survey";
-import type { VariableDefinition } from "../types/survey";
+import type { DescriptiveMeasure, DescriptiveSummary, VariableDefinition } from "../types/developer";
 import { buildFrequencyTable } from "./frequencies";
 
 export function finiteNumbers(values: Array<number | null | undefined>): number[] {
@@ -110,6 +109,43 @@ export function formatNumber(value: number | null, digits = 2): string {
   return new Intl.NumberFormat("es-PA", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value);
 }
 
+export function descriptiveSummary(values: number[]): DescriptiveSummary {
+  const clean = finiteNumbers(values);
+  const q1 = quantile(clean, 0.25);
+  const q2 = quantile(clean, 0.5);
+  const q3 = quantile(clean, 0.75);
+  const iqr = q1 === null || q3 === null ? null : q3 - q1;
+  const lowerFence = iqr === null || q1 === null ? null : q1 - 1.5 * iqr;
+  const upperFence = iqr === null || q3 === null ? null : q3 + 1.5 * iqr;
+  const modes = mode(clean);
+
+  return {
+    n: clean.length,
+    mean: mean(clean),
+    median: median(clean),
+    mode: modes[0] ?? null,
+    min: clean.length ? Math.min(...clean) : null,
+    q1,
+    q2,
+    q3,
+    p90: quantile(clean, 0.9),
+    p99: quantile(clean, 0.99),
+    max: clean.length ? Math.max(...clean) : null,
+    range: clean.length ? Math.max(...clean) - Math.min(...clean) : null,
+    variance: variance(clean),
+    standardDeviation: standardDeviation(clean),
+    coefficientOfVariation: coefficientOfVariation(clean),
+    skewness: skewness(clean),
+    kurtosis: kurtosis(clean),
+    iqr,
+    lowerFence,
+    upperFence,
+    outlierCount:
+      lowerFence === null || upperFence === null ? 0 : clean.filter((value) => value < lowerFence || value > upperFence).length,
+    gini: gini(clean),
+  };
+}
+
 function makeMeasure(name: string, value: string, formula: string, interpretation: string, applies = true): DescriptiveMeasure {
   return { name, value, formula, interpretation, applies };
 }
@@ -121,6 +157,7 @@ export function buildDescriptiveMeasures(
 ): DescriptiveMeasure[] {
   const frequencies = buildFrequencyTable(labels, variable.order);
   const modal = frequencies[0];
+  const summary = descriptiveSummary(numericValues);
   const measures: DescriptiveMeasure[] = [
     makeMeasure(
       "Moda",
@@ -142,23 +179,30 @@ export function buildDescriptiveMeasures(
   measures.push(
     makeMeasure(
       "Mediana",
-      formatNumber(median(numericValues)),
+      formatNumber(summary.median),
       "Valor central de los datos ordenados.",
       "Resume el punto medio de la distribución codificada.",
       numericValues.length > 0,
     ),
     makeMeasure(
       "Cuartiles",
-      `Q1 ${formatNumber(quantile(numericValues, 0.25))} | Q2 ${formatNumber(quantile(numericValues, 0.5))} | Q3 ${formatNumber(quantile(numericValues, 0.75))}`,
+      `Q1 ${formatNumber(summary.q1)} | Q2 ${formatNumber(summary.q2)} | Q3 ${formatNumber(summary.q3)}`,
       "Posiciones 25%, 50% y 75%.",
       "Ayudan a ver concentración y dispersión central.",
       numericValues.length > 0,
     ),
     makeMeasure(
       "Percentil 90",
-      formatNumber(quantile(numericValues, 0.9)),
+      formatNumber(summary.p90),
       "Valor bajo el cual cae el 90% de observaciones.",
       "Referencia de la cola alta de la variable.",
+      numericValues.length > 0,
+    ),
+    makeMeasure(
+      "Percentil 99",
+      formatNumber(summary.p99),
+      "Valor bajo el cual cae el 99% de observaciones.",
+      "Referencia extrema superior; sensible al tamaño muestral.",
       numericValues.length > 0,
     ),
   );
@@ -167,7 +211,7 @@ export function buildDescriptiveMeasures(
     measures.push(
       makeMeasure(
         "Media ordinal",
-        formatNumber(mean(numericValues)),
+        formatNumber(summary.mean),
         "Promedio de marcas de clase o codificación ordinal.",
         "Se interpreta como aproximación, no como medición exacta.",
         numericValues.length > 0,
@@ -181,7 +225,7 @@ export function buildDescriptiveMeasures(
     );
   } else {
     measures.push(
-      makeMeasure("Media aritmética", formatNumber(mean(numericValues)), "Σx / n.", "Promedio estimado de la variable.", numericValues.length > 0),
+      makeMeasure("Media aritmética", formatNumber(summary.mean), "Σx / n.", "Promedio estimado de la variable.", numericValues.length > 0),
       makeMeasure("Media ponderada", formatNumber(weightedMean(numericValues)), "Σ(xw) / Σw.", "Sin pesos externos, coincide con la media simple.", numericValues.length > 0),
       makeMeasure("Media geométrica", formatNumber(geometricMean(numericValues)), "Raíz n-ésima del producto.", "Adecuada para valores positivos.", numericValues.every((value) => value > 0)),
       makeMeasure("Media armónica", formatNumber(harmonicMean(numericValues)), "n / Σ(1/x).", "Útil para razones cuando todos los valores son positivos.", numericValues.every((value) => value > 0)),
@@ -189,13 +233,15 @@ export function buildDescriptiveMeasures(
   }
 
   measures.push(
-    makeMeasure("Rango", formatNumber(numericValues.length ? Math.max(...numericValues) - Math.min(...numericValues) : null), "Máximo - mínimo.", "Amplitud total observada.", numericValues.length > 0),
-    makeMeasure("Varianza", formatNumber(variance(numericValues)), "Σ(x - media)² / (n - 1).", "Mide dispersión muestral.", numericValues.length > 1),
-    makeMeasure("Desviación estándar", formatNumber(standardDeviation(numericValues)), "Raíz cuadrada de la varianza.", "Dispersión típica alrededor de la media.", numericValues.length > 1),
-    makeMeasure("Coeficiente de variación", `${formatNumber((coefficientOfVariation(numericValues) ?? 0) * 100, 1)}%`, "s / media.", "Compara dispersión relativa.", numericValues.length > 1),
-    makeMeasure("Sesgo", formatNumber(skewness(numericValues)), "Momento estandarizado de orden 3.", "Indica asimetría aproximada.", numericValues.length > 2),
-    makeMeasure("Curtosis", formatNumber(kurtosis(numericValues)), "Momento estandarizado de orden 4 menos 3.", "Indica concentración de colas de forma exploratoria.", numericValues.length > 3),
-    makeMeasure("Coeficiente de Gini", formatNumber(gini(numericValues)), "Diferencia relativa acumulada.", "Se usa aquí solo como indicador exploratorio de desigualdad.", numericValues.length > 1),
+    makeMeasure("Rango", formatNumber(summary.range), "Máximo - mínimo.", "Amplitud total observada.", numericValues.length > 0),
+    makeMeasure("IQR", formatNumber(summary.iqr), "Q3 - Q1.", "Amplitud del 50% central de observaciones.", numericValues.length > 0),
+    makeMeasure("Outliers 1.5 IQR", String(summary.outlierCount), "Valores fuera de [Q1 - 1.5*IQR, Q3 + 1.5*IQR].", "Conteo exploratorio de valores atípicos.", numericValues.length > 0),
+    makeMeasure("Varianza", formatNumber(summary.variance), "Σ(x - media)² / (n - 1).", "Mide dispersión muestral.", numericValues.length > 1),
+    makeMeasure("Desviación estándar", formatNumber(summary.standardDeviation), "Raíz cuadrada de la varianza.", "Dispersión típica alrededor de la media.", numericValues.length > 1),
+    makeMeasure("Coeficiente de variación", `${formatNumber((summary.coefficientOfVariation ?? 0) * 100, 1)}%`, "s / media.", "Compara dispersión relativa.", numericValues.length > 1),
+    makeMeasure("Sesgo", formatNumber(summary.skewness), "Momento estandarizado de orden 3.", "Indica asimetría aproximada.", numericValues.length > 2),
+    makeMeasure("Curtosis", formatNumber(summary.kurtosis), "Momento estandarizado de orden 4 menos 3.", "Indica concentración de colas de forma exploratoria.", numericValues.length > 3),
+    makeMeasure("Coeficiente de Gini", formatNumber(summary.gini), "Diferencia relativa acumulada.", "Se usa aquí solo como indicador exploratorio de desigualdad.", numericValues.length > 1),
   );
 
   return measures;

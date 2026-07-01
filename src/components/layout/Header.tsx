@@ -2,7 +2,7 @@ import { Loader2, Menu, Moon, RotateCcw, Sun, Upload } from "lucide-react";
 import type { PageId } from "./Sidebar";
 import { NAV_ITEMS } from "./Sidebar";
 import { usePreferences } from "../../hooks/usePreferences";
-import type { DataSourceType } from "../../types/survey";
+import type { DataSourceType } from "../../types/developer";
 
 interface HeaderProps {
   activePage: PageId;
@@ -11,11 +11,11 @@ interface HeaderProps {
   totalRows: number;
   dataBusy: boolean;
   onUploadFile: (file: File) => void;
-  onResetExample: () => void;
+  onResetOfficial: () => void;
   onOpenMenu: () => void;
 }
 
-export function Header({ activePage, sourceName, sourceType = "example", totalRows, dataBusy, onUploadFile, onResetExample, onOpenMenu }: HeaderProps) {
+export function Header({ activePage, sourceName, sourceType = "official", totalRows, dataBusy, onUploadFile, onResetOfficial, onOpenMenu }: HeaderProps) {
   const { activeTheme, updatePreferences } = usePreferences();
   const page = NAV_ITEMS.find((item) => item.id === activePage);
   const isDark = activeTheme === "dark";
@@ -29,14 +29,14 @@ export function Header({ activePage, sourceName, sourceType = "example", totalRo
           </button>
           <div>
             <p className="text-xs font-semibold uppercase accent-text">
-              Análisis estadístico de factores académicos y hábitos de vida
+              Estadística aplicada sobre Stack Overflow Developer Survey 2024
             </p>
             <h1 className="mt-1 text-xl font-bold text-slate-950 dark:text-white sm:text-2xl">{page?.label ?? "Dashboard"}</h1>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <div className="hidden rounded-2xl border border-white bg-white/80 px-3 py-2 text-xs text-slate-600 shadow-card dark:border-slate-700 dark:bg-ink-800 dark:text-slate-300 md:block">
-            <span className="font-semibold text-slate-900 dark:text-white">{totalRows}</span> registros · {sourceType === "uploaded" ? "Cargado" : "Base"} · {sourceName ?? "Excel"}
+            <span className="font-semibold text-slate-900 dark:text-white">{totalRows}</span> muestra · {sourceType === "uploaded" ? "Cargado" : "Oficial"} · {sourceName ?? "Excel"}
           </div>
           <label className={`soft-button cursor-pointer ${dataBusy ? "pointer-events-none opacity-70" : ""}`}>
             {dataBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
@@ -54,9 +54,9 @@ export function Header({ activePage, sourceName, sourceType = "example", totalRo
             />
           </label>
           {sourceType === "uploaded" ? (
-            <button type="button" className="soft-button" onClick={onResetExample} disabled={dataBusy}>
+            <button type="button" className="soft-button" onClick={onResetOfficial} disabled={dataBusy}>
               <RotateCcw className="h-4 w-4" />
-              <span className="hidden sm:inline">Ejemplo</span>
+              <span className="hidden sm:inline">Oficial</span>
             </button>
           ) : null}
           <button

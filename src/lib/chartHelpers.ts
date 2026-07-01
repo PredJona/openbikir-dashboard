@@ -1,4 +1,4 @@
-import type { ChartType, RegressionPoint, SurveyResponse, SurveyVariableId, VariableDefinition } from "../types/survey";
+import type { ChartType, DeveloperResponse, DeveloperVariableId, RegressionPoint, VariableDefinition } from "../types/developer";
 import { buildFrequencyTable } from "./frequencies";
 
 export const CHART_COLORS = [
@@ -21,7 +21,7 @@ export function chartSuitability(variable: VariableDefinition, chartType: ChartT
   return "Esta gráfica puede interpretarse solo como aproximación para categorías codificadas.";
 }
 
-export function categorySeries(rows: SurveyResponse[], variable: VariableDefinition) {
+export function categorySeries(rows: DeveloperResponse[], variable: VariableDefinition) {
   const values = rows.map((row) => String(row[variable.id] ?? ""));
   return buildFrequencyTable(values, variable.order).map((row, index) => ({
     ...row,
@@ -31,7 +31,7 @@ export function categorySeries(rows: SurveyResponse[], variable: VariableDefinit
   }));
 }
 
-export function numericSeries(rows: SurveyResponse[], variable: VariableDefinition) {
+export function numericSeries(rows: DeveloperResponse[], variable: VariableDefinition) {
   const field = variable.valueField;
   if (!field) return [];
   return rows
@@ -70,7 +70,7 @@ export function boxPlotSummary(values: number[]) {
   };
 }
 
-export function regressionPoints(rows: SurveyResponse[], xField: keyof SurveyResponse, yField: keyof SurveyResponse): RegressionPoint[] {
+export function regressionPoints(rows: DeveloperResponse[], xField: keyof DeveloperResponse, yField: keyof DeveloperResponse): RegressionPoint[] {
   return rows
     .map((row, index) => ({
       x: row[xField],
