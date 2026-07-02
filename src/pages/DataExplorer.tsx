@@ -10,7 +10,7 @@ export function DataExplorer({ rows, warnings }: { rows: DeveloperResponse[]; wa
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Base de datos normalizada</h2>
             <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Scope: <strong>sample_500</strong>. Esta es la única hoja con registros fila por fila; los faltantes se mantienen para no alterar la muestra.
+              Scope: <strong>full_clean_dataset</strong>. Esta vista usa stackoverflow_clean.json; los faltantes se mantienen y cada cálculo excluye solo los valores no aplicables.
             </p>
           </div>
           <span className="accent-pill">{rows.length} filas</span>

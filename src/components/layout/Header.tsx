@@ -8,6 +8,8 @@ interface HeaderProps {
   activePage: PageId;
   sourceName?: string;
   sourceType?: DataSourceType;
+  referenceSourceName?: string;
+  referenceSourceType?: Extract<DataSourceType, "official" | "uploaded">;
   totalRows: number;
   dataBusy: boolean;
   onUploadFile: (file: File) => void;
@@ -15,10 +17,23 @@ interface HeaderProps {
   onOpenMenu: () => void;
 }
 
-export function Header({ activePage, sourceName, sourceType = "official", totalRows, dataBusy, onUploadFile, onResetOfficial, onOpenMenu }: HeaderProps) {
+export function Header({
+  activePage,
+  sourceName,
+  sourceType = "clean_json",
+  referenceSourceName,
+  referenceSourceType = "official",
+  totalRows,
+  dataBusy,
+  onUploadFile,
+  onResetOfficial,
+  onOpenMenu,
+}: HeaderProps) {
   const { activeTheme, updatePreferences } = usePreferences();
   const page = NAV_ITEMS.find((item) => item.id === activePage);
   const isDark = activeTheme === "dark";
+  const sourceLabel = sourceType === "clean_json" ? "JSON limpio" : sourceType === "uploaded" ? "Cargado" : "Oficial";
+  const referenceLabel = referenceSourceType === "uploaded" ? "Excel cargado" : "Excel ref.";
 
   return (
     <header className="sticky top-0 z-20 border-b border-white/70 bg-[var(--app-bg)] px-4 py-4 backdrop-blur-xl dark:border-slate-700 dark:bg-ink-950/80 sm:px-6">
@@ -36,11 +51,11 @@ export function Header({ activePage, sourceName, sourceType = "official", totalR
         </div>
         <div className="flex items-center gap-2">
           <div className="hidden rounded-2xl border border-white bg-white/80 px-3 py-2 text-xs text-slate-600 shadow-card dark:border-slate-700 dark:bg-ink-800 dark:text-slate-300 md:block">
-            <span className="font-semibold text-slate-900 dark:text-white">{totalRows}</span> muestra · {sourceType === "uploaded" ? "Cargado" : "Oficial"} · {sourceName ?? "Excel"}
+            <span className="font-semibold text-slate-900 dark:text-white">{totalRows.toLocaleString("es-PA")}</span> filas · {sourceLabel} · {sourceName ?? "stackoverflow_clean.json"} · {referenceLabel}: {referenceSourceName ?? "histórico"}
           </div>
           <label className={`soft-button cursor-pointer ${dataBusy ? "pointer-events-none opacity-70" : ""}`}>
             {dataBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-            <span className="hidden sm:inline">Cargar Excel</span>
+            <span className="hidden sm:inline">Cargar Excel ref.</span>
             <input
               className="sr-only"
               type="file"
@@ -53,10 +68,10 @@ export function Header({ activePage, sourceName, sourceType = "official", totalR
               }}
             />
           </label>
-          {sourceType === "uploaded" ? (
+          {referenceSourceType === "uploaded" ? (
             <button type="button" className="soft-button" onClick={onResetOfficial} disabled={dataBusy}>
               <RotateCcw className="h-4 w-4" />
-              <span className="hidden sm:inline">Oficial</span>
+              <span className="hidden sm:inline">Excel ref.</span>
             </button>
           ) : null}
           <button

@@ -323,11 +323,14 @@ export function parseWorkbook(buffer: ArrayBuffer, sourceName: string, sourceTyp
   const probabilityWarnings = official.probabilities.flatMap((row) => (row.warning ? [`${row.event}: ${row.warning}`] : []));
 
   return {
+    cleanRows: sampleRows,
     sampleRows,
     official,
     warnings: [...rowWarnings, ...probabilityWarnings],
     sourceName,
     sourceType,
+    referenceSourceName: sourceName,
+    referenceSourceType: sourceType === "uploaded" ? "uploaded" : "official",
     sheetName: "Muestra_limpia_500",
     loadedAt: new Date().toISOString(),
   };
@@ -335,7 +338,7 @@ export function parseWorkbook(buffer: ArrayBuffer, sourceName: string, sourceTyp
 
 export async function loadWorkbookFromUrl(fileUrl = DATA_FILE): Promise<WorkbookLoadResult> {
   const response = await fetch(encodeURI(fileUrl));
-  if (!response.ok) throw new Error(`No se pudo cargar el workbook oficial desde ${fileUrl}.`);
+  if (!response.ok) throw new Error(`No se pudo cargar el workbook de referencia desde ${fileUrl}.`);
   const buffer = await response.arrayBuffer();
   return parseWorkbook(buffer, fileNameFromUrl(fileUrl), "official");
 }

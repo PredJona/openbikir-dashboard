@@ -20,6 +20,7 @@ const columns: ColumnDef<DeveloperResponse>[] = [
   { accessorKey: "aiSelect", header: "IA" },
   { accessorKey: "yearsCodeProNum", header: "Experiencia" },
   { accessorKey: "convertedCompYearly", header: "Salario USD" },
+  { accessorKey: "convertedCompYearlyP99", header: "Salario <= P99" },
   { accessorKey: "jobSat", header: "JobSat" },
   { accessorKey: "age", header: "Edad" },
 ];
@@ -45,7 +46,7 @@ function downloadCsv(rows: DeveloperResponse[]) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "stackdev-muestra-500.csv";
+  anchor.download = "stackoverflow_clean_filtrado.csv";
   anchor.click();
   URL.revokeObjectURL(url);
 }
@@ -94,7 +95,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
     <section className="app-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-950 dark:text-white">Muestra limpia de 500 filas</h2>
+          <h2 className="text-base font-bold text-slate-950 dark:text-white">Dataset limpio completo</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{filtered.length} registros visibles de {rows.length}</p>
         </div>
         <div className="flex gap-2">
@@ -110,7 +111,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
       <div className="mt-4 grid gap-3 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <label className="relative">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-        <input className="control w-full pl-9" placeholder="Buscar en la muestra" value={global} onChange={(event) => setGlobal(event.target.value)} />
+        <input className="control w-full pl-9" placeholder="Buscar en el dataset limpio" value={global} onChange={(event) => setGlobal(event.target.value)} />
         </label>
         <select className="control" value={country} onChange={(event) => setCountry(event.target.value)}>
           <option value="all">País</option>
@@ -131,7 +132,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
       </div>
 
       <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
-        <table className="min-w-[1180px] w-full text-sm">
+        <table className="min-w-[1280px] w-full text-sm">
         <thead className="table-head">
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>

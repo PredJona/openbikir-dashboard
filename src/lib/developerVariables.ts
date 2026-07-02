@@ -5,9 +5,12 @@ import type {
   VariableDefinition,
 } from "../types/developer";
 
-export const DATA_FILE = "/data/stackoverflow/Excel datos de semestral esatdistik.xlsx";
+export const CLEAN_JSON_FILE = "/data/stackoverflow/stackoverflow_clean.json";
+export const CLEAN_CSV_FILE = "/data/stackoverflow/stackoverflow_clean.csv";
+export const REFERENCE_WORKBOOK_FILE = "/data/stackoverflow/Excel datos de semestral esatdistik.xlsx";
+export const DATA_FILE = REFERENCE_WORKBOOK_FILE;
 
-export const SOURCE_FILES = ["Excel datos de semestral esatdistik.xlsx"];
+export const SOURCE_FILES = ["stackoverflow_clean.json", "stackoverflow_clean.csv", "Excel datos de semestral esatdistik.xlsx"];
 
 export const REQUIRED_SHEETS = [
   "Portada",
@@ -33,6 +36,7 @@ export const RAW_COLUMNS = {
   yearsCodePro: "YearsCodePro",
   yearsCodeProNum: "YearsCodeProNum",
   convertedCompYearly: "ConvertedCompYearly",
+  convertedCompYearlyP99: "ConvertedCompYearlyP99",
   jobSat: "JobSat",
   age: "Age",
 } as const;
@@ -58,7 +62,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "País",
     sourceColumn: RAW_COLUMNS.country,
     kind: "nominal",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     recommendedCharts: [...categoricalCharts],
     description: "País de residencia del desarrollador.",
   },
@@ -68,7 +72,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Modalidad",
     sourceColumn: RAW_COLUMNS.remoteWork,
     kind: "nominal",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     recommendedCharts: [...categoricalCharts],
     description: "Modalidad declarada: remoto, híbrido o presencial.",
   },
@@ -78,7 +82,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Perfil",
     sourceColumn: RAW_COLUMNS.devType,
     kind: "nominal",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     recommendedCharts: [...categoricalCharts],
     description: "Tipo de rol o perfil profesional declarado.",
   },
@@ -88,7 +92,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Industria",
     sourceColumn: RAW_COLUMNS.industry,
     kind: "nominal",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     recommendedCharts: [...categoricalCharts],
     description: "Industria laboral reportada.",
   },
@@ -98,7 +102,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "IA",
     sourceColumn: RAW_COLUMNS.aiSelect,
     kind: "nominal",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     recommendedCharts: [...categoricalCharts],
     description: "Uso o intención de uso de herramientas de IA.",
   },
@@ -108,7 +112,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Experiencia",
     sourceColumn: RAW_COLUMNS.yearsCodeProNum,
     kind: "quantitative",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     valueField: "yearsCodeProNum",
     recommendedCharts: [...numericCharts],
     description: "YearsCodePro convertido a número.",
@@ -119,10 +123,10 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Salario",
     sourceColumn: RAW_COLUMNS.convertedCompYearly,
     kind: "quantitative",
-    scope: "sample_500",
-    valueField: "convertedCompYearly",
+    scope: "full_clean_dataset",
+    valueField: "convertedCompYearlyP99",
     recommendedCharts: [...numericCharts],
-    description: "Compensación anual convertida a USD; se valida como salario positivo.",
+    description: "Compensación anual convertida a USD. Los cálculos principales usan ConvertedCompYearlyP99 para excluir extremos superiores al P99.",
   },
   {
     id: "jobSat",
@@ -130,7 +134,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Satisfacción",
     sourceColumn: RAW_COLUMNS.jobSat,
     kind: "quantitative",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     valueField: "jobSat",
     recommendedCharts: ["bar", "histogram", "polygon", "ogive", "point", "box", "scatter"],
     description: "Puntuación de satisfacción laboral entre 0 y 10.",
@@ -141,7 +145,7 @@ export const VARIABLES: VariableDefinition[] = [
     shortLabel: "Edad",
     sourceColumn: RAW_COLUMNS.age,
     kind: "ordinal",
-    scope: "sample_500",
+    scope: "full_clean_dataset",
     order: AGE_ORDER,
     recommendedCharts: ["bar", "pie", "pareto", "ogive"],
     description: "Grupo etario declarado en la encuesta.",
@@ -156,6 +160,7 @@ export const VARIABLE_BY_ID = Object.fromEntries(VARIABLES.map((item) => [item.i
 export const NUMERIC_LABELS: Record<DeveloperNumericField, string> = {
   yearsCodeProNum: "Experiencia profesional",
   convertedCompYearly: "Compensación anual USD",
+  convertedCompYearlyP99: "Compensación anual USD <= P99",
   jobSat: "Satisfacción laboral",
 };
 

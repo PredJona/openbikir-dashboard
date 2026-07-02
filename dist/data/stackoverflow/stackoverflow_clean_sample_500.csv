@@ -1,0 +1,501 @@
+ResponseId,Country,RemoteWork,DevType,Industry,AISelect,YearsCodePro,YearsCodeProNum,ConvertedCompYearly,HasValidSalary,ConvertedCompYearlyP99,JobSat,HasValidJobSat,Age
+4,Canada,,"Developer, full-stack",,Yes,,,,false,,,false,18-24 years old
+31,Australia,,"Developer, back-end",,Yes,2,2.0,,false,,,false,Prefer not to say
+192,Bulgaria,"Hybrid (some remote, some in-person)","Developer, back-end",Media & Advertising Services,Yes,15,15.0,,false,,8.0,true,35-44 years old
+283,United States of America,,Student,,"No, and I don't plan to",,,,false,,,false,18-24 years old
+699,Ukraine,Remote,"Developer, back-end",,Yes,1,1.0,,false,,,false,18-24 years old
+976,India,,"Developer, full-stack",,Yes,4,4.0,,false,,,false,Under 18 years old
+1273,United States of America,"Hybrid (some remote, some in-person)",Engineering manager,,Yes,12,12.0,200000.0,true,200000.0,,false,25-34 years old
+1658,United States of America,,,,"No, and I don't plan to",3,3.0,,false,,,false,18-24 years old
+1719,Egypt,Remote,"Developer, game or graphics",Software Development,"No, but I plan to soon",2,2.0,38666.0,true,38666.0,10.0,true,18-24 years old
+1896,Switzerland,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,8,8.0,142614.0,true,142614.0,,false,35-44 years old
+1978,Japan,Remote,"Developer, full-stack",Manufacturing,Yes,11,11.0,146381.0,true,146381.0,8.0,true,25-34 years old
+2444,Viet Nam,In-person,"Developer, back-end",Software Development,Yes,,,,false,,6.0,true,25-34 years old
+2464,Canada,"Hybrid (some remote, some in-person)","Developer, full-stack",Energy,Yes,30,30.0,,false,,9.0,true,45-54 years old
+2654,South Korea,,Academic researcher,,Yes,5,5.0,,false,,,false,25-34 years old
+2990,"Iran, Islamic Republic of...",In-person,"Developer, mobile",Software Development,Yes,3,3.0,,false,,2.0,true,25-34 years old
+3274,"Iran, Islamic Republic of...","Hybrid (some remote, some in-person)",Database administrator,"Transportation, or Supply Chain",Yes,5,5.0,,false,,6.0,true,25-34 years old
+3527,Ukraine,Remote,"Developer, back-end",,Yes,3,3.0,,false,,,false,35-44 years old
+3564,Austria,"Hybrid (some remote, some in-person)","Developer, full-stack",Other:,Yes,1,1.0,,false,,8.0,true,18-24 years old
+3655,Czech Republic,"Hybrid (some remote, some in-person)","Developer, mobile",Banking/Financial Services,"No, but I plan to soon",3,3.0,30404.0,true,30404.0,3.0,true,25-34 years old
+3833,Israel,"Hybrid (some remote, some in-person)",DevOps specialist,,Yes,7,7.0,156508.0,true,156508.0,,false,25-34 years old
+4030,Ukraine,Remote,"Developer, back-end",,Yes,3,3.0,67387.0,true,67387.0,,false,25-34 years old
+4290,Ukraine,,"Developer, QA or test",,Yes,7,7.0,,false,,,false,25-34 years old
+4425,United Arab Emirates,"Hybrid (some remote, some in-person)","Developer, full-stack",Banking/Financial Services,"No, and I don't plan to",9,9.0,78412.0,true,78412.0,4.0,true,25-34 years old
+4644,Australia,,Student,,"No, and I don't plan to",,,,false,,,false,18-24 years old
+4809,Ukraine,Remote,"Developer, back-end",,Yes,8,8.0,60000.0,true,60000.0,,false,25-34 years old
+4894,United States of America,Remote,"Developer, full-stack",Software Development,"No, and I don't plan to",16,16.0,150000.0,true,150000.0,7.0,true,35-44 years old
+5338,India,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,3,3.0,,false,,5.0,true,25-34 years old
+5688,South Africa,Remote,"Senior Executive (C-Suite, VP, etc.)",,"No, and I don't plan to",15,15.0,77484.0,true,77484.0,,false,35-44 years old
+5759,Sweden,"Hybrid (some remote, some in-person)",System administrator,,Yes,12,12.0,38154.0,true,38154.0,,false,45-54 years old
+6104,Ukraine,"Hybrid (some remote, some in-person)","Developer, back-end",Software Development,Yes,19,19.0,78988.0,true,78988.0,9.0,true,35-44 years old
+6244,Canada,Remote,Cloud infrastructure engineer,,Yes,4,4.0,167194.0,true,167194.0,,false,25-34 years old
+6422,United States of America,,"Developer, front-end",,"No, and I don't plan to",11,11.0,,false,,,false,25-34 years old
+6594,Czech Republic,Remote,"Developer, full-stack",Fintech,"No, and I don't plan to",8,8.0,86870.0,true,86870.0,7.0,true,25-34 years old
+6731,Viet Nam,,Student,,Yes,,,,false,,,false,18-24 years old
+6803,United States of America,In-person,"Developer, mobile",Software Development,"No, and I don't plan to",14,14.0,750000.0,true,,3.0,true,35-44 years old
+6836,France,Remote,DevOps specialist,,Yes,23,23.0,,false,,,false,45-54 years old
+7045,Israel,"Hybrid (some remote, some in-person)","Developer, back-end",Software Development,Yes,12,12.0,180000.0,true,180000.0,0.0,true,25-34 years old
+7076,China,In-person,"Developer, embedded applications or devices",Software Development,Yes,3,3.0,,false,,6.0,true,25-34 years old
+7082,Austria,"Hybrid (some remote, some in-person)","Developer, QA or test",Software Development,Yes,4,4.0,50481.0,true,50481.0,5.0,true,25-34 years old
+7300,Germany,"Hybrid (some remote, some in-person)","Developer, front-end",,Yes,2,2.0,,false,,,false,18-24 years old
+7343,India,"Hybrid (some remote, some in-person)","Developer, mobile",Software Development,"No, but I plan to soon",10,10.0,,false,,7.0,true,35-44 years old
+7710,Canada,Remote,"Developer, embedded applications or devices",Software Development,"No, and I don't plan to",15,15.0,123578.0,true,123578.0,7.0,true,35-44 years old
+7770,Italy,In-person,Project manager,Healthcare,"No, but I plan to soon",20,20.0,,false,,1.0,true,45-54 years old
+7815,Australia,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,19,19.0,,false,,,false,35-44 years old
+7816,Ukraine,Remote,"Developer, full-stack",Software Development,Yes,7,7.0,120000.0,true,120000.0,8.0,true,25-34 years old
+7969,Netherlands,"Hybrid (some remote, some in-person)",Other (please specify):,Software Development,"No, and I don't plan to",,,,false,,7.0,true,35-44 years old
+8053,Colombia,,"Developer, back-end",,Yes,,,,false,,,false,25-34 years old
+8139,United States of America,In-person,Hardware Engineer,,"No, but I plan to soon",4,4.0,105000.0,true,105000.0,,false,25-34 years old
+8155,Latvia,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,Less than 1 year,0.5,,false,,,false,18-24 years old
+8213,Slovakia,Remote,Data engineer,Fintech,Yes,4,4.0,57999.0,true,57999.0,7.0,true,25-34 years old
+8224,Ukraine,In-person,Student,,Yes,,,,false,,,false,18-24 years old
+8652,United States of America,In-person,Other (please specify):,,"No, and I don't plan to",6,6.0,44000.0,true,44000.0,,false,18-24 years old
+8732,United States of America,,"Developer, game or graphics",,Yes,,,,false,,,false,Prefer not to say
+8768,United States of America,In-person,"Developer, back-end",,Yes,30,30.0,,false,,,false,45-54 years old
+8797,United States of America,Remote,"Developer, full-stack",Retail and Consumer Services,Yes,42,42.0,195000.0,true,195000.0,7.0,true,55-64 years old
+8822,United States of America,"Hybrid (some remote, some in-person)",Engineering manager,,Yes,7,7.0,,false,,,false,25-34 years old
+8898,Netherlands,,"Developer, game or graphics",,Yes,3,3.0,,false,,,false,25-34 years old
+8920,United States of America,"Hybrid (some remote, some in-person)","Senior Executive (C-Suite, VP, etc.)",,Yes,19,19.0,950000.0,true,,,false,35-44 years old
+9010,Chile,Remote,"Developer, back-end",,Yes,5,5.0,58490.0,true,58490.0,,false,25-34 years old
+9108,Croatia,Remote,"Developer, game or graphics",,Yes,1,1.0,,false,,,false,18-24 years old
+9267,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,13,13.0,170000.0,true,170000.0,,false,25-34 years old
+9724,Singapore,Remote,"Developer, full-stack",,Yes,8,8.0,232834.0,true,232834.0,,false,25-34 years old
+9874,Brazil,Remote,Research & Development role,,"No, but I plan to soon",12,12.0,,false,,,false,25-34 years old
+10332,Ukraine,Remote,"Developer, full-stack",,Yes,10,10.0,80000.0,true,80000.0,,false,25-34 years old
+10446,United Kingdom of Great Britain and Northern Ireland,,Student,,"No, and I don't plan to",,,,false,,,false,Under 18 years old
+10487,Ukraine,,"Developer, back-end",,"No, but I plan to soon",1,1.0,,false,,,false,18-24 years old
+10511,Kenya,"Hybrid (some remote, some in-person)","Developer, front-end",,Yes,4,4.0,11163.0,true,11163.0,,false,18-24 years old
+10578,France,,Student,,Yes,5,5.0,,false,,,false,25-34 years old
+10620,Austria,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,5,5.0,28570.0,true,28570.0,,false,25-34 years old
+10819,"Iran, Islamic Republic of...","Hybrid (some remote, some in-person)","Developer, back-end","Internet, Telecomm or Information Services",Yes,10,10.0,,false,,6.0,true,25-34 years old
+11130,Germany,"Hybrid (some remote, some in-person)",Developer Experience,,Yes,35,35.0,,false,,,false,55-64 years old
+11325,Brazil,Remote,"Developer, front-end",Software Development,Yes,3,3.0,9697.0,true,9697.0,8.0,true,18-24 years old
+11387,India,,Student,,Yes,,,,false,,,false,18-24 years old
+11388,France,"Hybrid (some remote, some in-person)","Developer, back-end","Internet, Telecomm or Information Services",Yes,10,10.0,57999.0,true,57999.0,8.0,true,25-34 years old
+11466,United States of America,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",Government,Yes,10,10.0,120000.0,true,120000.0,9.0,true,25-34 years old
+11543,Chile,"Hybrid (some remote, some in-person)","Developer, full-stack",Other:,Yes,5,5.0,43326.0,true,43326.0,6.0,true,25-34 years old
+11759,Australia,"Hybrid (some remote, some in-person)","Developer, full-stack",Healthcare,"No, and I don't plan to",7,7.0,153273.0,true,153273.0,8.0,true,25-34 years old
+11786,Colombia,,Student,,Yes,,,,false,,,false,Under 18 years old
+11840,Portugal,Remote,"Developer, desktop or enterprise applications",,"No, and I don't plan to",,,,false,,,false,55-64 years old
+11909,Colombia,Remote,DevOps specialist,Healthcare,Yes,3,3.0,,false,,8.0,true,25-34 years old
+11944,New Zealand,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,"No, and I don't plan to",5,5.0,,false,,6.0,true,25-34 years old
+12201,Netherlands,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,6,6.0,75184.0,true,75184.0,,false,25-34 years old
+12459,India,In-person,"Developer, back-end",Software Development,Yes,12,12.0,29909.0,true,29909.0,9.0,true,25-34 years old
+12707,Switzerland,In-person,Project manager,Software Development,"No, and I don't plan to",10,10.0,133700.0,true,133700.0,8.0,true,25-34 years old
+12809,Australia,,Other (please specify):,,Yes,,,,false,,,false,Under 18 years old
+12822,Egypt,,Student,,Yes,,,,false,,,false,18-24 years old
+12907,India,In-person,"Developer, mobile",,Yes,6,6.0,,false,,10.0,true,25-34 years old
+13030,Russian Federation,"Hybrid (some remote, some in-person)","Developer, QA or test",Software Development,"No, and I don't plan to",1,1.0,6723.0,true,6723.0,7.0,true,18-24 years old
+13121,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,6,6.0,110000.0,true,110000.0,5.0,true,25-34 years old
+13169,Brazil,Remote,"Developer, back-end",,"No, and I don't plan to",5,5.0,19.0,true,19.0,,false,25-34 years old
+13183,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,4,4.0,12889.0,true,12889.0,9.0,true,18-24 years old
+13310,Hungary,Remote,"Developer, full-stack",Software Development,Yes,3,3.0,26088.0,true,26088.0,6.0,true,35-44 years old
+13402,Canada,In-person,Student,Government,Yes,2,2.0,25443.0,true,25443.0,6.0,true,18-24 years old
+13526,United Kingdom of Great Britain and Northern Ireland,Remote,Academic researcher,,"No, but I plan to soon",,,,false,,,false,25-34 years old
+13561,United States of America,Remote,Academic researcher,Other:,Yes,2,2.0,,false,,8.0,true,18-24 years old
+13623,Malaysia,Remote,"Developer, AI",,"No, and I don't plan to",8,8.0,63566.0,true,63566.0,,false,35-44 years old
+13729,Brazil,"Hybrid (some remote, some in-person)",Project manager,,Yes,12,12.0,,false,,,false,25-34 years old
+13730,China,In-person,"Developer, full-stack",Banking/Financial Services,"No, but I plan to soon",10,10.0,,false,,6.0,true,35-44 years old
+13774,Thailand,,Other (please specify):,,"No, and I don't plan to",,,,false,,,false,35-44 years old
+13779,Japan,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",,Yes,3,3.0,,false,,,false,35-44 years old
+13918,Poland,Remote,Data engineer,Software Development,Yes,8,8.0,,false,,6.0,true,25-34 years old
+13934,United Kingdom of Great Britain and Northern Ireland,,Student,,Yes,Less than 1 year,0.5,,false,,,false,18-24 years old
+14029,Netherlands,Remote,"Developer, full-stack",,Yes,25,25.0,,false,,,false,35-44 years old
+14037,Kenya,,Data or business analyst,,Yes,,,,false,,,false,18-24 years old
+14240,Germany,In-person,"Developer, back-end",,"No, but I plan to soon",7,7.0,59073.0,true,59073.0,,false,25-34 years old
+14296,United States of America,"Hybrid (some remote, some in-person)",Scientist,Higher Education,Yes,15,15.0,220000.0,true,220000.0,5.0,true,35-44 years old
+14332,Taiwan,,"Developer, full-stack",,Yes,,,,false,,,false,18-24 years old
+14435,Australia,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,8,8.0,115615.0,true,115615.0,,false,25-34 years old
+14611,Mexico,"Hybrid (some remote, some in-person)",Database administrator,,Yes,,,,false,,,false,25-34 years old
+14631,Hungary,"Hybrid (some remote, some in-person)","Senior Executive (C-Suite, VP, etc.)",,"No, but I plan to soon",23,23.0,10870.0,true,10870.0,,false,55-64 years old
+14753,Australia,,Student,,"No, and I don't plan to",,,,false,,,false,18-24 years old
+14760,United Kingdom of Great Britain and Northern Ireland,Remote,"Developer, AI",Retail and Consumer Services,"No, and I don't plan to",32,32.0,210190.0,true,210190.0,3.0,true,45-54 years old
+14871,South Africa,Remote,"Developer, full-stack",Software Development,Yes,4,4.0,45845.0,true,45845.0,9.0,true,25-34 years old
+14955,United Arab Emirates,,,,"No, and I don't plan to",,,,false,,,false,Under 18 years old
+14978,Austria,"Hybrid (some remote, some in-person)","Developer, back-end",Manufacturing,Yes,17,17.0,93980.0,true,93980.0,8.0,true,35-44 years old
+15015,United Kingdom of Great Britain and Northern Ireland,Remote,Developer Experience,"Internet, Telecomm or Information Services",Yes,10,10.0,191082.0,true,191082.0,7.0,true,25-34 years old
+15044,Germany,"Hybrid (some remote, some in-person)",Other (please specify):,,Yes,6,6.0,75184.0,true,75184.0,,false,25-34 years old
+15113,Greece,"Hybrid (some remote, some in-person)",Engineering manager,Software Development,"No, but I plan to soon",,,,false,,6.0,true,45-54 years old
+15133,Azerbaijan,Remote,"Developer, front-end",Software Development,Yes,1,1.0,14133.0,true,14133.0,9.0,true,18-24 years old
+15135,United States of America,Remote,"Developer, front-end",Software Development,Yes,3,3.0,130000.0,true,130000.0,8.0,true,18-24 years old
+15446,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack","Transportation, or Supply Chain",Yes,7,7.0,77951.0,true,77951.0,4.0,true,35-44 years old
+15472,Pakistan,In-person,"Developer, full-stack",Software Development,"No, but I plan to soon",9,9.0,21534.0,true,21534.0,7.0,true,25-34 years old
+15484,Israel,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,15,15.0,161905.0,true,161905.0,10.0,true,35-44 years old
+15601,Israel,"Hybrid (some remote, some in-person)",Product manager,,Yes,5,5.0,,false,,,false,45-54 years old
+15682,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)",Data or business analyst,,Yes,1,1.0,44586.0,true,44586.0,,false,25-34 years old
+16068,Poland,Remote,"Developer, full-stack",,"No, and I don't plan to",1,1.0,17817.0,true,17817.0,,false,25-34 years old
+16208,Ukraine,Remote,"Developer, back-end",Software Development,Yes,2,2.0,17772.0,true,17772.0,4.0,true,18-24 years old
+16214,Mexico,In-person,"Developer, full-stack",,Yes,,,,false,,,false,Under 18 years old
+16386,Canada,In-person,"Developer, full-stack",,Yes,Less than 1 year,0.5,,false,,,false,25-34 years old
+16530,United States of America,In-person,"Developer, full-stack",Other:,Yes,20,20.0,123000.0,true,123000.0,1.0,true,35-44 years old
+16543,Pakistan,,Student,,"No, but I plan to soon",,,,false,,,false,18-24 years old
+16757,Ukraine,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,9,9.0,47393.0,true,47393.0,,false,25-34 years old
+16966,Ukraine,Remote,"Developer, embedded applications or devices",Other:,Yes,4,4.0,39600.0,true,39600.0,6.0,true,25-34 years old
+17167,Nigeria,Remote,"Developer, mobile",Software Development,Yes,2,2.0,1329.0,true,1329.0,6.0,true,18-24 years old
+17227,Germany,Remote,"Developer, back-end",,"No, but I plan to soon",24,24.0,79481.0,true,79481.0,,false,45-54 years old
+17277,India,In-person,"Developer, full-stack",Government,Yes,,,,false,,2.0,true,25-34 years old
+17382,Portugal,In-person,"Developer, back-end",,"No, and I don't plan to",8,8.0,,false,,,false,35-44 years old
+17430,India,Remote,"Developer, desktop or enterprise applications",Computer Systems Design and Services,Yes,3,3.0,8374.0,true,8374.0,7.0,true,25-34 years old
+17873,Italy,Remote,"Developer, desktop or enterprise applications","Internet, Telecomm or Information Services","No, and I don't plan to",25,25.0,141776.0,true,141776.0,8.0,true,45-54 years old
+17920,Ukraine,Remote,Data or business analyst,,"No, but I plan to soon",16,16.0,29621.0,true,29621.0,,false,35-44 years old
+18116,Germany,Remote,"Developer, back-end",,"No, but I plan to soon",1,1.0,,false,,,false,18-24 years old
+18247,Finland,In-person,"Developer, back-end",Software Development,"No, but I plan to soon",13,13.0,53703.0,true,53703.0,8.0,true,55-64 years old
+18414,Bangladesh,In-person,"Developer, back-end",Fintech,Yes,4,4.0,,false,,7.0,true,25-34 years old
+18432,Czech Republic,"Hybrid (some remote, some in-person)","Developer, back-end",Software Development,Yes,13,13.0,41697.0,true,41697.0,5.0,true,35-44 years old
+18460,"Iran, Islamic Republic of...",In-person,"Developer, front-end",,"No, and I don't plan to",5,5.0,12830.0,true,12830.0,,false,25-34 years old
+18628,Brazil,Remote,"Developer, full-stack",,"No, and I don't plan to",12,12.0,,false,,,false,25-34 years old
+18670,United States of America,Remote,"Developer, full-stack","Transportation, or Supply Chain",Yes,5,5.0,140000.0,true,140000.0,7.0,true,25-34 years old
+18764,Germany,In-person,Database administrator,Insurance,"No, but I plan to soon",4,4.0,2470.0,true,2470.0,0.0,true,25-34 years old
+19126,Nigeria,In-person,"Developer, front-end",Retail and Consumer Services,Yes,3,3.0,2791.0,true,2791.0,4.0,true,25-34 years old
+19444,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,8,8.0,114649.0,true,114649.0,,false,25-34 years old
+19751,Australia,"Hybrid (some remote, some in-person)","Senior Executive (C-Suite, VP, etc.)",Healthcare,Yes,39,39.0,129489.0,true,129489.0,7.0,true,55-64 years old
+19825,Republic of North Macedonia,,"Developer, back-end",,Yes,25,25.0,,false,,,false,45-54 years old
+19907,Greece,In-person,"Developer, full-stack",Energy,"No, but I plan to soon",10,10.0,33296.0,true,33296.0,7.0,true,35-44 years old
+20149,United Kingdom of Great Britain and Northern Ireland,Remote,"Developer, full-stack",Healthcare,"No, and I don't plan to",6,6.0,76433.0,true,76433.0,9.0,true,25-34 years old
+20225,Poland,Remote,Research & Development role,Software Development,Yes,25,25.0,,false,,8.0,true,45-54 years old
+20286,Finland,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,"No, and I don't plan to",20,20.0,59073.0,true,59073.0,5.0,true,35-44 years old
+20425,Norway,In-person,"Developer, embedded applications or devices",Other:,Yes,1,1.0,67386.0,true,67386.0,5.0,true,18-24 years old
+20557,Pakistan,In-person,"Developer, mobile",,Yes,4,4.0,,false,,,false,25-34 years old
+20627,Poland,Remote,"Developer, full-stack",,Yes,11,11.0,48998.0,true,48998.0,,false,35-44 years old
+20731,Guatemala,In-person,"Developer, full-stack",Higher Education,Yes,3,3.0,,false,,6.0,true,18-24 years old
+20740,Switzerland,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,19,19.0,147070.0,true,147070.0,,false,35-44 years old
+20814,Lebanon,Remote,"Developer, full-stack",,Yes,8,8.0,39600.0,true,39600.0,,false,18-24 years old
+20856,France,Remote,"Developer, back-end",Software Development,"No, and I don't plan to",13,13.0,88073.0,true,88073.0,7.0,true,35-44 years old
+20921,United States of America,"Hybrid (some remote, some in-person)","Developer, back-end",Software Development,Yes,6,6.0,210000.0,true,210000.0,8.0,true,25-34 years old
+20969,United States of America,Remote,"Developer, full-stack",,Yes,8,8.0,110000.0,true,110000.0,,false,35-44 years old
+21331,United Arab Emirates,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,6,6.0,,false,,,false,25-34 years old
+21388,Finland,"Hybrid (some remote, some in-person)","Senior Executive (C-Suite, VP, etc.)",Software Development,Yes,12,12.0,,false,,8.0,true,35-44 years old
+21438,United States of America,"Hybrid (some remote, some in-person)","Senior Executive (C-Suite, VP, etc.)",Manufacturing,Yes,10,10.0,85000.0,true,85000.0,8.0,true,45-54 years old
+21643,Canada,Remote,"Senior Executive (C-Suite, VP, etc.)",,"No, and I don't plan to",7,7.0,500000.0,true,,,false,25-34 years old
+21682,Canada,In-person,Academic researcher,,Yes,,,20354.0,true,20354.0,,false,25-34 years old
+21701,India,Remote,Engineering manager,Software Development,Yes,4,4.0,83744.0,true,83744.0,2.0,true,25-34 years old
+21746,Antigua and Barbuda,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,5,5.0,126120.0,true,126120.0,,false,35-44 years old
+21761,United States of America,Remote,Scientist,,Yes,4,4.0,2991.0,true,2991.0,,false,25-34 years old
+21978,Norway,"Hybrid (some remote, some in-person)","Developer, back-end",Other:,Yes,20,20.0,,false,,0.0,true,35-44 years old
+21988,Brazil,"Hybrid (some remote, some in-person)",DevOps specialist,,Yes,12,12.0,20514.0,true,20514.0,,false,45-54 years old
+22103,Poland,"Hybrid (some remote, some in-person)",Research & Development role,Computer Systems Design and Services,Yes,7,7.0,89087.0,true,89087.0,8.0,true,25-34 years old
+22160,United States of America,Remote,"Developer, front-end",,Yes,23,23.0,440000.0,true,,,false,45-54 years old
+22282,Germany,,Student,,Yes,2,2.0,,false,,,false,25-34 years old
+22630,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,"No, but I plan to soon",Less than 1 year,0.5,,false,,6.0,true,25-34 years old
+22902,United Kingdom of Great Britain and Northern Ireland,Remote,"Developer, full-stack",,"No, but I plan to soon",5,5.0,216559.0,true,216559.0,,false,35-44 years old
+22957,Ukraine,Remote,"Developer, front-end","Internet, Telecomm or Information Services",Yes,4,4.0,3250.0,true,3250.0,7.0,true,18-24 years old
+23212,South Africa,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,15,15.0,41971.0,true,41971.0,,false,35-44 years old
+23240,United States of America,Remote,"Developer, full-stack",Fintech,Yes,15,15.0,182000.0,true,182000.0,4.0,true,35-44 years old
+23376,Spain,Remote,"Developer, back-end",Manufacturing,Yes,5,5.0,53703.0,true,53703.0,6.0,true,25-34 years old
+23387,Denmark,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",,"No, but I plan to soon",6,6.0,57601.0,true,57601.0,,false,35-44 years old
+23466,Slovenia,,Student,,Yes,1,1.0,,false,,,false,Under 18 years old
+23783,Romania,Remote,"Developer, full-stack",Software Development,Yes,6,6.0,,false,,6.0,true,25-34 years old
+23818,Bangladesh,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,,,,false,,,false,25-34 years old
+23968,Ukraine,Remote,"Developer, full-stack",,Yes,17,17.0,53317.0,true,53317.0,,false,35-44 years old
+24169,United Kingdom of Great Britain and Northern Ireland,Remote,"Developer, full-stack",,Yes,1,1.0,,false,,,false,18-24 years old
+24705,Sweden,,"Developer, desktop or enterprise applications",,"No, and I don't plan to",25,25.0,,false,,,false,65 years or older
+24763,Austria,"Hybrid (some remote, some in-person)","Engineer, site reliability",Manufacturing,"No, but I plan to soon",6,6.0,,false,,6.0,true,35-44 years old
+24942,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)",DevOps specialist,Banking/Financial Services,"No, but I plan to soon",11,11.0,152865.0,true,152865.0,5.0,true,35-44 years old
+25381,Austria,,"Developer, game or graphics",,Yes,3,3.0,,false,,,false,18-24 years old
+25468,United States of America,In-person,Hardware Engineer,Manufacturing,"No, but I plan to soon",2,2.0,200000.0,true,200000.0,8.0,true,25-34 years old
+25580,Czech Republic,"Hybrid (some remote, some in-person)","Developer, front-end",Software Development,Yes,8,8.0,86870.0,true,86870.0,6.0,true,25-34 years old
+26077,United Kingdom of Great Britain and Northern Ireland,Remote,"Developer, back-end",,Yes,30,30.0,101910.0,true,101910.0,,false,55-64 years old
+26093,United Kingdom of Great Britain and Northern Ireland,,"Developer, game or graphics",,Yes,Less than 1 year,0.5,,false,,,false,Under 18 years old
+26228,Iraq,In-person,"Developer, full-stack",,Yes,10,10.0,31026.0,true,31026.0,,false,35-44 years old
+26506,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",Software Development,Yes,15,15.0,,false,,5.0,true,35-44 years old
+26670,India,,"Developer, AI",,Yes,1,1.0,,false,,,false,25-34 years old
+26672,Croatia,Remote,Other (please specify):,Other:,"No, but I plan to soon",30,30.0,128887.0,true,128887.0,10.0,true,55-64 years old
+26876,Mexico,"Hybrid (some remote, some in-person)",Security professional,,Yes,Less than 1 year,0.5,13477.0,true,13477.0,,false,18-24 years old
+26995,Sweden,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,Under 18 years old
+27103,Canada,"Hybrid (some remote, some in-person)",Data engineer,Healthcare,Yes,18,18.0,,false,,7.0,true,35-44 years old
+27158,Syrian Arab Republic,Remote,"Developer, front-end",Software Development,Yes,2,2.0,3600.0,true,3600.0,7.0,true,18-24 years old
+27192,United States of America,"Hybrid (some remote, some in-person)","Developer, back-end",Energy,Yes,13,13.0,,false,,7.0,true,35-44 years old
+27255,Australia,In-person,"Developer, full-stack",,Yes,6,6.0,66066.0,true,66066.0,,false,25-34 years old
+27301,Bolivia,Remote,"Developer, back-end",Software Development,Yes,3,3.0,1156.0,true,1156.0,7.0,true,25-34 years old
+27422,Germany,"Hybrid (some remote, some in-person)","Developer, back-end",Healthcare,"No, but I plan to soon",20,20.0,75184.0,true,75184.0,8.0,true,45-54 years old
+27475,Turkey,"Hybrid (some remote, some in-person)","Developer, game or graphics",Software Development,Yes,1,1.0,,false,,10.0,true,18-24 years old
+27594,India,"Hybrid (some remote, some in-person)",Data or business analyst,Fintech,Yes,1,1.0,,false,,6.0,true,25-34 years old
+27603,Hungary,"Hybrid (some remote, some in-person)",Academic researcher,Other:,"No, and I don't plan to",8,8.0,28534.0,true,28534.0,7.0,true,25-34 years old
+27900,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack","Transportation, or Supply Chain",Yes,25,25.0,,false,,8.0,true,45-54 years old
+27972,Austria,"Hybrid (some remote, some in-person)",Cloud infrastructure engineer,,Yes,7,7.0,85925.0,true,85925.0,,false,25-34 years old
+28246,South Africa,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,3,3.0,27119.0,true,27119.0,,false,25-34 years old
+28272,Peru,Remote,"Developer, full-stack",Insurance,Yes,5,5.0,23765.0,true,23765.0,8.0,true,25-34 years old
+28284,Italy,Remote,"Senior Executive (C-Suite, VP, etc.)",Software Development,Yes,38,38.0,150369.0,true,150369.0,8.0,true,45-54 years old
+28434,Spain,In-person,"Developer, full-stack",Manufacturing,Yes,3,3.0,30074.0,true,30074.0,7.0,true,25-34 years old
+28446,Sweden,In-person,"Developer, full-stack",,"No, and I don't plan to",2,2.0,42351.0,true,42351.0,,false,25-34 years old
+28550,France,,Student,,Yes,,,,false,,,false,Under 18 years old
+28575,Canada,Remote,"Developer, full-stack",,"No, and I don't plan to",4,4.0,40345.0,true,40345.0,,false,25-34 years old
+28714,United States of America,,Student,,"No, and I don't plan to",Less than 1 year,0.5,,false,,,false,25-34 years old
+28779,United States of America,Remote,"Senior Executive (C-Suite, VP, etc.)",,Yes,,,,false,,,false,45-54 years old
+29209,India,,Student,,Yes,,,,false,,,false,18-24 years old
+29409,Greece,"Hybrid (some remote, some in-person)",Other (please specify):,,"No, but I plan to soon",,,,false,,,false,25-34 years old
+29486,Germany,"Hybrid (some remote, some in-person)",Student,,"No, but I plan to soon",,,,false,,,false,18-24 years old
+29746,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",Insurance,Yes,14,14.0,97000.0,true,97000.0,6.0,true,35-44 years old
+29841,Belgium,"Hybrid (some remote, some in-person)",Engineering manager,Government,Yes,26,26.0,112777.0,true,112777.0,7.0,true,45-54 years old
+30211,United States of America,In-person,Data scientist or machine learning specialist,,Yes,1,1.0,75000.0,true,75000.0,,false,18-24 years old
+30223,United States of America,,Student,,Yes,,,,false,,,false,Under 18 years old
+30380,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack",Other:,Yes,13,13.0,62296.0,true,62296.0,8.0,true,35-44 years old
+30427,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)","Developer, mobile",,Yes,2,2.0,63694.0,true,63694.0,,false,18-24 years old
+30450,United Kingdom of Great Britain and Northern Ireland,Remote,DevOps specialist,,Yes,15,15.0,980887.0,true,,,false,35-44 years old
+30472,Estonia,Remote,"Developer, back-end",,"No, but I plan to soon",7,7.0,81528.0,true,81528.0,,false,25-34 years old
+30533,Czech Republic,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,18,18.0,225861.0,true,225861.0,8.0,true,35-44 years old
+30558,United States of America,In-person,"Developer, embedded applications or devices",,"No, and I don't plan to",Less than 1 year,0.5,30000.0,true,30000.0,,false,18-24 years old
+30633,United States of America,"Hybrid (some remote, some in-person)","Developer, AI",Software Development,Yes,11,11.0,200000.0,true,200000.0,7.0,true,35-44 years old
+30694,Sweden,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,5,5.0,,false,,,false,18-24 years old
+30706,Canada,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,17,17.0,79235.0,true,79235.0,,false,35-44 years old
+30808,Germany,Remote,"Developer, full-stack",,Yes,2,2.0,5370.0,true,5370.0,,false,18-24 years old
+30998,Spain,"Hybrid (some remote, some in-person)","Developer, back-end","Internet, Telecomm or Information Services",Yes,23,23.0,,false,,6.0,true,45-54 years old
+31592,Italy,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,2,2.0,20407.0,true,20407.0,,false,25-34 years old
+31985,India,In-person,"Developer, full-stack",,Yes,Less than 1 year,0.5,,false,,,false,18-24 years old
+32240,Singapore,In-person,"Developer, back-end",Retail and Consumer Services,"No, but I plan to soon",9,9.0,,false,,0.0,true,25-34 years old
+32332,Slovenia,"Hybrid (some remote, some in-person)","Developer, mobile",Media & Advertising Services,Yes,7,7.0,,false,,7.0,true,25-34 years old
+32442,Lithuania,In-person,"Developer, embedded applications or devices",Software Development,"No, and I don't plan to",1,1.0,,false,,8.0,true,18-24 years old
+32455,South Africa,Remote,"Developer, full-stack",Software Development,Yes,11,11.0,48428.0,true,48428.0,8.0,true,25-34 years old
+32533,France,,Student,,Yes,,,,false,,,false,Under 18 years old
+32657,United Kingdom of Great Britain and Northern Ireland,,Student,,Yes,Less than 1 year,0.5,,false,,,false,18-24 years old
+32858,United States of America,"Hybrid (some remote, some in-person)",System administrator,,"No, and I don't plan to",10,10.0,90000.0,true,90000.0,,false,25-34 years old
+33040,Netherlands,"Hybrid (some remote, some in-person)","Developer, embedded applications or devices",,"No, and I don't plan to",5,5.0,73895.0,true,73895.0,,false,25-34 years old
+33111,Bulgaria,"Hybrid (some remote, some in-person)","Developer, front-end",Fintech,Yes,2,2.0,27461.0,true,27461.0,10.0,true,25-34 years old
+33114,South Africa,Remote,"Developer, full-stack",Software Development,"No, and I don't plan to",10,10.0,38645.0,true,38645.0,7.0,true,25-34 years old
+33138,Austria,Remote,"Developer, back-end",,Yes,7,7.0,71962.0,true,71962.0,,false,25-34 years old
+33220,Serbia,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,,,,false,,8.0,true,18-24 years old
+33411,United States of America,,Academic researcher,,Yes,9,9.0,,false,,,false,25-34 years old
+33707,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack",Manufacturing,Yes,3,3.0,,false,,4.0,true,25-34 years old
+33769,Canada,Remote,Data scientist or machine learning specialist,Computer Systems Design and Services,Yes,30,30.0,215000.0,true,215000.0,6.0,true,45-54 years old
+33931,Ukraine,Remote,"Developer, QA or test",Software Development,"No, and I don't plan to",2,2.0,14810.0,true,14810.0,7.0,true,25-34 years old
+33949,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",Retail and Consumer Services,"No, and I don't plan to",8,8.0,68000.0,true,68000.0,7.0,true,25-34 years old
+33981,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",Retail and Consumer Services,"No, but I plan to soon",6,6.0,113000.0,true,113000.0,8.0,true,25-34 years old
+34037,United States of America,,"Developer, QA or test",,Yes,11,11.0,,false,,,false,35-44 years old
+34215,Ukraine,Remote,"Developer, back-end",,"No, but I plan to soon",10,10.0,123.0,true,123.0,,false,45-54 years old
+34322,India,In-person,"Developer, full-stack",,Yes,7,7.0,,false,,,false,25-34 years old
+34559,India,"Hybrid (some remote, some in-person)","Developer, game or graphics",,"No, but I plan to soon",,,,false,,,false,25-34 years old
+34560,Germany,,,,Yes,,,,false,,,false,18-24 years old
+34840,United Kingdom of Great Britain and Northern Ireland,Remote,Engineering manager,Fintech,"No, and I don't plan to",27,27.0,191082.0,true,191082.0,7.0,true,45-54 years old
+34943,Switzerland,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,"No, but I plan to soon",17,17.0,100275.0,true,100275.0,8.0,true,45-54 years old
+35086,United States of America,Remote,Security professional,Other:,"No, and I don't plan to",30,30.0,,false,,7.0,true,45-54 years old
+35249,United States of America,Remote,Engineering manager,Software Development,Yes,9,9.0,190000.0,true,190000.0,8.0,true,25-34 years old
+35453,Italy,In-person,Data engineer,,"No, and I don't plan to",25,25.0,42962.0,true,42962.0,,false,45-54 years old
+35613,United States of America,Remote,"Developer, back-end",Software Development,"No, and I don't plan to",4,4.0,144000.0,true,144000.0,5.0,true,25-34 years old
+35641,Pakistan,,"Developer, full-stack",,Yes,,,,false,,,false,Under 18 years old
+35663,Canada,,"Developer, full-stack",,Yes,1,1.0,,false,,,false,Under 18 years old
+35671,Belarus,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,3,3.0,,false,,,false,18-24 years old
+35863,Netherlands,"Hybrid (some remote, some in-person)","Developer, embedded applications or devices",Healthcare,"No, and I don't plan to",5,5.0,48333.0,true,48333.0,8.0,true,25-34 years old
+36177,Sweden,"Hybrid (some remote, some in-person)","Developer, full-stack",,"No, and I don't plan to",10,10.0,61809.0,true,61809.0,,false,25-34 years old
+36245,Kenya,"Hybrid (some remote, some in-person)",Engineering manager,"Internet, Telecomm or Information Services","No, but I plan to soon",9,9.0,93023.0,true,93023.0,5.0,true,25-34 years old
+36344,Canada,,Student,,"No, but I plan to soon",,,,false,,,false,18-24 years old
+36626,Netherlands,"Hybrid (some remote, some in-person)",Scientist,Other:,"No, and I don't plan to",19,19.0,80555.0,true,80555.0,10.0,true,45-54 years old
+36703,Canada,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,37,37.0,,false,,,false,55-64 years old
+36811,France,"Hybrid (some remote, some in-person)",Student,,Yes,,,,false,,,false,18-24 years old
+36998,United States of America,Remote,"Developer, game or graphics",,Yes,5,5.0,,false,,,false,18-24 years old
+37170,Nepal,"Hybrid (some remote, some in-person)","Developer, full-stack",Other:,Yes,5,5.0,8963.0,true,8963.0,6.0,true,25-34 years old
+37205,Nepal,,Student,,Yes,,,,false,,,false,18-24 years old
+37332,Germany,"Hybrid (some remote, some in-person)",Research & Development role,Healthcare,"No, but I plan to soon",15,15.0,80555.0,true,80555.0,4.0,true,35-44 years old
+37367,Ukraine,Remote,"Developer, front-end",,Yes,5,5.0,,false,,,false,25-34 years old
+37543,India,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,1,1.0,11963.0,true,11963.0,8.0,true,18-24 years old
+37554,Austria,"Hybrid (some remote, some in-person)",Student,,Yes,Less than 1 year,0.5,,false,,,false,25-34 years old
+37562,Switzerland,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,11,11.0,,false,,5.0,true,25-34 years old
+37903,France,"Hybrid (some remote, some in-person)","Developer, full-stack",Manufacturing,Yes,3,3.0,30074.0,true,30074.0,8.0,true,25-34 years old
+37937,Belgium,"Hybrid (some remote, some in-person)","Developer, back-end",Energy,Yes,2,2.0,53703.0,true,53703.0,7.0,true,25-34 years old
+37956,Italy,,Security professional,,Yes,15,15.0,,false,,,false,55-64 years old
+38078,India,"Hybrid (some remote, some in-person)","Developer, back-end",Software Development,Yes,8,8.0,,false,,7.0,true,25-34 years old
+38261,Mexico,,"Developer, desktop or enterprise applications",,Yes,,,,false,,,false,18-24 years old
+38269,Austria,Remote,Research & Development role,,"No, and I don't plan to",7,7.0,82703.0,true,82703.0,,false,35-44 years old
+38426,Bangladesh,,"Developer, front-end",,Yes,1,1.0,,false,,,false,18-24 years old
+38762,Colombia,Remote,"Developer, full-stack",,Yes,2,2.0,,false,,,false,18-24 years old
+38940,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)",Data engineer,Retail and Consumer Services,"No, and I don't plan to",3,3.0,44586.0,true,44586.0,8.0,true,25-34 years old
+38954,United States of America,Remote,"Senior Executive (C-Suite, VP, etc.)",,"No, but I plan to soon",20,20.0,153000.0,true,153000.0,,false,55-64 years old
+39020,Canada,,Student,,"No, and I don't plan to",,,,false,,,false,Under 18 years old
+39026,Canada,,Student,,"No, and I don't plan to",,,,false,,,false,18-24 years old
+39203,India,,Student,,"No, and I don't plan to",10,10.0,,false,,,false,35-44 years old
+39434,Sweden,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,2,2.0,53224.0,true,53224.0,,false,25-34 years old
+39606,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",Manufacturing,"No, and I don't plan to",13,13.0,95000.0,true,95000.0,8.0,true,25-34 years old
+39615,United States of America,Remote,"Developer, back-end",,"No, and I don't plan to",35,35.0,145000.0,true,145000.0,,false,55-64 years old
+39761,Norway,In-person,System administrator,,"No, but I plan to soon",,,,false,,,false,55-64 years old
+39811,India,"Hybrid (some remote, some in-person)","Developer, embedded applications or devices","Internet, Telecomm or Information Services",Yes,7,7.0,26918.0,true,26918.0,6.0,true,25-34 years old
+39880,United States of America,Remote,"Developer, back-end",Computer Systems Design and Services,"No, and I don't plan to",13,13.0,175000.0,true,175000.0,7.0,true,35-44 years old
+40194,Japan,Remote,"Developer, full-stack",Software Development,Yes,Less than 1 year,0.5,,false,,6.0,true,25-34 years old
+40219,Australia,"Hybrid (some remote, some in-person)",DevOps specialist,,Yes,2,2.0,73333.0,true,73333.0,,false,25-34 years old
+40302,Germany,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",Software Development,Yes,4,4.0,55422.0,true,55422.0,8.0,true,45-54 years old
+40348,Germany,"Hybrid (some remote, some in-person)",Academic researcher,Higher Education,Yes,4,4.0,55851.0,true,55851.0,5.0,true,25-34 years old
+40488,Netherlands,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,13,13.0,,false,,,false,35-44 years old
+40624,Slovakia,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,15,15.0,32222.0,true,32222.0,9.0,true,35-44 years old
+40872,United States of America,Remote,"Developer, front-end",Manufacturing,"No, but I plan to soon",27,27.0,,false,,8.0,true,55-64 years old
+40954,Netherlands,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",Manufacturing,Yes,5,5.0,53703.0,true,53703.0,7.0,true,25-34 years old
+41164,United States of America,In-person,"Developer, desktop or enterprise applications",,"No, and I don't plan to",2,2.0,124000.0,true,124000.0,,false,35-44 years old
+41201,El Salvador,Remote,"Developer, back-end",Manufacturing,"No, but I plan to soon",16,16.0,,false,,10.0,true,35-44 years old
+41387,Germany,,"Developer, back-end",,Yes,6,6.0,,false,,,false,18-24 years old
+41513,Hong Kong (S.A.R.),In-person,"Developer, full-stack",Software Development,Yes,2,2.0,,false,,1.0,true,25-34 years old
+41570,Australia,"Hybrid (some remote, some in-person)","Developer, mobile","Transportation, or Supply Chain",Yes,6,6.0,,false,,2.0,true,25-34 years old
+41615,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",,"No, but I plan to soon",32,32.0,,false,,,false,45-54 years old
+41639,Slovakia,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,4,4.0,,false,,8.0,true,18-24 years old
+41691,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack","Internet, Telecomm or Information Services","No, and I don't plan to",17,17.0,,false,,7.0,true,35-44 years old
+41725,India,"Hybrid (some remote, some in-person)",Research & Development role,,Yes,25,25.0,,false,,,false,45-54 years old
+41777,Germany,Remote,"Developer, full-stack",Healthcare,Yes,42,42.0,,false,,8.0,true,55-64 years old
+42242,Italy,In-person,Hardware Engineer,Manufacturing,"No, but I plan to soon",27,27.0,,false,,10.0,true,55-64 years old
+42252,Armenia,Remote,"Developer, mobile",,"No, and I don't plan to",33,33.0,,false,,,false,55-64 years old
+42277,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)","Developer, front-end",,Yes,3,3.0,,false,,,false,35-44 years old
+42460,Canada,Remote,System administrator,,"No, and I don't plan to",30,30.0,,false,,,false,45-54 years old
+42674,Germany,"Hybrid (some remote, some in-person)",Academic researcher,Higher Education,"No, but I plan to soon",Less than 1 year,0.5,,false,,7.0,true,35-44 years old
+42756,United States of America,,Student,,"No, and I don't plan to",,,,false,,,false,35-44 years old
+42764,United States of America,"Hybrid (some remote, some in-person)","Engineer, site reliability",,"No, but I plan to soon",30,30.0,,false,,,false,55-64 years old
+42778,United States of America,,Data or business analyst,,Yes,,,,false,,,false,Under 18 years old
+43161,United States of America,Remote,"Developer, AI",Software Development,"No, but I plan to soon",8,8.0,,false,,5.0,true,35-44 years old
+43230,Germany,"Hybrid (some remote, some in-person)","Developer, mobile",,Yes,6,6.0,,false,,,false,25-34 years old
+43359,Netherlands,,Student,,Yes,2,2.0,,false,,,false,18-24 years old
+43508,,"Hybrid (some remote, some in-person)",,,,,,,false,,,false,18-24 years old
+43654,,Remote,"Developer, full-stack",,Yes,3,3.0,,false,,,false,25-34 years old
+44135,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,35-44 years old
+44218,Switzerland,"Hybrid (some remote, some in-person)",Data engineer,Manufacturing,Yes,6,6.0,,false,,5.0,true,25-34 years old
+44263,,Remote,,,Yes,,,,false,,,false,25-34 years old
+44435,Canada,Remote,"Developer, back-end","Transportation, or Supply Chain",Yes,7,7.0,,false,,7.0,true,25-34 years old
+44832,United States of America,,"Developer, back-end",,"No, and I don't plan to",,,,false,,,false,Prefer not to say
+44912,Canada,In-person,"Developer, mobile",,,,,,false,,,false,25-34 years old
+44996,Netherlands,In-person,"Developer, back-end",,Yes,9,9.0,,false,,,false,25-34 years old
+44999,France,"Hybrid (some remote, some in-person)",Academic researcher,,Yes,5,5.0,,false,,,false,25-34 years old
+45100,United States of America,Remote,"Developer, desktop or enterprise applications",Manufacturing,"No, but I plan to soon",7,7.0,,false,,7.0,true,25-34 years old
+45169,United States of America,,Student,,Yes,2,2.0,,false,,,false,18-24 years old
+45551,United States of America,"Hybrid (some remote, some in-person)","Developer, embedded applications or devices",Manufacturing,Yes,10,10.0,,false,,7.0,true,25-34 years old
+45587,United States of America,Remote,Engineering manager,Fintech,Yes,14,14.0,,false,,7.0,true,25-34 years old
+45765,Czech Republic,"Hybrid (some remote, some in-person)",Scientist,Banking/Financial Services,Yes,5,5.0,,false,,7.0,true,25-34 years old
+45766,Austria,"Hybrid (some remote, some in-person)","Developer, full-stack",Government,"No, and I don't plan to",6,6.0,,false,,7.0,true,25-34 years old
+46043,Brazil,Remote,"Developer, full-stack",,Yes,12,12.0,,false,,,false,35-44 years old
+46074,Germany,"Hybrid (some remote, some in-person)","Developer, back-end",Software Development,Yes,7,7.0,,false,,4.0,true,25-34 years old
+46127,Guatemala,Remote,"Developer, full-stack",,Yes,13,13.0,,false,,,false,25-34 years old
+46142,,"Hybrid (some remote, some in-person)","Developer, full-stack",,,5,5.0,,false,,,false,25-34 years old
+46210,Czech Republic,Remote,"Developer, back-end",Other:,"No, and I don't plan to",22,22.0,,false,,10.0,true,35-44 years old
+46214,Canada,,"Developer, full-stack",,"No, and I don't plan to",40,40.0,,false,,,false,55-64 years old
+46259,United Kingdom of Great Britain and Northern Ireland,Remote,"Developer, full-stack",Software Development,Yes,8,8.0,,false,,7.0,true,25-34 years old
+46435,Australia,Remote,Engineering manager,Software Development,"No, and I don't plan to",8,8.0,,false,,7.0,true,25-34 years old
+46468,Singapore,"Hybrid (some remote, some in-person)","Developer, back-end",Banking/Financial Services,"No, but I plan to soon",15,15.0,,false,,8.0,true,35-44 years old
+46712,United States of America,"Hybrid (some remote, some in-person)",Other (please specify):,,Yes,23,23.0,,false,,,false,45-54 years old
+46921,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,18-24 years old
+46965,China,,Student,,Yes,,,,false,,,false,18-24 years old
+47217,Austria,"Hybrid (some remote, some in-person)",Other (please specify):,,"No, but I plan to soon",2,2.0,,false,,,false,25-34 years old
+47417,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,25-34 years old
+47535,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,25-34 years old
+47690,India,"Hybrid (some remote, some in-person)","Developer, front-end",Software Development,Yes,8,8.0,,false,,10.0,true,25-34 years old
+47695,,"Hybrid (some remote, some in-person)",,,,,,,false,,,false,25-34 years old
+47728,Israel,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,3,3.0,,false,,8.0,true,18-24 years old
+47928,,"Hybrid (some remote, some in-person)",Academic researcher,,,Less than 1 year,0.5,,false,,,false,Prefer not to say
+47931,Sweden,"Hybrid (some remote, some in-person)",Other (please specify):,Other:,"No, but I plan to soon",17,17.0,,false,,7.0,true,35-44 years old
+47962,Slovakia,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,8,8.0,,false,,,false,25-34 years old
+48012,Ukraine,Remote,"Developer, full-stack",,Yes,10,10.0,,false,,,false,25-34 years old
+48043,Czech Republic,Remote,"Developer, full-stack",,Yes,8,8.0,,false,,,false,25-34 years old
+48118,Czech Republic,"Hybrid (some remote, some in-person)","Developer, full-stack",Other:,Yes,5,5.0,,false,,8.0,true,25-34 years old
+48185,Austria,In-person,Other (please specify):,Media & Advertising Services,Yes,,,,false,,7.0,true,25-34 years old
+48589,United States of America,Remote,DevOps specialist,Software Development,"No, and I don't plan to",12,12.0,,false,,8.0,true,25-34 years old
+48727,Austria,,Student,,Yes,3,3.0,,false,,,false,25-34 years old
+49147,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",,"No, and I don't plan to",11,11.0,,false,,,false,35-44 years old
+49161,,In-person,,,,,,,false,,,false,25-34 years old
+49291,Sweden,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,5,5.0,,false,,,false,25-34 years old
+49322,Canada,In-person,"Developer, full-stack",Energy,Yes,10,10.0,,false,,10.0,true,25-34 years old
+49325,United States of America,Remote,"Developer, full-stack",Software Development,Yes,25,25.0,,false,,10.0,true,45-54 years old
+49625,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,25-34 years old
+49718,,Remote,,,Yes,,,,false,,,false,35-44 years old
+49866,,,,,Yes,,,,false,,,false,18-24 years old
+49934,Russian Federation,,"Developer, back-end",,Yes,2,2.0,,false,,,false,18-24 years old
+49992,"Iran, Islamic Republic of...",,"Developer, back-end",,Yes,1,1.0,,false,,,false,Under 18 years old
+50057,Suriname,Remote,"Developer, full-stack",Software Development,Yes,30,30.0,,false,,9.0,true,45-54 years old
+50083,Turkey,,Student,,"No, but I plan to soon",,,,false,,,false,18-24 years old
+50147,Germany,Remote,Project manager,,Yes,,,,false,,,false,45-54 years old
+50320,Germany,Remote,"Developer, full-stack",,Yes,3,3.0,,false,,,false,Under 18 years old
+50481,Netherlands,In-person,"Developer, full-stack",Retail and Consumer Services,Yes,20,20.0,,false,,9.0,true,45-54 years old
+50508,Germany,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",Banking/Financial Services,Yes,12,12.0,,false,,6.0,true,35-44 years old
+50621,United States of America,"Hybrid (some remote, some in-person)","Engineer, site reliability",Software Development,"No, and I don't plan to",15,15.0,,false,,7.0,true,25-34 years old
+50649,Russian Federation,"Hybrid (some remote, some in-person)",Security professional,,"No, but I plan to soon",,,,false,,,false,25-34 years old
+50750,Israel,"Hybrid (some remote, some in-person)","Developer, back-end",Banking/Financial Services,Yes,15,15.0,,false,,6.0,true,45-54 years old
+51091,Poland,"Hybrid (some remote, some in-person)","Developer, embedded applications or devices",Other:,Yes,9,9.0,,false,,6.0,true,25-34 years old
+51143,Germany,"Hybrid (some remote, some in-person)","Developer, back-end",Banking/Financial Services,Yes,4,4.0,,false,,8.0,true,25-34 years old
+51402,India,,"Developer, mobile",,"No, and I don't plan to",2,2.0,,false,,,false,18-24 years old
+51677,United States of America,Remote,"Developer, back-end",Healthcare,"No, and I don't plan to",19,19.0,,false,,5.0,true,35-44 years old
+51696,Spain,,Student,,"No, and I don't plan to",,,,false,,,false,18-24 years old
+52014,Germany,"Hybrid (some remote, some in-person)",Product manager,Software Development,"No, and I don't plan to",45,45.0,,false,,7.0,true,55-64 years old
+52130,Romania,"Hybrid (some remote, some in-person)","Developer, back-end",Other:,"No, but I plan to soon",2,2.0,,false,,3.0,true,18-24 years old
+52359,India,"Hybrid (some remote, some in-person)",Research & Development role,,"No, but I plan to soon",10,10.0,,false,,,false,25-34 years old
+52415,Denmark,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,5,5.0,,false,,,false,25-34 years old
+52627,Germany,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,3,3.0,,false,,,false,25-34 years old
+52716,Brazil,Remote,Data engineer,"Internet, Telecomm or Information Services",Yes,4,4.0,,false,,7.0,true,18-24 years old
+52769,United States of America,"Hybrid (some remote, some in-person)","Developer, full-stack",Energy,Yes,20,20.0,,false,,7.0,true,45-54 years old
+52780,Italy,Remote,Research & Development role,Software Development,"No, and I don't plan to",12,12.0,,false,,9.0,true,25-34 years old
+52811,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,28,28.0,,false,,6.0,true,45-54 years old
+53101,Bulgaria,Remote,"Developer, back-end",Software Development,"No, and I don't plan to",14,14.0,,false,,10.0,true,35-44 years old
+53176,Russian Federation,Remote,"Developer, full-stack",Retail and Consumer Services,"No, and I don't plan to",14,14.0,,false,,5.0,true,35-44 years old
+53247,Ukraine,Remote,Data scientist or machine learning specialist,Software Development,Yes,4,4.0,,false,,7.0,true,25-34 years old
+53254,Poland,Remote,"Developer, back-end",Software Development,Yes,12,12.0,,false,,8.0,true,35-44 years old
+53419,,Remote,,,Yes,,,,false,,,false,45-54 years old
+53916,Brazil,Remote,Developer Advocate,,Yes,6,6.0,,false,,,false,25-34 years old
+54003,Madagascar,In-person,"Developer, embedded applications or devices",,Yes,,,,false,,,false,18-24 years old
+54167,United Kingdom of Great Britain and Northern Ireland,"Hybrid (some remote, some in-person)","Developer, full-stack",Energy,Yes,22,22.0,,false,,9.0,true,35-44 years old
+54213,,,,,Yes,,,,false,,,false,Prefer not to say
+54366,Germany,Remote,Other (please specify):,Software Development,"No, and I don't plan to",13,13.0,,false,,4.0,true,35-44 years old
+54373,Switzerland,"Hybrid (some remote, some in-person)",Educator,,"No, but I plan to soon",20,20.0,,false,,,false,45-54 years old
+54494,Romania,In-person,Other (please specify):,,Yes,10,10.0,,false,,,false,25-34 years old
+54562,Belgium,"Hybrid (some remote, some in-person)","Developer, back-end","Transportation, or Supply Chain",Yes,5,5.0,,false,,8.0,true,25-34 years old
+54698,France,Remote,"Developer, full-stack",,"No, and I don't plan to",11,11.0,,false,,,false,35-44 years old
+54822,,Remote,,,,,,,false,,,false,25-34 years old
+55230,Croatia,"Hybrid (some remote, some in-person)","Developer, full-stack",Software Development,Yes,1,1.0,,false,,8.0,true,18-24 years old
+55284,Austria,Remote,"Developer, full-stack",Software Development,Yes,3,3.0,,false,,7.0,true,18-24 years old
+55310,Portugal,Remote,"Developer, full-stack",Retail and Consumer Services,Yes,17,17.0,,false,,6.0,true,35-44 years old
+55468,China,,"Developer, full-stack",,Yes,9,9.0,,false,,,false,35-44 years old
+55717,United States of America,In-person,"Developer, full-stack",Retail and Consumer Services,"No, and I don't plan to",25,25.0,,false,,8.0,true,35-44 years old
+55794,Mexico,In-person,"Developer, desktop or enterprise applications",Retail and Consumer Services,"No, but I plan to soon",3,3.0,,false,,3.0,true,25-34 years old
+56188,,In-person,,,,,,,false,,,false,18-24 years old
+56439,Russian Federation,In-person,"Developer, front-end",,"No, and I don't plan to",27,27.0,,false,,,false,45-54 years old
+56442,Australia,"Hybrid (some remote, some in-person)","Developer, back-end",,Yes,6,6.0,,false,,,false,25-34 years old
+56448,,,,,,,,,false,,,false,65 years or older
+56605,New Zealand,"Hybrid (some remote, some in-person)","Developer, full-stack",Healthcare,"No, and I don't plan to",16,16.0,,false,,8.0,true,45-54 years old
+56716,Cambodia,In-person,"Developer, full-stack",Software Development,"No, but I plan to soon",4,4.0,,false,,7.0,true,35-44 years old
+56800,Pakistan,Remote,Data or business analyst,Software Development,Yes,4,4.0,,false,,6.0,true,25-34 years old
+56827,Poland,Remote,Data scientist or machine learning specialist,,Yes,3,3.0,,false,,,false,25-34 years old
+56850,,In-person,,,,,,,false,,,false,18-24 years old
+56873,,In-person,,,Yes,,,,false,,,false,25-34 years old
+56984,India,Remote,Data or business analyst,,Yes,Less than 1 year,0.5,,false,,,false,35-44 years old
+57142,,"Hybrid (some remote, some in-person)",,,,,,,false,,,false,35-44 years old
+57568,Pakistan,In-person,"Developer, desktop or enterprise applications",,Yes,3,3.0,,false,,,false,25-34 years old
+57642,Netherlands,"Hybrid (some remote, some in-person)","Developer, back-end",Computer Systems Design and Services,"No, and I don't plan to",18,18.0,,false,,5.0,true,35-44 years old
+57829,United Kingdom of Great Britain and Northern Ireland,,Student,,Yes,,,,false,,,false,18-24 years old
+57856,United Kingdom of Great Britain and Northern Ireland,,"Developer, full-stack",,"No, and I don't plan to",20,20.0,,false,,,false,45-54 years old
+58150,,"Hybrid (some remote, some in-person)","Developer, full-stack",,,14,14.0,,false,,,false,35-44 years old
+58317,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,18-24 years old
+58394,Denmark,In-person,"Developer, full-stack",,,8,8.0,,false,,,false,25-34 years old
+58420,,In-person,,,Yes,,,,false,,,false,25-34 years old
+58549,Portugal,"Hybrid (some remote, some in-person)","Developer, full-stack",,Yes,7,7.0,,false,,,false,25-34 years old
+58912,Brazil,In-person,"Developer, full-stack",Higher Education,"No, but I plan to soon",2,2.0,,false,,10.0,true,35-44 years old
+58974,India,,Student,,Yes,Less than 1 year,0.5,,false,,,false,18-24 years old
+58984,Canada,Remote,"Engineer, site reliability",,Yes,20,20.0,,false,,,false,35-44 years old
+59043,United States of America,In-person,"Developer, full-stack",,,16,16.0,,false,,,false,35-44 years old
+59313,Kenya,,"Developer, embedded applications or devices",,"No, and I don't plan to",,,,false,,,false,25-34 years old
+59420,France,,Student,,"No, and I don't plan to",,,,false,,,false,Under 18 years old
+59742,,Remote,"Developer, full-stack",,,11,11.0,,false,,,false,25-34 years old
+60059,Romania,Remote,Engineering manager,,Yes,8,8.0,,false,,,false,25-34 years old
+60219,United States of America,In-person,,,Yes,Less than 1 year,0.5,,false,,,false,18-24 years old
+60534,,"Hybrid (some remote, some in-person)",,,,,,,false,,,false,45-54 years old
+60543,,In-person,,,,Less than 1 year,0.5,,false,,,false,18-24 years old
+60590,,In-person,,,,,,,false,,,false,25-34 years old
+60600,,,,,,,,,false,,,false,18-24 years old
+60618,,"Hybrid (some remote, some in-person)","Developer, full-stack",,,27,27.0,,false,,,false,45-54 years old
+60695,,"Hybrid (some remote, some in-person)",,,"No, and I don't plan to",1,1.0,,false,,,false,18-24 years old
+61082,United States of America,In-person,"Developer, full-stack",Manufacturing,Yes,4,4.0,,false,,3.0,true,25-34 years old
+61351,Brazil,Remote,"Developer, full-stack",,Yes,20,20.0,,false,,,false,35-44 years old
+61482,,,,,Yes,,,,false,,,false,18-24 years old
+61568,,,,,,,,,false,,,false,25-34 years old
+61589,Australia,In-person,Data scientist or machine learning specialist,,Yes,5,5.0,,false,,,false,35-44 years old
+61608,,In-person,Academic researcher,,,5,5.0,,false,,,false,25-34 years old
+61678,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,25-34 years old
+61727,,Remote,"Developer, full-stack",,,4,4.0,,false,,,false,18-24 years old
+61819,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,35-44 years old
+61840,Switzerland,"Hybrid (some remote, some in-person)","Developer, full-stack",Energy,Yes,28,28.0,,false,,8.0,true,45-54 years old
+61889,,"Hybrid (some remote, some in-person)",,,Yes,,,,false,,,false,18-24 years old
+61945,,In-person,,,,,,,false,,,false,25-34 years old
+62027,Viet Nam,Remote,Research & Development role,,Yes,4,4.0,,false,,,false,25-34 years old
+62079,,In-person,,,Yes,,,,false,,,false,25-34 years old
+62300,India,Remote,"Developer, back-end",Software Development,"No, but I plan to soon",10,10.0,,false,,8.0,true,35-44 years old
+62605,Netherlands,"Hybrid (some remote, some in-person)","Developer, front-end",Other:,Yes,6,6.0,,false,,7.0,true,25-34 years old
+62725,,Remote,,,Yes,,,,false,,,false,35-44 years old
+62918,,Remote,,,,,,,false,,,false,35-44 years old
+62938,,Remote,,,Yes,,,,false,,,false,18-24 years old
+63128,Germany,"Hybrid (some remote, some in-person)","Developer, desktop or enterprise applications",Software Development,Yes,12,12.0,,false,,2.0,true,35-44 years old
+63525,United States of America,,Student,,Yes,,,,false,,,false,Under 18 years old
+63640,,Remote,,,,,,,false,,,false,18-24 years old
+63702,,Remote,,,,,,,false,,,false,35-44 years old
+63779,,Remote,,,"No, and I don't plan to",1,1.0,,false,,,false,18-24 years old
+63987,Slovenia,"Hybrid (some remote, some in-person)","Developer, embedded applications or devices",Computer Systems Design and Services,Yes,28,28.0,,false,,6.0,true,45-54 years old
+64173,,In-person,"Developer, desktop or enterprise applications",,,1,1.0,,false,,,false,25-34 years old
+65184,,In-person,,,,,,,false,,,false,35-44 years old
+65214,,Remote,,,Yes,,,,false,,,false,25-34 years old

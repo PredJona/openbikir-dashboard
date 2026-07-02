@@ -9,14 +9,14 @@ import type {
 import { mean } from "./stats";
 
 export function dashboardInsight(summary: WorkbookSummary): string {
-  return `El workbook combina ${summary.officialTotalResponses.toLocaleString("es-PA")} respuestas oficiales agregadas con una muestra fila por fila de ${summary.sampleResponses} registros. La lectura correcta separa ambos alcances: los agregados describen el total oficial y la muestra permite recalcular análisis exploratorios reproducibles.`;
+  return `La app usa ${summary.officialTotalResponses.toLocaleString("es-PA")} respuestas limpias como fuente principal. La muestra de ${summary.sampleResponses} registros queda como referencia histórica para validar contra el Excel anterior.`;
 }
 
 export function dataQualityInsight(rows: DeveloperResponse[]): string {
-  const salaryN = rows.filter((row) => row.convertedCompYearly !== null).length;
+  const salaryN = rows.filter((row) => row.convertedCompYearlyP99 !== null).length;
   const jobSatN = rows.filter((row) => row.jobSat !== null).length;
   const expN = rows.filter((row) => row.yearsCodeProNum !== null).length;
-  return `En la muestra hay ${expN} experiencias válidas, ${salaryN} salarios válidos y ${jobSatN} valores de satisfacción. Los faltantes se conservan en la tabla, pero se excluyen del cálculo específico donde falten.`;
+  return `En el dataset limpio hay ${expN.toLocaleString("es-PA")} experiencias válidas, ${salaryN.toLocaleString("es-PA")} salarios <= P99 y ${jobSatN.toLocaleString("es-PA")} valores de satisfacción. Los faltantes se conservan en la tabla, pero se excluyen del cálculo específico donde falten.`;
 }
 
 export function frequencySummary(rows: FrequencyRow[]): string {
@@ -29,8 +29,8 @@ export function frequencySummary(rows: FrequencyRow[]): string {
 export function salaryInsight(official: OfficialWorkbookData): string {
   const remote = official.salaryGroups.find((section) => section.variable === "RemoteWork");
   const top = remote?.rows[0];
-  if (!top) return "No hay agregados salariales oficiales disponibles.";
-  return `En los agregados oficiales, ${top.category} muestra la mediana salarial más alta dentro de modalidad laboral (${(top.median ?? 0).toLocaleString("es-PA", { maximumFractionDigits: 0 })} USD). Esto describe asociación observada, no efecto causal.`;
+  if (!top) return "No hay referencia salarial histórica disponible.";
+  return `En la referencia histórica del Excel, ${top.category} muestra la mediana salarial más alta dentro de modalidad laboral (${(top.median ?? 0).toLocaleString("es-PA", { maximumFractionDigits: 0 })} USD). Esto describe asociación observada, no efecto causal.`;
 }
 
 export function probabilityInsight(rows: ReferenceProbabilityRow[]): string {
@@ -39,10 +39,10 @@ export function probabilityInsight(rows: ReferenceProbabilityRow[]): string {
 }
 
 export function regressionSummary(result: RegressionResult | null): string {
-  if (!result) return "No hay suficientes pares salario-experiencia en la muestra para recalcular un modelo lineal.";
+  if (!result) return "No hay suficientes pares salario-experiencia en el dataset limpio para recalcular un modelo lineal.";
   return `${result.equation}. Correlación ${result.strength} (r = ${result.pearson.toFixed(3)}, R² = ${result.rSquared.toFixed(3)}, n = ${result.sampleSize}).`;
 }
 
 export function sampleSalaryMean(rows: DeveloperResponse[]): number | null {
-  return mean(rows.map((row) => row.convertedCompYearly).filter((value): value is number => Number.isFinite(value)));
+  return mean(rows.map((row) => row.convertedCompYearlyP99).filter((value): value is number => Number.isFinite(value)));
 }

@@ -29,7 +29,7 @@ export function DescriptiveStats({ rows, official }: { rows: DeveloperResponse[]
           </select>
         </div>
         <div className="mt-4 rounded-2xl tinted-panel p-4 text-sm leading-6 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
-          Scope principal: <strong>sample_500</strong>. Tipo de variable: <strong className="capitalize">{variable.kind}</strong>.{" "}
+          Scope principal: <strong>full_clean_dataset</strong>. Tipo de variable: <strong className="capitalize">{variable.kind}</strong>.{" "}
           {variable.kind === "nominal" ? "Solo se calculan frecuencias y moda." : "Los descriptivos se calculan con los valores válidos disponibles."}
         </div>
       </section>
@@ -37,14 +37,14 @@ export function DescriptiveStats({ rows, official }: { rows: DeveloperResponse[]
         <section className="app-card p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="font-bold text-slate-950 dark:text-white">Descriptivos recalculados</h3>
-            <span className="accent-pill">sample_500 · n válido {numeric.length || labels.length}</span>
+            <span className="accent-pill">full_clean_dataset · n válido {(numeric.length || labels.length).toLocaleString("es-PA")}</span>
           </div>
           <DescriptiveTable rows={measures} />
         </section>
         <section className="app-card p-5">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="font-bold text-slate-950 dark:text-white">Referencia oficial</h3>
-            <span className="accent-pill">official_aggregate</span>
+            <h3 className="font-bold text-slate-950 dark:text-white">Referencia histórica</h3>
+            <span className="accent-pill">historical_reference</span>
           </div>
           {officialRow ? (
             <div className="mt-4 grid gap-3">

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { OfficialWorkbookData, WorkbookLoadResult, WorkbookSummary } from "../types/developer";
+import type { WorkbookLoadResult, WorkbookSummary } from "../types/developer";
 import { loadWorkbookFromFile, loadWorkbookFromUrl, parseWorkbook } from "../lib/workbookLoader";
 import { buildFrequencyTable, dominantCategory } from "../lib/frequencies";
+import { loadCleanDatasetFromUrl, type CleanDatasetLoadResult } from "../lib/cleanDatasetLoader";
 
 const UPLOADED_WORKBOOK_KEY = "stackdev-stats-uploaded-workbook";
 const LEGACY_WORKBOOK_KEYS = ["sofia-stats-uploaded-workbook"];
@@ -13,33 +14,42 @@ interface StoredWorkbook {
   savedAt: string;
 }
 
-function countValue(official: OfficialWorkbookData, indicator: string): number {
-  const row = official.counts.find((item) => item.indicator.toLowerCase() === indicator.toLowerCase());
-  return row?.value ?? 0;
+function categoryPercent(rows: WorkbookLoadResult["cleanRows"], field: keyof WorkbookLoadResult["cleanRows"][number], category: string): number {
+  const table = buildFrequencyTable(rows.map((row) => String(row[field] ?? "")));
+  return table.find((row) => row.category === category)?.percentage ?? 0;
 }
 
-function officialFrequencyPercent(official: OfficialWorkbookData, variable: string, category: string): number {
-  const section = official.frequencies.find((item) => item.variable === variable);
-  const row = section?.rows.find((item) => item.category === category);
-  return row?.percentage ?? 0;
+function composeLoadResult(clean: CleanDatasetLoadResult, reference: WorkbookLoadResult): WorkbookLoadResult {
+  return {
+    cleanRows: clean.rows,
+    sampleRows: reference.sampleRows,
+    official: reference.official,
+    warnings: [...clean.warnings, ...reference.warnings],
+    sourceName: clean.sourceName,
+    sourceType: "clean_json",
+    referenceSourceName: reference.sourceName,
+    referenceSourceType: reference.sourceType === "uploaded" ? "uploaded" : "official",
+    sheetName: "stackoverflow_clean.json",
+    loadedAt: clean.loadedAt,
+  };
 }
 
 export function buildWorkbookSummary(result: WorkbookLoadResult): WorkbookSummary {
-  const rows = result.sampleRows;
-  const topCountrySample = dominantCategory(buildFrequencyTable(rows.map((row) => row.country)))?.category ?? "Sin dato";
-  const countrySection = result.official.frequencies.find((item) => item.variable === "Country");
-  const topCountryOfficial = countrySection?.rows.find((row) => row.category !== "Sin dato")?.category ?? "Sin dato";
+  const rows = result.cleanRows;
+  const topCountrySample = dominantCategory(buildFrequencyTable(result.sampleRows.map((row) => row.country)))?.category ?? "Sin dato";
+  const topCountryOfficial =
+    dominantCategory(buildFrequencyTable(rows.map((row) => row.country)).filter((row) => row.category !== "Sin dato"))?.category ?? "Sin dato";
 
   return {
-    officialTotalResponses: countValue(result.official, "Total respuestas"),
-    sampleResponses: rows.length,
-    variablesAnalyzed: result.official.dictionary.length,
-    salaryValidOfficial: countValue(result.official, "Respuestas con salario anual válido"),
-    salaryValidSample: rows.filter((row) => row.convertedCompYearly !== null).length,
-    jobSatValidOfficial: countValue(result.official, "Respuestas con satisfacción laboral"),
-    jobSatValidSample: rows.filter((row) => row.jobSat !== null).length,
-    aiAdoptionPercent: officialFrequencyPercent(result.official, "AISelect", "Yes"),
-    remoteWorkPercent: officialFrequencyPercent(result.official, "RemoteWork", "Remote"),
+    officialTotalResponses: rows.length,
+    sampleResponses: result.sampleRows.length,
+    variablesAnalyzed: result.official.dictionary.length || 9,
+    salaryValidOfficial: rows.filter((row) => row.convertedCompYearlyP99 !== null).length,
+    salaryValidSample: result.sampleRows.filter((row) => row.convertedCompYearlyP99 !== null).length,
+    jobSatValidOfficial: rows.filter((row) => row.jobSat !== null).length,
+    jobSatValidSample: result.sampleRows.filter((row) => row.jobSat !== null).length,
+    aiAdoptionPercent: categoryPercent(rows, "aiSelect", "Yes"),
+    remoteWorkPercent: categoryPercent(rows, "remoteWork", "Remote"),
     topCountryOfficial,
     topCountrySample,
   };
@@ -90,9 +100,19 @@ export function useWorkbookData() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
-  const loadOfficial = useCallback(async () => {
-    const payload = await loadWorkbookFromUrl();
-    setResult(payload);
+  const loadOfficialReference = useCallback(async () => {
+    const reference = await loadWorkbookFromUrl();
+    setResult((current) => {
+      if (!current) return reference;
+      return {
+        ...current,
+        sampleRows: reference.sampleRows,
+        official: reference.official,
+        warnings: [...current.cleanRows.flatMap((row) => row.warnings), ...reference.warnings],
+        referenceSourceName: reference.sourceName,
+        referenceSourceType: "official",
+      };
+    });
     setError("");
   }, []);
 
@@ -101,24 +121,23 @@ export function useWorkbookData() {
     async function load() {
       try {
         setLoading(true);
+        const clean = await loadCleanDatasetFromUrl();
         const stored = readStoredWorkbook();
+        let reference: WorkbookLoadResult;
         if (stored) {
           try {
             const buffer = dataUrlToArrayBuffer(stored.dataUrl);
-            const payload = parseWorkbook(buffer, stored.name, "uploaded");
-            if (active) {
-              setResult(payload);
-              setError("");
-            }
-            return;
+            reference = parseWorkbook(buffer, stored.name, "uploaded");
           } catch {
             localStorage.removeItem(UPLOADED_WORKBOOK_KEY);
             LEGACY_WORKBOOK_KEYS.forEach((key) => localStorage.removeItem(key));
             if (active) setError("No se pudo restaurar el workbook cargado anteriormente. Se cargó el oficial.");
+            reference = await loadWorkbookFromUrl();
           }
+        } else {
+          reference = await loadWorkbookFromUrl();
         }
-        const payload = await loadWorkbookFromUrl();
-        if (active) setResult(payload);
+        if (active) setResult(composeLoadResult(clean, reference));
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : "No se pudieron cargar los datos.");
       } finally {
@@ -139,7 +158,17 @@ export function useWorkbookData() {
       const [payload, dataUrl] = await Promise.all([loadWorkbookFromFile(file), fileToDataUrl(file)]);
       localStorage.setItem(UPLOADED_WORKBOOK_KEY, JSON.stringify({ name: file.name, dataUrl, savedAt: new Date().toISOString() }));
       LEGACY_WORKBOOK_KEYS.forEach((key) => localStorage.removeItem(key));
-      setResult(payload);
+      setResult((current) => {
+        if (!current) return payload;
+        return {
+          ...current,
+          sampleRows: payload.sampleRows,
+          official: payload.official,
+          warnings: [...current.cleanRows.flatMap((row) => row.warnings), ...payload.warnings],
+          referenceSourceName: payload.sourceName,
+          referenceSourceType: "uploaded",
+        };
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : "No se pudo cargar el workbook seleccionado.");
     } finally {
@@ -152,23 +181,26 @@ export function useWorkbookData() {
       setUploading(true);
       localStorage.removeItem(UPLOADED_WORKBOOK_KEY);
       LEGACY_WORKBOOK_KEYS.forEach((key) => localStorage.removeItem(key));
-      await loadOfficial();
+      await loadOfficialReference();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo restaurar el workbook oficial.");
+      setError(err instanceof Error ? err.message : "No se pudo restaurar el workbook de referencia.");
     } finally {
       setUploading(false);
     }
-  }, [loadOfficial]);
+  }, [loadOfficialReference]);
 
   const summary = useMemo(() => (result ? buildWorkbookSummary(result) : null), [result]);
 
   return {
     workbook: result,
-    rows: result?.sampleRows ?? [],
+    rows: result?.cleanRows ?? [],
+    sampleRows: result?.sampleRows ?? [],
     official: result?.official ?? null,
     summary,
     warnings: result?.warnings ?? [],
     source: result,
+    referenceSourceName: result?.referenceSourceName,
+    referenceSourceType: result?.referenceSourceType,
     loading,
     uploading,
     error,

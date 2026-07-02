@@ -29,18 +29,19 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
   const [officialVariable, setOfficialVariable] = useState("RemoteWork");
   const [sampleGroup, setSampleGroup] = useState<(typeof SAMPLE_GROUPS)[number]["key"]>("remoteWork");
   const officialSection = findSection(official, officialVariable);
+  const minimumN = sampleGroup === "country" || sampleGroup === "industry" ? 150 : 1;
   const sampleRows = useMemo(
-    () => topGroups(groupedNumericSummary(rows, sampleGroup, "convertedCompYearly", 1), 10),
-    [rows, sampleGroup],
+    () => topGroups(groupedNumericSummary(rows, sampleGroup, "convertedCompYearlyP99", minimumN), 10),
+    [minimumN, rows, sampleGroup],
   );
-  const salaryN = rows.filter((row) => row.convertedCompYearly !== null).length;
-  const officialN = official.counts.find((row) => row.indicator === "Respuestas con salario <= percentil 99")?.value ?? 0;
+  const salaryN = rows.filter((row) => row.convertedCompYearlyP99 !== null).length;
+  const referenceN = official.counts.find((row) => row.indicator === "Respuestas con salario <= percentil 99")?.value ?? 0;
 
   return (
     <>
       <section className="grid gap-4 sm:grid-cols-3">
-        <StatCard title="Salarios oficiales <= P99" value={officialN.toLocaleString("es-PA")} detail="Scope: official_aggregate." icon={Database} />
-        <StatCard title="Salarios en muestra" value={String(salaryN)} detail="Scope: sample_500; evidencia limitada." icon={Rows3} />
+        <StatCard title="Salarios <= P99" value={salaryN.toLocaleString("es-PA")} detail="Scope: full_clean_dataset." icon={Database} />
+        <StatCard title="Referencia Excel" value={referenceN.toLocaleString("es-PA")} detail="Histórico/validación, no fuente principal." icon={Rows3} />
         <StatCard title="Regla de lectura" value="No causal" detail="Comparaciones descriptivas por grupo." icon={TriangleAlert} />
       </section>
 
@@ -49,7 +50,7 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Comparaciones salariales</h2>
             <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              {salaryInsight(official)} La muestra tiene pocos salarios válidos; se usa como recálculo exploratorio, no como conclusión general.
+              El cálculo principal usa salarios limpios menores o iguales al P99 desde las 65,437 filas. {salaryInsight(official)}
             </p>
           </div>
           <BadgeDollarSign className="h-6 w-6 accent-text" />
@@ -60,8 +61,8 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
         <section className="app-card p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-bold text-slate-950 dark:text-white">Agregado oficial</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Scope: official_aggregate.</p>
+              <h3 className="font-bold text-slate-950 dark:text-white">Referencia histórica del Excel</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Scope: historical_reference.</p>
             </div>
             <select className="control" value={officialVariable} onChange={(event) => setOfficialVariable(event.target.value)}>
               {OFFICIAL_OPTIONS.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
@@ -90,7 +91,7 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
         </section>
 
         <BarChartCard
-          title={`Mediana salarial oficial: ${OFFICIAL_OPTIONS.find((item) => item.key === officialVariable)?.label ?? officialVariable}`}
+          title={`Mediana salarial referencia: ${OFFICIAL_OPTIONS.find((item) => item.key === officialVariable)?.label ?? officialVariable}`}
           data={(officialSection?.rows ?? []).map((row) => ({ name: row.category, value: row.median ?? 0 }))}
         />
       </div>
@@ -99,8 +100,8 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
         <section className="app-card p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-bold text-slate-950 dark:text-white">Recálculo desde muestra</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Scope: sample_500; n válido por grupo.</p>
+              <h3 className="font-bold text-slate-950 dark:text-white">Recálculo desde dataset limpio</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Scope: full_clean_dataset; país/industria requieren n de al menos 150.</p>
             </div>
             <select className="control" value={sampleGroup} onChange={(event) => setSampleGroup(event.target.value as typeof sampleGroup)}>
               {SAMPLE_GROUPS.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
@@ -126,7 +127,7 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
             </table>
           </div>
         </section>
-        <BarChartCard title="Mediana salarial recalculada" data={sampleRows.map((row) => ({ name: row.category, value: row.median ?? 0 }))} />
+        <BarChartCard title="Mediana salarial P99 recalculada" data={sampleRows.map((row) => ({ name: row.category, value: row.median ?? 0 }))} />
       </div>
     </>
   );

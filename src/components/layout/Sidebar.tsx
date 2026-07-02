@@ -44,7 +44,9 @@ interface SidebarProps {
   sourceType?: DataSourceType;
 }
 
-export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, sourceType = "official" }: SidebarProps) {
+export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, sourceType = "clean_json" }: SidebarProps) {
+  const sourceLabel = sourceType === "clean_json" ? "JSON limpio" : sourceType === "uploaded" ? "workbook cargado" : "workbook oficial";
+
   return (
     <aside
       className={`fixed inset-y-0 left-0 z-40 w-72 border-r border-white/70 bg-white/90 px-4 py-5 shadow-soft backdrop-blur-xl transition dark:border-slate-700 dark:bg-ink-900/95 lg:sticky lg:top-0 lg:block lg:h-screen lg:translate-x-0 ${
@@ -89,7 +91,7 @@ export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, so
       <div className="absolute bottom-5 left-4 right-4 rounded-2xl border accent-border accent-soft p-4 text-sm dark:border-slate-700 dark:bg-slate-800">
         <p className="font-semibold accent-text">Datos activos</p>
         <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
-          {totalRows} filas de muestra · {sourceType === "uploaded" ? "workbook cargado" : "workbook oficial"}.
+          {totalRows.toLocaleString("es-PA")} filas limpias · {sourceLabel}.
         </p>
       </div>
     </aside>

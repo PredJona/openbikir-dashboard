@@ -1,6 +1,6 @@
 export type VariableKind = "nominal" | "ordinal" | "quantitative";
 
-export type DataScope = "sample_500" | "official_aggregate" | "validated_reference";
+export type DataScope = "full_clean_dataset" | "sample_500" | "official_aggregate" | "validated_reference" | "historical_reference";
 
 export type DeveloperVariableId =
   | "country"
@@ -13,7 +13,7 @@ export type DeveloperVariableId =
   | "jobSat"
   | "age";
 
-export type DeveloperNumericField = "yearsCodeProNum" | "convertedCompYearly" | "jobSat";
+export type DeveloperNumericField = "yearsCodeProNum" | "convertedCompYearly" | "convertedCompYearlyP99" | "jobSat";
 
 export type ChartType =
   | "bar"
@@ -36,6 +36,7 @@ export interface DeveloperResponse {
   yearsCodePro: string;
   yearsCodeProNum: number | null;
   convertedCompYearly: number | null;
+  convertedCompYearlyP99: number | null;
   jobSat: number | null;
   age: string;
   warnings: string[];
@@ -234,14 +235,17 @@ export interface OfficialWorkbookData {
   chartData: OfficialGroupSection[];
 }
 
-export type DataSourceType = "official" | "uploaded";
+export type DataSourceType = "clean_json" | "official" | "uploaded";
 
 export interface WorkbookLoadResult {
+  cleanRows: DeveloperResponse[];
   sampleRows: DeveloperResponse[];
   official: OfficialWorkbookData;
   warnings: string[];
   sourceName: string;
   sourceType: DataSourceType;
+  referenceSourceName: string;
+  referenceSourceType: Extract<DataSourceType, "official" | "uploaded">;
   sheetName: string;
   loadedAt: string;
 }

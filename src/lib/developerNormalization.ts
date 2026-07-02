@@ -4,7 +4,7 @@ import { RAW_COLUMNS, normalizeKey, normalizeText } from "./developerVariables";
 type RawRow = Record<string, unknown>;
 type RawField = keyof typeof RAW_COLUMNS;
 
-const REQUIRED_FIELDS = Object.keys(RAW_COLUMNS) as RawField[];
+const REQUIRED_FIELDS = (Object.keys(RAW_COLUMNS) as RawField[]).filter((field) => field !== "convertedCompYearlyP99");
 
 const FIELD_ALIASES: Partial<Record<RawField, string[]>> = {
   responseId: ["Response ID", "Id", "ID"],
@@ -14,6 +14,7 @@ const FIELD_ALIASES: Partial<Record<RawField, string[]>> = {
   yearsCodePro: ["Years Code Pro", "Años experiencia"],
   yearsCodeProNum: ["Years Code Pro Num", "Experiencia"],
   convertedCompYearly: ["Converted Comp Yearly", "Salary", "Salario"],
+  convertedCompYearlyP99: ["Converted Comp Yearly P99", "Salary P99", "Salario P99"],
   jobSat: ["Job Sat", "Job Satisfaction", "Satisfacción"],
 };
 
@@ -83,6 +84,10 @@ export function normalizeDeveloperRow(row: RawRow, columns: Record<RawField, str
   const warnings: string[] = [];
   const rowNumber = index + 2;
   const yearsCodePro = get(row, columns, "yearsCodePro");
+  const salary = validSalary(row[columns.convertedCompYearly], warnings, rowNumber);
+  const salaryP99 = columns.convertedCompYearlyP99
+    ? validSalary(row[columns.convertedCompYearlyP99], warnings, rowNumber)
+    : salary;
 
   return {
     responseId: get(row, columns, "responseId") || String(index + 1),
@@ -93,7 +98,8 @@ export function normalizeDeveloperRow(row: RawRow, columns: Record<RawField, str
     aiSelect: get(row, columns, "aiSelect") || "Sin dato",
     yearsCodePro,
     yearsCodeProNum: validExperience(row[columns.yearsCodeProNum], yearsCodePro, warnings, rowNumber),
-    convertedCompYearly: validSalary(row[columns.convertedCompYearly], warnings, rowNumber),
+    convertedCompYearly: salary,
+    convertedCompYearlyP99: salaryP99,
     jobSat: validJobSat(row[columns.jobSat], warnings, rowNumber),
     age: get(row, columns, "age") || "Sin dato",
     warnings,

@@ -11,6 +11,8 @@ interface DashboardShellProps {
   onChangePage: (page: PageId) => void;
   sourceName?: string;
   sourceType?: DataSourceType;
+  referenceSourceName?: string;
+  referenceSourceType?: Extract<DataSourceType, "official" | "uploaded">;
   totalRows: number;
   dataBusy: boolean;
   onUploadFile: (file: File) => void;
@@ -23,6 +25,8 @@ export function DashboardShell({
   onChangePage,
   sourceName,
   sourceType,
+  referenceSourceName,
+  referenceSourceType,
   totalRows,
   dataBusy,
   onUploadFile,
@@ -43,6 +47,8 @@ export function DashboardShell({
             activePage={activePage}
             sourceName={sourceName}
             sourceType={sourceType}
+            referenceSourceName={referenceSourceName}
+            referenceSourceType={referenceSourceType}
             totalRows={totalRows}
             dataBusy={dataBusy}
             onUploadFile={onUploadFile}

@@ -1,0 +1,858 @@
+{
+  "metadata": {
+    "generatedAt": "2026-07-01T22:16:01",
+    "source": "Stack Overflow Developer Survey 2024",
+    "salaryP99": 393751.0599999984,
+    "salaryQ3P99": 107406.0,
+    "countryMinN": 150,
+    "industryMinN": 150
+  },
+  "counts": [
+    {
+      "Indicador": "Total respuestas",
+      "Valor": 65437,
+      "Procedencia": "Conteo directo del CSV crudo"
+    },
+    {
+      "Indicador": "Respuestas con país",
+      "Valor": 58930,
+      "Procedencia": "Country no vacío"
+    },
+    {
+      "Indicador": "Respuestas con modalidad laboral",
+      "Valor": 54806,
+      "Procedencia": "RemoteWork no vacío"
+    },
+    {
+      "Indicador": "Respuestas con selección de IA",
+      "Valor": 60907,
+      "Procedencia": "AISelect no vacío"
+    },
+    {
+      "Indicador": "Respuestas con salario anual válido",
+      "Valor": 23435,
+      "Procedencia": "ConvertedCompYearly > 0"
+    },
+    {
+      "Indicador": "Respuestas con salario <= percentil 99",
+      "Valor": 23200,
+      "Procedencia": "ConvertedCompYearlyP99 no vacío"
+    },
+    {
+      "Indicador": "Respuestas con satisfacción laboral",
+      "Valor": 29126,
+      "Procedencia": "JobSat entre 0 y 10"
+    },
+    {
+      "Indicador": "Respuestas con salario y experiencia válidos",
+      "Valor": 23114,
+      "Procedencia": "ConvertedCompYearlyP99 y YearsCodeProNum válidos"
+    },
+    {
+      "Indicador": "Respuestas con salario y satisfacción válidos",
+      "Valor": 15926,
+      "Procedencia": "ConvertedCompYearlyP99 y JobSat válidos"
+    }
+  ],
+  "frequencies": {
+    "Country": [
+      {
+        "Categoría": "United States of America",
+        "Frecuencia": 11095,
+        "Frecuencia relativa": 0.16955239390558857,
+        "Porcentaje": 16.95523939055886,
+        "Frecuencia acumulada": 11095,
+        "Frecuencia relativa acumulada": 0.16955239390558857,
+        "Porcentaje acumulado": 16.95523939055886
+      },
+      {
+        "Categoría": "Sin dato",
+        "Frecuencia": 6507,
+        "Frecuencia relativa": 0.09943915521799593,
+        "Porcentaje": 9.943915521799592,
+        "Frecuencia acumulada": 17602,
+        "Frecuencia relativa acumulada": 0.26899154912358453,
+        "Porcentaje acumulado": 26.89915491235845
+      },
+      {
+        "Categoría": "Germany",
+        "Frecuencia": 4947,
+        "Frecuencia relativa": 0.07559943151428092,
+        "Porcentaje": 7.559943151428092,
+        "Frecuencia acumulada": 22549,
+        "Frecuencia relativa acumulada": 0.3445909806378654,
+        "Porcentaje acumulado": 34.45909806378654
+      },
+      {
+        "Categoría": "India",
+        "Frecuencia": 4231,
+        "Frecuencia relativa": 0.06465760960924248,
+        "Porcentaje": 6.465760960924248,
+        "Frecuencia acumulada": 26780,
+        "Frecuencia relativa acumulada": 0.4092485902471079,
+        "Porcentaje acumulado": 40.92485902471079
+      },
+      {
+        "Categoría": "United Kingdom of Great Britain and Northern Ireland",
+        "Frecuencia": 3224,
+        "Frecuencia relativa": 0.04926876232101105,
+        "Porcentaje": 4.9268762321011055,
+        "Frecuencia acumulada": 30004,
+        "Frecuencia relativa acumulada": 0.45851735256811893,
+        "Porcentaje acumulado": 45.85173525681189
+      },
+      {
+        "Categoría": "Ukraine",
+        "Frecuencia": 2672,
+        "Frecuencia relativa": 0.040833167779696505,
+        "Porcentaje": 4.08331677796965,
+        "Frecuencia acumulada": 32676,
+        "Frecuencia relativa acumulada": 0.49935052034781546,
+        "Porcentaje acumulado": 49.93505203478155
+      },
+      {
+        "Categoría": "France",
+        "Frecuencia": 2110,
+        "Frecuencia relativa": 0.03224475449669147,
+        "Porcentaje": 3.2244754496691472,
+        "Frecuencia acumulada": 34786,
+        "Frecuencia relativa acumulada": 0.531595274844507,
+        "Porcentaje acumulado": 53.1595274844507
+      },
+      {
+        "Categoría": "Canada",
+        "Frecuencia": 2104,
+        "Frecuencia relativa": 0.03215306325167719,
+        "Porcentaje": 3.215306325167719,
+        "Frecuencia acumulada": 36890,
+        "Frecuencia relativa acumulada": 0.5637483380961841,
+        "Porcentaje acumulado": 56.37483380961841
+      },
+      {
+        "Categoría": "Poland",
+        "Frecuencia": 1534,
+        "Frecuencia relativa": 0.023442394975319775,
+        "Porcentaje": 2.3442394975319774,
+        "Frecuencia acumulada": 38424,
+        "Frecuencia relativa acumulada": 0.5871907330715039,
+        "Porcentaje acumulado": 58.719073307150396
+      },
+      {
+        "Categoría": "Netherlands",
+        "Frecuencia": 1449,
+        "Frecuencia relativa": 0.022143435670950687,
+        "Porcentaje": 2.2143435670950686,
+        "Frecuencia acumulada": 39873,
+        "Frecuencia relativa acumulada": 0.6093341687424546,
+        "Porcentaje acumulado": 60.93341687424546
+      },
+      {
+        "Categoría": "Otros",
+        "Frecuencia": 25564,
+        "Frecuencia relativa": 0.39066583125754545,
+        "Porcentaje": 39.06658312575455,
+        "Frecuencia acumulada": 65437,
+        "Frecuencia relativa acumulada": 1.0,
+        "Porcentaje acumulado": 100.0
+      }
+    ],
+    "RemoteWork": [
+      {
+        "Categoría": "Hybrid (some remote, some in-person)",
+        "Frecuencia": 23015,
+        "Frecuencia relativa": 0.35171233400064184,
+        "Porcentaje": 35.17123340006418,
+        "Frecuencia acumulada": 23015,
+        "Frecuencia relativa acumulada": 0.35171233400064184,
+        "Porcentaje acumulado": 35.17123340006418
+      },
+      {
+        "Categoría": "Remote",
+        "Frecuencia": 20831,
+        "Frecuencia relativa": 0.3183367208154408,
+        "Porcentaje": 31.83367208154408,
+        "Frecuencia acumulada": 43846,
+        "Frecuencia relativa acumulada": 0.6700490548160827,
+        "Porcentaje acumulado": 67.00490548160826
+      },
+      {
+        "Categoría": "In-person",
+        "Frecuencia": 10960,
+        "Frecuencia relativa": 0.1674893408927671,
+        "Porcentaje": 16.74893408927671,
+        "Frecuencia acumulada": 54806,
+        "Frecuencia relativa acumulada": 0.8375383957088497,
+        "Porcentaje acumulado": 83.75383957088496
+      },
+      {
+        "Categoría": "Sin dato",
+        "Frecuencia": 10631,
+        "Frecuencia relativa": 0.16246160429115028,
+        "Porcentaje": 16.24616042911503,
+        "Frecuencia acumulada": 65437,
+        "Frecuencia relativa acumulada": 1.0,
+        "Porcentaje acumulado": 100.0
+      }
+    ],
+    "AISelect": [
+      {
+        "Categoría": "Yes",
+        "Frecuencia": 37662,
+        "Frecuencia relativa": 0.5755459449546892,
+        "Porcentaje": 57.554594495468926,
+        "Frecuencia acumulada": 37662,
+        "Frecuencia relativa acumulada": 0.5755459449546892,
+        "Porcentaje acumulado": 57.554594495468926
+      },
+      {
+        "Categoría": "No, and I don't plan to",
+        "Frecuencia": 14837,
+        "Frecuencia relativa": 0.22673716704616653,
+        "Porcentaje": 22.673716704616652,
+        "Frecuencia acumulada": 52499,
+        "Frecuencia relativa acumulada": 0.8022831120008558,
+        "Porcentaje acumulado": 80.22831120008559
+      },
+      {
+        "Categoría": "No, but I plan to soon",
+        "Frecuencia": 8408,
+        "Frecuencia relativa": 0.12848999801335637,
+        "Porcentaje": 12.848999801335637,
+        "Frecuencia acumulada": 60907,
+        "Frecuencia relativa acumulada": 0.9307731100142121,
+        "Porcentaje acumulado": 93.07731100142121
+      },
+      {
+        "Categoría": "Sin dato",
+        "Frecuencia": 4530,
+        "Frecuencia relativa": 0.06922688998578785,
+        "Porcentaje": 6.922688998578785,
+        "Frecuencia acumulada": 65437,
+        "Frecuencia relativa acumulada": 1.0,
+        "Porcentaje acumulado": 100.0
+      }
+    ],
+    "Age": [
+      {
+        "Categoría": "25-34 years old",
+        "Frecuencia": 23911,
+        "Frecuencia relativa": 0.3654048932561089,
+        "Porcentaje": 36.54048932561089,
+        "Frecuencia acumulada": 23911,
+        "Frecuencia relativa acumulada": 0.3654048932561089,
+        "Porcentaje acumulado": 36.54048932561089
+      },
+      {
+        "Categoría": "35-44 years old",
+        "Frecuencia": 14942,
+        "Frecuencia relativa": 0.22834176383391658,
+        "Porcentaje": 22.834176383391657,
+        "Frecuencia acumulada": 38853,
+        "Frecuencia relativa acumulada": 0.5937466570900255,
+        "Porcentaje acumulado": 59.37466570900255
+      },
+      {
+        "Categoría": "18-24 years old",
+        "Frecuencia": 14098,
+        "Frecuencia relativa": 0.21544386203524,
+        "Porcentaje": 21.544386203524,
+        "Frecuencia acumulada": 52951,
+        "Frecuencia relativa acumulada": 0.8091905191252655,
+        "Porcentaje acumulado": 80.91905191252656
+      },
+      {
+        "Categoría": "45-54 years old",
+        "Frecuencia": 6249,
+        "Frecuencia relativa": 0.09549643168238153,
+        "Porcentaje": 9.549643168238154,
+        "Frecuencia acumulada": 59200,
+        "Frecuencia relativa acumulada": 0.904686950807647,
+        "Porcentaje acumulado": 90.4686950807647
+      },
+      {
+        "Categoría": "55-64 years old",
+        "Frecuencia": 2575,
+        "Frecuencia relativa": 0.039350825985298835,
+        "Porcentaje": 3.9350825985298834,
+        "Frecuencia acumulada": 61775,
+        "Frecuencia relativa acumulada": 0.9440377767929459,
+        "Porcentaje acumulado": 94.40377767929459
+      },
+      {
+        "Categoría": "Under 18 years old",
+        "Frecuencia": 2568,
+        "Frecuencia relativa": 0.0392438528661155,
+        "Porcentaje": 3.92438528661155,
+        "Frecuencia acumulada": 64343,
+        "Frecuencia relativa acumulada": 0.9832816296590614,
+        "Porcentaje acumulado": 98.32816296590615
+      },
+      {
+        "Categoría": "65 years or older",
+        "Frecuencia": 772,
+        "Frecuencia relativa": 0.011797606858505127,
+        "Porcentaje": 1.1797606858505127,
+        "Frecuencia acumulada": 65115,
+        "Frecuencia relativa acumulada": 0.9950792365175665,
+        "Porcentaje acumulado": 99.50792365175664
+      },
+      {
+        "Categoría": "Prefer not to say",
+        "Frecuencia": 322,
+        "Frecuencia relativa": 0.004920763482433485,
+        "Porcentaje": 0.49207634824334856,
+        "Frecuencia acumulada": 65437,
+        "Frecuencia relativa acumulada": 1.0,
+        "Porcentaje acumulado": 100.0
+      }
+    ]
+  },
+  "descriptives": [
+    {
+      "Variable": "ConvertedCompYearlyP99",
+      "n": 23200,
+      "media": 77810.65426724138,
+      "mediana": 64444.0,
+      "moda": 64444.0,
+      "min": 1.0,
+      "q1": 32281.0,
+      "q3": 107406.0,
+      "max": 386662.0,
+      "rango": 386661.0,
+      "varianza": 3862453192.6998525,
+      "desv_est": 62148.637898990615,
+      "cv": 0.7987163002837705,
+      "sesgo": 1.3303968987511778,
+      "curtosis": 2.2908408491461874,
+      "Fuente de cálculo": "ConvertedCompYearly válido, >0 y <= P99"
+    },
+    {
+      "Variable": "YearsCodeProNum",
+      "n": 51610,
+      "media": 10.212013175741136,
+      "mediana": 7.0,
+      "moda": 2.0,
+      "min": 0.5,
+      "q1": 3.0,
+      "q3": 15.0,
+      "max": 51.0,
+      "rango": 50.5,
+      "varianza": 82.43616717686918,
+      "desv_est": 9.079436501064874,
+      "cv": 0.8890936923811729,
+      "sesgo": 1.3483554822426425,
+      "curtosis": 1.6293408424507607,
+      "Fuente de cálculo": "YearsCodePro convertido a número, no vacío"
+    },
+    {
+      "Variable": "JobSat",
+      "n": 29126,
+      "media": 6.9350408569662845,
+      "mediana": 7.0,
+      "moda": 8.0,
+      "min": 0.0,
+      "q1": 6.0,
+      "q3": 8.0,
+      "max": 10.0,
+      "rango": 10.0,
+      "varianza": 4.3608273751546855,
+      "desv_est": 2.0882594128016483,
+      "cv": 0.301117103110356,
+      "sesgo": -0.9999299465728406,
+      "curtosis": 0.9495726174145851,
+      "Fuente de cálculo": "JobSat no vacío y entre 0 y 10"
+    }
+  ],
+  "salaryGroups": {
+    "RemoteWork": [
+      {
+        "RemoteWork": "Remote",
+        "n": 9477,
+        "media": 87449.42154690303,
+        "mediana": 73885.0,
+        "q1": 36000.0,
+        "q3": 125000.0,
+        "desv": 67921.36454112832
+      },
+      {
+        "RemoteWork": "Hybrid (some remote, some in-person)",
+        "n": 9822,
+        "media": 77063.83628588881,
+        "mediana": 65799.0,
+        "q1": 38666.0,
+        "q3": 102036.0,
+        "desv": 57152.81058519578
+      },
+      {
+        "RemoteWork": "Sin dato",
+        "n": 8,
+        "media": 86321.25,
+        "mediana": 64843.0,
+        "q1": 44638.75,
+        "q3": 125554.5,
+        "desv": 65568.42239490853
+      },
+      {
+        "RemoteWork": "In-person",
+        "n": 3893,
+        "media": 56213.059594143335,
+        "mediana": 44000.0,
+        "q1": 16183.0,
+        "q3": 76796.0,
+        "desv": 53348.87547532805
+      }
+    ],
+    "AISelect": [
+      {
+        "AISelect": "No, and I don't plan to",
+        "n": 5517,
+        "media": 87039.57495015407,
+        "mediana": 74655.0,
+        "q1": 45111.0,
+        "q3": 114721.0,
+        "desv": 60799.83122183005
+      },
+      {
+        "AISelect": "No, but I plan to soon",
+        "n": 3023,
+        "media": 78488.20410188554,
+        "mediana": 64444.0,
+        "q1": 32100.0,
+        "q3": 107406.0,
+        "desv": 64029.12640446908
+      },
+      {
+        "AISelect": "Yes",
+        "n": 14660,
+        "media": 74197.81739427013,
+        "mediana": 61054.0,
+        "q1": 27926.0,
+        "q3": 103000.0,
+        "desv": 61897.194315874316
+      }
+    ],
+    "Country": [
+      {
+        "Country": "United States of America",
+        "n": 4528,
+        "media": 147103.3621908127,
+        "mediana": 140000.0,
+        "q1": 100000.0,
+        "q3": 183000.0,
+        "desv": 65558.84346231064
+      },
+      {
+        "Country": "Israel",
+        "n": 217,
+        "media": 110007.20737327189,
+        "mediana": 113334.0,
+        "q1": 80953.0,
+        "q3": 143016.0,
+        "desv": 50211.68739002922
+      },
+      {
+        "Country": "Switzerland",
+        "n": 384,
+        "media": 116850.9453125,
+        "mediana": 111417.0,
+        "q1": 89134.0,
+        "q3": 140955.75,
+        "desv": 50570.81111056865
+      },
+      {
+        "Country": "Australia",
+        "n": 506,
+        "media": 97978.54347826086,
+        "mediana": 94474.0,
+        "q1": 72673.0,
+        "q3": 118919.0,
+        "desv": 45770.30821259918
+      },
+      {
+        "Country": "Denmark",
+        "n": 211,
+        "media": 89713.12322274882,
+        "mediana": 88993.0,
+        "q1": 69985.0,
+        "q3": 113762.0,
+        "desv": 38827.42172601093
+      },
+      {
+        "Country": "Canada",
+        "n": 865,
+        "media": 96228.78497109827,
+        "mediana": 87231.0,
+        "q1": 65060.0,
+        "q3": 114855.0,
+        "desv": 54029.84590800345
+      },
+      {
+        "Country": "United Kingdom of Great Britain and Northern Ireland",
+        "n": 1376,
+        "media": 96167.41351744186,
+        "mediana": 82802.0,
+        "q1": 57325.0,
+        "q3": 118916.75,
+        "desv": 54290.38151333796
+      },
+      {
+        "Country": "Norway",
+        "n": 224,
+        "media": 83503.37946428571,
+        "mediana": 79552.0,
+        "q1": 65514.0,
+        "q3": 93942.0,
+        "desv": 32337.37065865824
+      },
+      {
+        "Country": "New Zealand",
+        "n": 157,
+        "media": 82054.24203821656,
+        "mediana": 74362.0,
+        "q1": 58384.0,
+        "q3": 98331.0,
+        "desv": 38066.254424392486
+      },
+      {
+        "Country": "Germany",
+        "n": 2040,
+        "media": 75080.40784313726,
+        "mediana": 72660.0,
+        "q1": 53703.0,
+        "q3": 91295.0,
+        "desv": 38864.4012019989
+      },
+      {
+        "Country": "Netherlands",
+        "n": 560,
+        "media": 81505.98035714286,
+        "mediana": 69814.0,
+        "q1": 52748.25,
+        "q3": 96666.0,
+        "desv": 47429.49254600294
+      },
+      {
+        "Country": "Austria",
+        "n": 342,
+        "media": 68710.05847953216,
+        "mediana": 64444.0,
+        "q1": 49622.0,
+        "q3": 85925.0,
+        "desv": 31482.58829505765
+      }
+    ],
+    "Industry": [
+      {
+        "Industry": "Insurance",
+        "n": 220,
+        "media": 92690.55454545455,
+        "mediana": 80555.0,
+        "q1": 52497.75,
+        "q3": 130000.0,
+        "desv": 57257.193774122585
+      },
+      {
+        "Industry": "Government",
+        "n": 531,
+        "media": 87741.75894538607,
+        "mediana": 80000.0,
+        "q1": 47010.5,
+        "q3": 121500.0,
+        "desv": 58391.185518880106
+      },
+      {
+        "Industry": "Healthcare",
+        "n": 743,
+        "media": 89594.48317631225,
+        "mediana": 78000.0,
+        "q1": 45860.0,
+        "q3": 127106.5,
+        "desv": 61102.34361680153
+      },
+      {
+        "Industry": "Transportation, or Supply Chain",
+        "n": 497,
+        "media": 83069.3138832998,
+        "mediana": 75000.0,
+        "q1": 44258.0,
+        "q3": 109039.0,
+        "desv": 54896.60953804202
+      },
+      {
+        "Industry": "Other:",
+        "n": 1710,
+        "media": 83761.96549707602,
+        "mediana": 74081.0,
+        "q1": 42962.0,
+        "q3": 112777.0,
+        "desv": 58284.09323838546
+      },
+      {
+        "Industry": "Fintech",
+        "n": 931,
+        "media": 88384.96455424275,
+        "mediana": 72693.0,
+        "q1": 34776.0,
+        "q3": 127219.0,
+        "desv": 70457.41969473958
+      },
+      {
+        "Industry": "Media & Advertising Services",
+        "n": 511,
+        "media": 85574.86301369863,
+        "mediana": 72532.0,
+        "q1": 39967.0,
+        "q3": 112725.5,
+        "desv": 65229.01389758844
+      },
+      {
+        "Industry": "Energy",
+        "n": 311,
+        "media": 80617.4887459807,
+        "mediana": 72492.0,
+        "q1": 44290.5,
+        "q3": 107406.0,
+        "desv": 55512.8639969823
+      },
+      {
+        "Industry": "Banking/Financial Services",
+        "n": 745,
+        "media": 84664.39865771812,
+        "mediana": 72000.0,
+        "q1": 39609.0,
+        "q3": 112777.0,
+        "desv": 64793.206407399535
+      },
+      {
+        "Industry": "Retail and Consumer Services",
+        "n": 705,
+        "media": 82573.78865248227,
+        "mediana": 71239.0,
+        "q1": 38283.0,
+        "q3": 113000.0,
+        "desv": 60813.901272624025
+      },
+      {
+        "Industry": "Computer Systems Design and Services",
+        "n": 468,
+        "media": 84433.44017094017,
+        "mediana": 69814.0,
+        "q1": 37700.0,
+        "q3": 110000.0,
+        "desv": 65861.86323412761
+      },
+      {
+        "Industry": "Manufacturing",
+        "n": 660,
+        "media": 77056.64393939394,
+        "mediana": 69814.0,
+        "q1": 44395.25,
+        "q3": 100320.75,
+        "desv": 48915.399771257944
+      }
+    ]
+  },
+  "satisfactionGroups": {
+    "RemoteWork": [
+      {
+        "RemoteWork": "Sin dato",
+        "n": 9,
+        "media": 8.11111111111111,
+        "mediana": 8.0,
+        "q1": 7.0,
+        "q3": 9.0,
+        "desv": 1.0540925533894598
+      },
+      {
+        "RemoteWork": "Remote",
+        "n": 11103,
+        "media": 7.072592992884806,
+        "mediana": 7.0,
+        "q1": 6.0,
+        "q3": 8.0,
+        "desv": 2.079042685337617
+      },
+      {
+        "RemoteWork": "Hybrid (some remote, some in-person)",
+        "n": 12622,
+        "media": 6.944303596894311,
+        "mediana": 7.0,
+        "q1": 6.0,
+        "q3": 8.0,
+        "desv": 2.0127917807374236
+      },
+      {
+        "RemoteWork": "In-person",
+        "n": 5392,
+        "media": 6.628152818991098,
+        "mediana": 7.0,
+        "q1": 6.0,
+        "q3": 8.0,
+        "desv": 2.244118692825701
+      }
+    ],
+    "AISelect": [
+      {
+        "AISelect": "Yes",
+        "n": 18233,
+        "media": 6.970273679591949,
+        "mediana": 7.0,
+        "q1": 6.0,
+        "q3": 8.0,
+        "desv": 2.0839643552304707
+      },
+      {
+        "AISelect": "No, and I don't plan to",
+        "n": 6784,
+        "media": 6.889150943396227,
+        "mediana": 7.0,
+        "q1": 6.0,
+        "q3": 8.0,
+        "desv": 2.124970761805391
+      },
+      {
+        "AISelect": "No, but I plan to soon",
+        "n": 4109,
+        "media": 6.854465806765637,
+        "mediana": 7.0,
+        "q1": 6.0,
+        "q3": 8.0,
+        "desv": 2.0424517595238205
+      }
+    ]
+  },
+  "regression": {
+    "n": 23114,
+    "slope": 2844.353532379345,
+    "intercept": 48916.6599226906,
+    "pearson": 0.3936145249194822,
+    "rSquared": 0.15493239422758967,
+    "sumX": 235541.5,
+    "sumY": 1800622975.0,
+    "sumXY": 23211655333.0,
+    "sumX2": 4109809.75,
+    "equation": "Salario = 48,916.66 + 2,844.35*(experiencia)"
+  },
+  "probabilities": [
+    {
+      "Evento": "P(A)",
+      "Numerador": 37662,
+      "Denominador": 65437,
+      "Probabilidad": 0.5755459449546892,
+      "Porcentaje": 57.554594495468926,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(B)",
+      "Numerador": 20831,
+      "Denominador": 65437,
+      "Probabilidad": 0.3183367208154408,
+      "Porcentaje": 31.83367208154408,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(C)",
+      "Numerador": 13386,
+      "Denominador": 65437,
+      "Probabilidad": 0.20456316762687776,
+      "Porcentaje": 20.456316762687777,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(D)",
+      "Numerador": 5653,
+      "Denominador": 65437,
+      "Probabilidad": 0.08638843467762887,
+      "Porcentaje": 8.638843467762888,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(E)",
+      "Numerador": 18460,
+      "Denominador": 65437,
+      "Probabilidad": 0.28210339716062777,
+      "Porcentaje": 28.210339716062776,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(A ∩ B)",
+      "Numerador": 12526,
+      "Denominador": 65437,
+      "Probabilidad": 0.1914207558414964,
+      "Porcentaje": 19.14207558414964,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(A ∩ C)",
+      "Numerador": 8528,
+      "Denominador": 65437,
+      "Probabilidad": 0.13032382291364214,
+      "Porcentaje": 13.032382291364215,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(B ∩ D)",
+      "Numerador": 2961,
+      "Denominador": 65437,
+      "Probabilidad": 0.0452496294145514,
+      "Porcentaje": 4.52496294145514,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(D | B)",
+      "Numerador": 2961,
+      "Denominador": 20831,
+      "Probabilidad": 0.14214392011905333,
+      "Porcentaje": 14.214392011905334,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(C | A)",
+      "Numerador": 8528,
+      "Denominador": 37662,
+      "Probabilidad": 0.22643513355636982,
+      "Porcentaje": 22.643513355636983,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(D | E)",
+      "Numerador": 3311,
+      "Denominador": 18460,
+      "Probabilidad": 0.17936078006500542,
+      "Porcentaje": 17.93607800650054,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    },
+    {
+      "Evento": "P(A | B)",
+      "Numerador": 12526,
+      "Denominador": 20831,
+      "Probabilidad": 0.6013153473188997,
+      "Porcentaje": 60.13153473188997,
+      "Fórmula": "Probabilidad = Numerador / Denominador",
+      "Definición": "A: usa IA; B: remoto; C: JobSat>=8; D: salario>P75 salarial P99; E: experiencia>10",
+      "Es válida": true
+    }
+  ]
+}

@@ -24,8 +24,8 @@ function AppContent() {
       <div className="app-shell grid min-h-screen place-items-center text-slate-900 dark:text-white">
         <div className="app-card max-w-sm p-6 text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin accent-text" />
-          <h1 className="mt-4 text-lg font-bold">Cargando workbook oficial</h1>
-          <p className="mt-2 text-sm text-slate-500">Leyendo muestra, agregados, probabilidades y regresión desde Excel.</p>
+          <h1 className="mt-4 text-lg font-bold">Cargando dataset limpio</h1>
+          <p className="mt-2 text-sm text-slate-500">Leyendo stackoverflow_clean.json y Excel histórico de referencia.</p>
         </div>
       </div>
     );
@@ -36,7 +36,7 @@ function AppContent() {
       <div className="app-shell grid min-h-screen place-items-center px-4 text-slate-900 dark:text-white">
         <div className="app-card max-w-lg border-amber-200 p-6">
           <AlertTriangle className="h-8 w-8 text-amber-600" />
-          <h1 className="mt-4 text-lg font-bold">No se pudo cargar el workbook</h1>
+          <h1 className="mt-4 text-lg font-bold">No se pudo cargar el dataset</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{data.error}</p>
         </div>
       </div>
@@ -54,8 +54,19 @@ function AppContent() {
     descriptive: <DescriptiveStats rows={data.rows} official={data.official} />,
     salary: <SalaryComparisons rows={data.rows} official={data.official} />,
     regression: <RegressionCorrelation rows={data.rows} official={data.official} />,
-    probabilities: <ProbabilityAnalysis official={data.official} />,
-    technical: <TechnicalSheet onNavigate={setActivePage} totalRows={data.rows.length} sourceName={data.source?.sourceName} sourceType={data.source?.sourceType} official={data.official} />,
+    probabilities: <ProbabilityAnalysis rows={data.rows} official={data.official} />,
+    technical: (
+      <TechnicalSheet
+        onNavigate={setActivePage}
+        totalRows={data.rows.length}
+        sampleRows={data.sampleRows.length}
+        sourceName={data.source?.sourceName}
+        sourceType={data.source?.sourceType}
+        referenceSourceName={data.referenceSourceName}
+        referenceSourceType={data.referenceSourceType}
+        official={data.official}
+      />
+    ),
     settings: <SettingsPage />,
   };
 
@@ -65,6 +76,8 @@ function AppContent() {
       onChangePage={setActivePage}
       sourceName={data.source?.sourceName}
       sourceType={data.source?.sourceType}
+      referenceSourceName={data.referenceSourceName}
+      referenceSourceType={data.referenceSourceType}
       totalRows={data.rows.length}
       dataBusy={data.uploading}
       onUploadFile={data.loadUploadedFile}

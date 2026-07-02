@@ -1,57 +1,29 @@
 # StackDev Stats Dashboard
 
-Aplicación React/Vite/TypeScript para sustentar un proyecto semestral de Estadística Aplicada con datos del **Stack Overflow Developer Survey 2024**.
+Aplicación React/Vite/TypeScript para sustentar un proyecto semestral de Estadística Aplicada usando el **Stack Overflow Developer Survey 2024**.
 
-## Fuente de datos
+La app ya no depende del Excel agregado como fuente principal. La fuente operativa actual es el dataset limpio completo:
 
-El workbook oficial está en:
+```text
+public/data/stackoverflow/stackoverflow_clean.json
+public/data/stackoverflow/stackoverflow_clean.csv
+```
+
+El Excel anterior se conserva como referencia histórica y validación:
 
 ```text
 public/data/stackoverflow/Excel datos de semestral esatdistik.xlsx
 ```
 
-La app trata ese Excel como fuente oficial y separa tres alcances:
+## Documentación
 
-- `sample_500`: cálculos reproducibles desde `Muestra_limpia_500`, la única hoja con filas individuales.
-- `official_aggregate`: resultados oficiales calculados en el Excel sobre 65,437 respuestas.
-- `validated_reference`: resultados usados para validar o contrastar, como probabilidades recalculadas.
+La documentación completa de la aplicación está en:
 
-El Excel no contiene las 65,437 filas crudas; por eso la app no afirma recalcular todo el dataset completo.
+```text
+docs/APP_DOCUMENTATION.md
+```
 
-## Hojas usadas
-
-- `Portada`: metadata y notas metodológicas.
-- `Diccionario`: variables, escalas y procedencia.
-- `Conteos_base`: conteos oficiales.
-- `Frecuencias`: frecuencias oficiales.
-- `Descriptiva`: descriptivos oficiales.
-- `Grupos_salario`: comparaciones salariales oficiales.
-- `Satisfaccion`: comparaciones de satisfacción.
-- `Correl_Regresion`: matriz de correlación y regresión oficial.
-- `Probabilidades`: probabilidades de referencia.
-- `Datos_graficas`: datos agregados para visualización.
-- `Muestra_limpia_500`: muestra limpia fila por fila.
-
-## Cálculos implementados
-
-- Frecuencias absolutas, relativas, porcentajes y acumuladas.
-- Media, mediana, moda, cuartiles, P90, P99, rango, varianza, desviación estándar, CV, sesgo, curtosis, IQR, outliers 1.5 IQR y Gini.
-- Comparaciones salariales por modalidad, IA, país e industria.
-- Regresión lineal simple salario-experiencia con Pearson, R², residuos, histograma de residuos y Durbin-Watson.
-- Probabilidades simples, conjuntas y condicionales recalculadas como `Numerador / Denominador`.
-
-La columna `Probabilidad Excel` del workbook se ignora porque contiene fórmulas incorrectas fuera del rango válido `[0,1]`.
-
-## Tecnologías
-
-- Vite, React y TypeScript estricto
-- Tailwind CSS
-- Recharts
-- TanStack Table
-- Framer Motion
-- `xlsx`
-- lucide-react
-- Vitest
+Incluye objetivo del proyecto, fuentes de datos, proceso de limpieza, arquitectura, páginas, cálculos estadísticos, flujo de uso, limitaciones, pruebas y guía para sustentación.
 
 ## Comandos
 
@@ -62,6 +34,27 @@ npm run test
 npm run build
 ```
 
-## Limitaciones
+Para regenerar los datos limpios desde el ZIP original:
 
-La muestra fila por fila tiene 500 registros y pocos salarios válidos. Las conclusiones deben presentarse como descriptivas y exploratorias, no causales. Los agregados oficiales se muestran como resultados del workbook, no como datos crudos.
+```bash
+python scripts/clean_stackoverflow_2024.py
+```
+
+Si Python no tiene soporte XLSX instalado:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Estado validado
+
+- Dataset limpio: `65,437` filas.
+- Salarios válidos: `23,435`.
+- Salarios usados en cálculos principales, filtrados por P99: `23,200`.
+- JobSat válido: `29,126`.
+- Tests: `npm run test`.
+- Build: `npm run build`.
+
+## Principio metodológico
+
+Los resultados son descriptivos y exploratorios. La app muestra asociaciones observadas, no causalidad.
