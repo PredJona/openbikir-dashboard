@@ -1,29 +1,38 @@
 # StackDev Stats Dashboard
 
-Aplicación React/Vite/TypeScript para sustentar un proyecto semestral de Estadística Aplicada usando el **Stack Overflow Developer Survey 2024**.
+Aplicacion React/Vite/TypeScript para sustentar un proyecto semestral de Estadistica Aplicada usando variables del **Stack Overflow Developer Survey 2024**.
 
-La app ya no depende del Excel agregado como fuente principal. La fuente operativa actual es el dataset limpio completo:
+## Fuente activa
+
+La app usa como base principal la hoja:
+
+```text
+public/data/stackoverflow/Excel datos de semestral esatdistik.xlsx
+Hoja: Muestra_limpia_500
+```
+
+Esa muestra de 500 filas controla dashboard, base de datos, frecuencias, descriptivos, comparaciones salariales, regresion y probabilidades.
+
+## Archivos reproducibles no usados por la UI activa
+
+Estos archivos permanecen en el proyecto como evidencia tecnica de limpieza y trazabilidad, pero no controlan los calculos visibles de la app:
 
 ```text
 public/data/stackoverflow/stackoverflow_clean.json
 public/data/stackoverflow/stackoverflow_clean.csv
+public/data/stackoverflow/stackoverflow_clean_sample_500.csv
+public/data/stackoverflow/stackoverflow_aggregates.xlsx
+public/data/stackoverflow/stackoverflow_aggregates.json
+public/data/stackoverflow/cleaning_report.md
 ```
 
-El Excel anterior se conserva como referencia histórica y validación:
+## Documentacion
 
-```text
-public/data/stackoverflow/Excel datos de semestral esatdistik.xlsx
-```
-
-## Documentación
-
-La documentación completa de la aplicación está en:
+La documentacion completa de la aplicacion esta en:
 
 ```text
 docs/APP_DOCUMENTATION.md
 ```
-
-Incluye objetivo del proyecto, fuentes de datos, proceso de limpieza, arquitectura, páginas, cálculos estadísticos, flujo de uso, limitaciones, pruebas y guía para sustentación.
 
 ## Comandos
 
@@ -34,7 +43,7 @@ npm run test
 npm run build
 ```
 
-Para regenerar los datos limpios desde el ZIP original:
+Para regenerar los archivos reproducibles desde el ZIP original:
 
 ```bash
 python scripts/clean_stackoverflow_2024.py
@@ -46,15 +55,6 @@ Si Python no tiene soporte XLSX instalado:
 pip install -r requirements.txt
 ```
 
-## Estado validado
+## Principio metodologico
 
-- Dataset limpio: `65,437` filas.
-- Salarios válidos: `23,435`.
-- Salarios usados en cálculos principales, filtrados por P99: `23,200`.
-- JobSat válido: `29,126`.
-- Tests: `npm run test`.
-- Build: `npm run build`.
-
-## Principio metodológico
-
-Los resultados son descriptivos y exploratorios. La app muestra asociaciones observadas, no causalidad.
+Los resultados son descriptivos y exploratorios. La app muestra asociaciones observadas dentro de la muestra de 500, no causalidad ni representatividad total del universo Stack Overflow.

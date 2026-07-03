@@ -46,7 +46,7 @@ function downloadCsv(rows: DeveloperResponse[]) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "stackoverflow_clean_filtrado.csv";
+  anchor.download = "stackdev-sample-500-filtrado.csv";
   anchor.click();
   URL.revokeObjectURL(url);
 }
@@ -95,7 +95,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
     <section className="app-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-950 dark:text-white">Dataset limpio completo</h2>
+          <h2 className="text-base font-bold text-slate-950 dark:text-white">Muestra activa normalizada</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{filtered.length} registros visibles de {rows.length}</p>
         </div>
         <div className="flex gap-2">
@@ -111,7 +111,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
       <div className="mt-4 grid gap-3 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <label className="relative">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-        <input className="control w-full pl-9" placeholder="Buscar en el dataset limpio" value={global} onChange={(event) => setGlobal(event.target.value)} />
+        <input className="control w-full pl-9" placeholder="Buscar en sample_500" value={global} onChange={(event) => setGlobal(event.target.value)} />
         </label>
         <select className="control" value={country} onChange={(event) => setCountry(event.target.value)}>
           <option value="all">País</option>

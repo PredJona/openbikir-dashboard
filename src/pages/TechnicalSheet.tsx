@@ -5,14 +5,14 @@ import type { DataSourceType, OfficialWorkbookData } from "../types/developer";
 
 function buildItems(totalRows: number, sampleRows: number, sourceName: string): Array<{ title: string; status: "completado" | "parcial" | "pendiente"; evidence: string; page: PageId }> {
   return [
-    { title: "Fuente principal", status: "completado", evidence: `${sourceName} cargado desde public/data/stackoverflow/ con ${totalRows.toLocaleString("es-PA")} filas limpias.`, page: "technical" },
-    { title: "Muestra de referencia", status: "completado", evidence: `${sampleRows.toLocaleString("es-PA")} registros en Muestra_limpia_500 conservados para validación histórica.`, page: "data" },
-    { title: "Excel histórico", status: "completado", evidence: "Conteos, frecuencias, descriptivos, grupos, regresión y probabilidades quedan como contraste, no como fuente principal.", page: "dashboard" },
-    { title: "Tablas de frecuencia", status: "completado", evidence: "Frecuencias absolutas, relativas, porcentuales y acumuladas recalculadas desde el dataset limpio completo.", page: "frequencies" },
+    { title: "Fuente principal", status: "completado", evidence: `${sourceName} cargado desde public/data/stackoverflow/ con ${totalRows.toLocaleString("es-PA")} filas activas.`, page: "technical" },
+    { title: "Muestra activa", status: "completado", evidence: `${sampleRows.toLocaleString("es-PA")} registros en Muestra_limpia_500 controlan la UI y los cálculos principales.`, page: "data" },
+    { title: "Agregados históricos", status: "completado", evidence: "Conteos, frecuencias, descriptivos, grupos, regresión y probabilidades del workbook quedan como contraste, no como fuente principal.", page: "dashboard" },
+    { title: "Tablas de frecuencia", status: "completado", evidence: "Frecuencias absolutas, relativas, porcentuales y acumuladas recalculadas desde sample_500.", page: "frequencies" },
     { title: "Medidas descriptivas", status: "completado", evidence: "Media, mediana, moda, cuartiles, percentiles, dispersión, sesgo, curtosis, Gini e IQR según variable.", page: "descriptive" },
     { title: "Comparaciones salariales", status: "completado", evidence: "Comparación por modalidad, IA, país e industria usando ConvertedCompYearlyP99.", page: "salary" },
-    { title: "Regresión y correlación", status: "completado", evidence: "Modelo salario P99-experiencia recalculado desde pares válidos del dataset completo.", page: "regression" },
-    { title: "Probabilidades", status: "completado", evidence: "Probabilidades simples, conjuntas y condicionales recalculadas desde filas limpias como numerador / denominador.", page: "probabilities" },
+    { title: "Regresión y correlación", status: "completado", evidence: "Modelo salario P99-experiencia recalculado desde pares válidos de sample_500.", page: "regression" },
+    { title: "Probabilidades", status: "completado", evidence: "Probabilidades simples, conjuntas y condicionales recalculadas desde sample_500 como numerador / denominador.", page: "probabilities" },
     { title: "Conclusiones finales", status: "parcial", evidence: "La app genera lecturas determinísticas; la conclusión oral debe mantener lenguaje no causal.", page: "dashboard" },
   ];
 }
@@ -38,8 +38,8 @@ export function TechnicalSheet({
   onNavigate,
   totalRows,
   sampleRows,
-  sourceName = "stackoverflow_clean.json",
-  sourceType = "clean_json",
+  sourceName = "Excel datos de semestral esatdistik.xlsx",
+  sourceType = "official",
   referenceSourceName = "Excel datos de semestral esatdistik.xlsx",
   referenceSourceType = "official",
   official,
@@ -50,7 +50,7 @@ export function TechnicalSheet({
       <section className="app-card p-5">
         <h2 className="text-lg font-bold text-slate-950 dark:text-white">Ficha técnica del proyecto</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-          Tema: {official.metadata.title}. Fuente principal activa: {sourceType === "clean_json" ? "dataset JSON limpio" : "fuente cargada"}. Referencia Excel: {referenceSourceType === "uploaded" ? "workbook cargado por el usuario" : referenceSourceName}. El diseño separa dataset limpio completo, muestra de 500 y validaciones históricas.
+          Tema: {official.metadata.title}. Fuente principal activa: {sourceType === "uploaded" ? "workbook cargado por el usuario" : "workbook Excel oficial"}, hoja Muestra_limpia_500. Referencia Excel: {referenceSourceType === "uploaded" ? "workbook cargado por el usuario" : referenceSourceName}. El diseño separa la muestra activa de 500, los agregados históricos y los archivos reproducibles no usados por la UI.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {SOURCE_FILES.map((file) => (
@@ -59,7 +59,6 @@ export function TechnicalSheet({
             </span>
           ))}
           <span className="accent-pill">sample_500</span>
-          <span className="accent-pill">full_clean_dataset</span>
           <span className="accent-pill">historical_reference</span>
           <span className="accent-pill">validated_reference</span>
         </div>
@@ -70,8 +69,7 @@ export function TechnicalSheet({
           <h3 className="font-bold text-slate-950 dark:text-white">Fuentes leídas</h3>
           <div className="mt-3 grid gap-2 text-sm text-slate-600 dark:text-slate-300">
             {[
-              "stackoverflow_clean.json: fuente principal fila por fila",
-              "stackoverflow_clean.csv: equivalente reproducible para exportación/validación",
+              "Muestra_limpia_500: fuente principal fila por fila",
               "Portada: metadata y notas metodológicas",
               "Diccionario: variables y escalas",
               "Conteos_base: conteos oficiales",
@@ -82,15 +80,15 @@ export function TechnicalSheet({
               "Correl_Regresion: correlación y regresión oficial",
               "Probabilidades: referencia validada por B/C",
               "Datos_graficas: datos agregados para visualización",
-              "Muestra_limpia_500: muestra histórica de validación",
+              "stackoverflow_clean.json/csv: archivos reproducibles de limpieza, no usados por la UI activa",
             ].map((item) => <p key={item}>{item}</p>)}
           </div>
         </article>
         <article className="app-card p-5">
           <h3 className="font-bold text-slate-950 dark:text-white">Limitaciones metodológicas</h3>
           <div className="mt-3 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-            <p>La app recalcula desde el dataset limpio completo, no desde los agregados del Excel.</p>
-            <p>La muestra de 500 se conserva para validación y trazabilidad, no como fuente principal de resultados.</p>
+            <p>La app recalcula desde sample_500, no desde los agregados del Excel ni desde las 65k respuestas.</p>
+            <p>La muestra de 500 es la fuente principal visible; los archivos de 65k quedan como trazabilidad técnica fuera del flujo principal.</p>
             <p>La columna Probabilidad Excel histórica está fuera del rango [0,1] y se ignora; se usa numerador / denominador.</p>
             <p>Las relaciones se describen como asociaciones, no como causalidad.</p>
           </div>

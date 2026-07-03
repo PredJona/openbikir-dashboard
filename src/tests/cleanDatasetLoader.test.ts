@@ -24,7 +24,7 @@ describe("cleanDatasetLoader", () => {
 
   it("recalculates probabilities from clean rows", () => {
     const result = parseCleanDataset(readCleanRows(), "stackoverflow_clean.json");
-    const probabilities = buildDatasetProbabilities(result.rows);
+    const probabilities = buildDatasetProbabilities(result.rows, "full_clean_dataset");
     const eventA = probabilities.find((row) => row.event === "P(A)");
     const conditional = probabilities.find((row) => row.event === "P(A | B)");
 

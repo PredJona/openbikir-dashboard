@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseWorkbook } from "../lib/workbookLoader";
+import { buildWorkbookSummary } from "../hooks/useWorkbookData";
 
 function readWorkbookBuffer(): ArrayBuffer {
   const file = readFileSync("public/data/stackoverflow/Excel datos de semestral esatdistik.xlsx");
@@ -24,5 +25,15 @@ describe("workbookLoader", () => {
     expect(eventA?.recalculatedProbability).toBeCloseTo(37662 / 65437, 8);
     expect(eventA?.excelProbability).toBeGreaterThan(1);
     expect(eventA?.warning).toContain("Probabilidad Excel");
+  });
+
+  it("builds the active summary from sample_500", () => {
+    const result = parseWorkbook(readWorkbookBuffer(), "Excel datos de semestral esatdistik.xlsx", "official");
+    const summary = buildWorkbookSummary(result);
+
+    expect(summary.officialTotalResponses).toBe(500);
+    expect(summary.sampleResponses).toBe(500);
+    expect(summary.salaryValidOfficial).toBe(result.sampleRows.filter((row) => row.convertedCompYearlyP99 !== null).length);
+    expect(summary.jobSatValidOfficial).toBe(result.sampleRows.filter((row) => row.jobSat !== null).length);
   });
 });

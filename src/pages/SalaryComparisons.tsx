@@ -29,7 +29,7 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
   const [officialVariable, setOfficialVariable] = useState("RemoteWork");
   const [sampleGroup, setSampleGroup] = useState<(typeof SAMPLE_GROUPS)[number]["key"]>("remoteWork");
   const officialSection = findSection(official, officialVariable);
-  const minimumN = sampleGroup === "country" || sampleGroup === "industry" ? 150 : 1;
+  const minimumN = sampleGroup === "country" || sampleGroup === "industry" ? 5 : 1;
   const sampleRows = useMemo(
     () => topGroups(groupedNumericSummary(rows, sampleGroup, "convertedCompYearlyP99", minimumN), 10),
     [minimumN, rows, sampleGroup],
@@ -40,7 +40,7 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
   return (
     <>
       <section className="grid gap-4 sm:grid-cols-3">
-        <StatCard title="Salarios <= P99" value={salaryN.toLocaleString("es-PA")} detail="Scope: full_clean_dataset." icon={Database} />
+        <StatCard title="Salarios <= P99" value={salaryN.toLocaleString("es-PA")} detail="Scope: sample_500." icon={Database} />
         <StatCard title="Referencia Excel" value={referenceN.toLocaleString("es-PA")} detail="Histórico/validación, no fuente principal." icon={Rows3} />
         <StatCard title="Regla de lectura" value="No causal" detail="Comparaciones descriptivas por grupo." icon={TriangleAlert} />
       </section>
@@ -50,7 +50,7 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Comparaciones salariales</h2>
             <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              El cálculo principal usa salarios limpios menores o iguales al P99 desde las 65,437 filas. {salaryInsight(official)}
+              El cálculo principal usa salarios limpios menores o iguales al P99 dentro de Muestra_limpia_500. Los resultados dependen del n válido de la muestra y no representan al total de Stack Overflow. {salaryInsight(official)}
             </p>
           </div>
           <BadgeDollarSign className="h-6 w-6 accent-text" />
@@ -100,8 +100,8 @@ export function SalaryComparisons({ rows, official }: { rows: DeveloperResponse[
         <section className="app-card p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-bold text-slate-950 dark:text-white">Recálculo desde dataset limpio</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Scope: full_clean_dataset; país/industria requieren n de al menos 150.</p>
+              <h3 className="font-bold text-slate-950 dark:text-white">Recálculo desde sample_500</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Scope: sample_500; país/industria requieren n de al menos 5.</p>
             </div>
             <select className="control" value={sampleGroup} onChange={(event) => setSampleGroup(event.target.value as typeof sampleGroup)}>
               {SAMPLE_GROUPS.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}

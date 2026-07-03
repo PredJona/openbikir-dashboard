@@ -23,14 +23,14 @@ export function FrequencyAnalysis({ rows, official }: { rows: DeveloperResponse[
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Tablas de frecuencia</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Frecuencias recalculadas desde el dataset limpio completo; el Excel queda como referencia histórica cuando aplica.</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Frecuencias recalculadas desde Muestra_limpia_500; los agregados del Excel quedan como referencia histórica cuando aplica.</p>
           </div>
           <select className="control" value={variableId} onChange={(event) => setVariableId(event.target.value as DeveloperVariableId)}>
             {VARIABLES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Scope</p><p className="mt-1 text-xl font-bold">full_clean_dataset</p></div>
+          <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Scope</p><p className="mt-1 text-xl font-bold">sample_500</p></div>
           <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Mayor frecuencia</p><p className="mt-1 text-xl font-bold">{dominant?.category ?? "N/A"}</p></div>
           <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Menor frecuencia</p><p className="mt-1 text-xl font-bold">{least?.category ?? "N/A"}</p></div>
           <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900"><p className="muted-label">Tipo</p><p className="mt-1 text-xl font-bold capitalize">{variable.kind}</p></div>
@@ -41,7 +41,7 @@ export function FrequencyAnalysis({ rows, official }: { rows: DeveloperResponse[
         <section className="app-card p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="font-bold text-slate-950 dark:text-white">Frecuencia recalculada</h3>
-            <span className="accent-pill">full_clean_dataset</span>
+            <span className="accent-pill">sample_500</span>
           </div>
           <FrequencyTable rows={tableRows} />
         </section>
@@ -63,7 +63,7 @@ export function FrequencyAnalysis({ rows, official }: { rows: DeveloperResponse[
         </div>
       ) : (
         <section className="app-card p-5 text-sm text-slate-600 dark:text-slate-300">
-          No existe tabla de referencia para esta variable en la hoja Frecuencias. Se muestra solo el cálculo reproducible desde el dataset limpio.
+          No existe tabla de referencia para esta variable en la hoja Frecuencias. Se muestra solo el cálculo reproducible desde sample_500.
         </section>
       )}
     </>

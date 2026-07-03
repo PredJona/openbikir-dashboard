@@ -24,8 +24,8 @@ function AppContent() {
       <div className="app-shell grid min-h-screen place-items-center text-slate-900 dark:text-white">
         <div className="app-card max-w-sm p-6 text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin accent-text" />
-          <h1 className="mt-4 text-lg font-bold">Cargando dataset limpio</h1>
-          <p className="mt-2 text-sm text-slate-500">Leyendo stackoverflow_clean.json y Excel histórico de referencia.</p>
+          <h1 className="mt-4 text-lg font-bold">Cargando muestra activa</h1>
+          <p className="mt-2 text-sm text-slate-500">Leyendo Muestra_limpia_500 desde el workbook Excel.</p>
         </div>
       </div>
     );

@@ -24,7 +24,7 @@ function scopePill(label: string) {
 }
 
 export function Dashboard({ workbook, summary, warnings }: DashboardProps) {
-  const rows = workbook.cleanRows;
+  const rows = workbook.sampleRows;
   const aiRows = useMemo(() => buildFrequencyTable(rows.map((row) => row.aiSelect)), [rows]);
   const remoteRows = useMemo(() => buildFrequencyTable(rows.map((row) => row.remoteWork)), [rows]);
   const remoteSalary = useMemo(() => topGroups(groupedNumericSummary(rows, "remoteWork", "convertedCompYearlyP99", 1), 4), [rows]);
@@ -40,20 +40,19 @@ export function Dashboard({ workbook, summary, warnings }: DashboardProps) {
   return (
     <>
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard title="Dataset limpio" value={summary.officialTotalResponses.toLocaleString("es-PA")} detail="Filas completas desde stackoverflow_clean.json." icon={Database} />
-        <StatCard title="Muestra referencia" value={String(summary.sampleResponses)} detail="Muestra_limpia_500 del Excel histórico." icon={Rows3} />
+        <StatCard title="Muestra activa" value={summary.sampleResponses.toLocaleString("es-PA")} detail="Filas desde Muestra_limpia_500." icon={Database} />
+        <StatCard title="Fuente Excel" value="Excel" detail="Workbook oficial del proyecto." icon={Rows3} />
         <StatCard title="Variables" value={String(summary.variablesAnalyzed)} detail="Variables principales integradas." icon={Sigma} />
-        <StatCard title="IA: Yes" value={`${summary.aiAdoptionPercent.toFixed(1)}%`} detail="Recalculado desde dataset limpio." icon={Bot} />
-        <StatCard title="Remote" value={`${summary.remoteWorkPercent.toFixed(1)}%`} detail="Frecuencia recalculada desde JSON." icon={Percent} />
-        <StatCard title="Salarios <= P99" value={summary.salaryValidOfficial.toLocaleString("es-PA")} detail={`Referencia 500: ${summary.salaryValidSample}.`} icon={BadgeDollarSign} />
-        <StatCard title="País líder dataset" value={summary.topCountryOfficial} detail="Mayor frecuencia sin contar Sin dato." icon={Globe2} />
-        <StatCard title="País líder muestra" value={summary.topCountrySample} detail="Dominante dentro de la muestra 500." icon={Users} />
+        <StatCard title="IA: Yes" value={`${summary.aiAdoptionPercent.toFixed(1)}%`} detail="Recalculado desde la muestra." icon={Bot} />
+        <StatCard title="Remote" value={`${summary.remoteWorkPercent.toFixed(1)}%`} detail="Frecuencia recalculada desde sample_500." icon={Percent} />
+        <StatCard title="Salarios <= P99" value={summary.salaryValidSample.toLocaleString("es-PA")} detail="n válido dentro de la muestra." icon={BadgeDollarSign} />
+        <StatCard title="País líder" value={summary.topCountrySample} detail="Mayor frecuencia sin contar Sin dato." icon={Globe2} />
+        <StatCard title="Alcance" value="Exploratorio" detail="La muestra no se presenta como censo." icon={Users} />
       </section>
 
       <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
         <InsightCard title="Lectura ejecutiva">
           <div className="mb-3 flex flex-wrap gap-2">
-            {scopePill("full_clean_dataset")}
             {scopePill("sample_500")}
             {scopePill("historical_reference")}
           </div>
@@ -67,16 +66,16 @@ export function Dashboard({ workbook, summary, warnings }: DashboardProps) {
         </InsightCard>
         <InsightCard title="Regla metodológica">
           <p>
-            La app usa el dataset limpio completo como fuente principal. El Excel anterior se conserva solo como evidencia histórica y validación con muestra de 500.
+            La app usa Muestra_limpia_500 como fuente principal. Los agregados del workbook se conservan como referencia histórica para contraste.
           </p>
           <p className="mt-2">{salaryInsight(workbook.official)}</p>
         </InsightCard>
       </div>
 
       <section className="grid gap-5 xl:grid-cols-2">
-        <PieChartCard title="Adopción de IA - dataset limpio" data={aiRows.map((row) => ({ name: row.category, value: row.absolute }))} />
-        <BarChartCard title="Modalidad laboral - dataset limpio" data={remoteRows.map((row) => ({ name: row.category, value: row.absolute }))} />
-        <BarChartCard title="Países - dataset limpio" data={categorySeries(rows, VARIABLE_BY_ID.country).slice(0, 8)} />
+        <PieChartCard title="Adopción de IA - muestra 500" data={aiRows.map((row) => ({ name: row.category, value: row.absolute }))} />
+        <BarChartCard title="Modalidad laboral - muestra 500" data={remoteRows.map((row) => ({ name: row.category, value: row.absolute }))} />
+        <BarChartCard title="Países - muestra 500" data={categorySeries(rows, VARIABLE_BY_ID.country).slice(0, 8)} />
         <BarChartCard title="Mediana salarial P99 por modalidad" data={remoteSalary.map((row) => ({ name: row.category, value: row.median ?? 0 }))} />
       </section>
 
@@ -84,7 +83,7 @@ export function Dashboard({ workbook, summary, warnings }: DashboardProps) {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-slate-950 dark:text-white">Resumen descriptivo recalculado</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Scope: full_clean_dataset. Salario usa ConvertedCompYearlyP99.</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Scope: sample_500. Salario usa ConvertedCompYearlyP99.</p>
           </div>
           <span className="text-sm font-semibold accent-text">Salario medio P99: {formatNumber(descriptiveCards[0]?.summary.mean ?? null)}</span>
         </div>

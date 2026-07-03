@@ -1,4 +1,4 @@
-import type { DeveloperResponse, ReferenceProbabilityRow } from "../types/developer";
+import type { DataScope, DeveloperResponse, ReferenceProbabilityRow } from "../types/developer";
 import { CLEAN_JSON_FILE, RAW_COLUMNS, normalizeText } from "./developerVariables";
 import { parseNumber, parseYearsCodePro } from "./developerNormalization";
 import { buildProbabilityRow } from "./probability";
@@ -143,7 +143,7 @@ function intersectionSize(left: Set<string>, right: Set<string>): number {
   return count;
 }
 
-export function buildDatasetProbabilities(rows: DeveloperResponse[]): ReferenceProbabilityRow[] {
+export function buildDatasetProbabilities(rows: DeveloperResponse[], scope: DataScope = "sample_500"): ReferenceProbabilityRow[] {
   const total = rows.length;
   const salaryQ3 = quantile(finiteNumbers(rows.map((row) => row.convertedCompYearlyP99)), 0.75);
   const setA = responseSet(rows, (row) => row.aiSelect === "Yes");
@@ -176,7 +176,7 @@ export function buildDatasetProbabilities(rows: DeveloperResponse[]): ReferenceP
         formula: "Probabilidad = Numerador / Denominador",
         definition: definitions[event],
       },
-      "full_clean_dataset",
+      scope,
     );
 
   return [

@@ -19,7 +19,7 @@ export function Charts({ rows }: { rows: DeveloperResponse[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Gráficas exploratorias</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Scope: full_clean_dataset.</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Scope: sample_500.</p>
           </div>
           <select className="control" value={variableId} onChange={(event) => setVariableId(event.target.value as DeveloperVariableId)}>
             {VARIABLES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}

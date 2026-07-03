@@ -9,14 +9,14 @@ import type {
 import { mean } from "./stats";
 
 export function dashboardInsight(summary: WorkbookSummary): string {
-  return `La app usa ${summary.officialTotalResponses.toLocaleString("es-PA")} respuestas limpias como fuente principal. La muestra de ${summary.sampleResponses} registros queda como referencia histórica para validar contra el Excel anterior.`;
+  return `La app usa la hoja Muestra_limpia_500 como base principal con ${summary.sampleResponses.toLocaleString("es-PA")} registros. Los archivos de 65k quedan fuera del flujo visible y solo sirven como evidencia reproducible.`;
 }
 
 export function dataQualityInsight(rows: DeveloperResponse[]): string {
   const salaryN = rows.filter((row) => row.convertedCompYearlyP99 !== null).length;
   const jobSatN = rows.filter((row) => row.jobSat !== null).length;
   const expN = rows.filter((row) => row.yearsCodeProNum !== null).length;
-  return `En el dataset limpio hay ${expN.toLocaleString("es-PA")} experiencias válidas, ${salaryN.toLocaleString("es-PA")} salarios <= P99 y ${jobSatN.toLocaleString("es-PA")} valores de satisfacción. Los faltantes se conservan en la tabla, pero se excluyen del cálculo específico donde falten.`;
+  return `En la muestra activa hay ${expN.toLocaleString("es-PA")} experiencias válidas, ${salaryN.toLocaleString("es-PA")} salarios <= P99 y ${jobSatN.toLocaleString("es-PA")} valores de satisfacción. Los faltantes se conservan en la tabla, pero se excluyen del cálculo específico donde falten.`;
 }
 
 export function frequencySummary(rows: FrequencyRow[]): string {
@@ -39,7 +39,7 @@ export function probabilityInsight(rows: ReferenceProbabilityRow[]): string {
 }
 
 export function regressionSummary(result: RegressionResult | null): string {
-  if (!result) return "No hay suficientes pares salario-experiencia en el dataset limpio para recalcular un modelo lineal.";
+  if (!result) return "No hay suficientes pares salario-experiencia en la muestra activa para recalcular un modelo lineal.";
   return `${result.equation}. Correlación ${result.strength} (r = ${result.pearson.toFixed(3)}, R² = ${result.rSquared.toFixed(3)}, n = ${result.sampleSize}).`;
 }
 

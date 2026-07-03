@@ -20,7 +20,7 @@ interface HeaderProps {
 export function Header({
   activePage,
   sourceName,
-  sourceType = "clean_json",
+  sourceType = "official",
   referenceSourceName,
   referenceSourceType = "official",
   totalRows,
@@ -32,8 +32,8 @@ export function Header({
   const { activeTheme, updatePreferences } = usePreferences();
   const page = NAV_ITEMS.find((item) => item.id === activePage);
   const isDark = activeTheme === "dark";
-  const sourceLabel = sourceType === "clean_json" ? "JSON limpio" : sourceType === "uploaded" ? "Cargado" : "Oficial";
-  const referenceLabel = referenceSourceType === "uploaded" ? "Excel cargado" : "Excel ref.";
+  const sourceLabel = sourceType === "uploaded" ? "Excel cargado" : "Excel oficial";
+  const referenceLabel = referenceSourceType === "uploaded" ? "personalizado" : "oficial";
 
   return (
     <header className="sticky top-0 z-20 border-b border-white/70 bg-[var(--app-bg)] px-4 py-4 backdrop-blur-xl dark:border-slate-700 dark:bg-ink-950/80 sm:px-6">
@@ -51,7 +51,7 @@ export function Header({
         </div>
         <div className="flex items-center gap-2">
           <div className="hidden rounded-2xl border border-white bg-white/80 px-3 py-2 text-xs text-slate-600 shadow-card dark:border-slate-700 dark:bg-ink-800 dark:text-slate-300 md:block">
-            <span className="font-semibold text-slate-900 dark:text-white">{totalRows.toLocaleString("es-PA")}</span> filas · {sourceLabel} · {sourceName ?? "stackoverflow_clean.json"} · {referenceLabel}: {referenceSourceName ?? "histórico"}
+            <span className="font-semibold text-slate-900 dark:text-white">{totalRows.toLocaleString("es-PA")}</span> filas · sample_500 · {sourceLabel} · {sourceName ?? "Excel datos de semestral esatdistik.xlsx"} · {referenceLabel}: {referenceSourceName ?? "Muestra_limpia_500"}
           </div>
           <label className={`soft-button cursor-pointer ${dataBusy ? "pointer-events-none opacity-70" : ""}`}>
             {dataBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}

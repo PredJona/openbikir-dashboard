@@ -19,7 +19,7 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
   const pair = PAIRS[pairIndex];
   const result = useMemo(() => {
     const points = regressionPoints(rows, pair.x, pair.y);
-    return points.length >= 2 ? { ...linearRegression(points), scope: "full_clean_dataset" as const } : null;
+    return points.length >= 2 ? { ...linearRegression(points), scope: "sample_500" as const } : null;
   }, [pair, rows]);
   const residualBins = result ? histogramBins(result.diagnostics.residuals.map((item) => item.residual), 6) : [];
   const officialRegression = official.regressionSummary;
@@ -47,14 +47,14 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
 
       {result ? (
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard title="Ecuación dataset" value={result.equation} detail={`n = ${result.sampleSize.toLocaleString("es-PA")}; full_clean_dataset.`} icon={FunctionSquare} />
-          <StatCard title="Pendiente dataset" value={result.slope.toFixed(3)} detail="Cambio estimado en Y por unidad de X." icon={TrendingUp} />
-          <StatCard title="Pearson dataset" value={result.pearson.toFixed(3)} detail={`Relación ${result.strength}.`} icon={Activity} />
-          <StatCard title="R² dataset" value={`${(result.rSquared * 100).toFixed(1)}%`} detail="Variación explicada por el modelo." icon={Percent} />
+          <StatCard title="Ecuación muestra" value={result.equation} detail={`n = ${result.sampleSize.toLocaleString("es-PA")}; sample_500.`} icon={FunctionSquare} />
+          <StatCard title="Pendiente muestra" value={result.slope.toFixed(3)} detail="Cambio estimado en Y por unidad de X." icon={TrendingUp} />
+          <StatCard title="Pearson muestra" value={result.pearson.toFixed(3)} detail={`Relación ${result.strength}.`} icon={Activity} />
+          <StatCard title="R² muestra" value={`${(result.rSquared * 100).toFixed(1)}%`} detail="Variación explicada por el modelo." icon={Percent} />
         </section>
       ) : (
         <section className="app-card p-5 text-sm text-slate-600 dark:text-slate-300">
-          No hay suficientes pares válidos en el dataset limpio para recalcular este modelo.
+          No hay suficientes pares válidos en la muestra activa para recalcular este modelo.
         </section>
       )}
 
@@ -88,7 +88,7 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
             <h3 className="text-base font-bold text-slate-950 dark:text-white">Conclusión automática</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{result.conclusion}</p>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Referencia histórica del Excel: {officialRegression.equation}; r = {officialRegression.pearson.toFixed(3)}, R² = {officialRegression.rSquared.toFixed(3)}. El modelo principal se recalcula desde el dataset limpio completo.
+              Referencia histórica del Excel: {officialRegression.equation}; r = {officialRegression.pearson.toFixed(3)}, R² = {officialRegression.rSquared.toFixed(3)}. El modelo principal se recalcula desde sample_500 y debe leerse como exploratorio, no causal.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900">Durbin-Watson: <strong>{result.diagnostics.durbinWatson?.toFixed(3) ?? "N/A"}</strong></div>

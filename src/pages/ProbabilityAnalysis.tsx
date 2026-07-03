@@ -17,7 +17,7 @@ export function ProbabilityAnalysis({ rows: dataRows, official }: { rows: Develo
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Probabilidades</h2>
             <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Scope principal: <strong>full_clean_dataset</strong>. Las probabilidades se recalculan desde las {dataRows.length.toLocaleString("es-PA")} filas limpias; el Excel queda como referencia histórica. {probabilityInsight(referenceRows)}
+              Scope principal: <strong>sample_500</strong>. Las probabilidades se recalculan desde las {dataRows.length.toLocaleString("es-PA")} filas de Muestra_limpia_500; el Excel queda como referencia histórica. {probabilityInsight(referenceRows)}
             </p>
           </div>
           <span className="accent-pill">{invalidExcel} columnas Excel ref. ignoradas</span>
