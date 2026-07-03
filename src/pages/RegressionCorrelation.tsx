@@ -7,11 +7,28 @@ import { ScatterRegressionCard } from "../components/charts/ScatterRegressionCar
 import { ChartCard } from "../components/charts/ChartCard";
 import { ResponsiveChart } from "../components/charts/ResponsiveChart";
 import { histogramBins, regressionPoints } from "../lib/chartHelpers";
-import { linearRegression } from "../lib/regression";
+import { tryLinearRegression } from "../lib/regression";
+import { formatNumber } from "../lib/stats";
 
 const PAIRS = [
-  { label: "Salario anual P99 vs experiencia profesional", x: "yearsCodeProNum", y: "convertedCompYearlyP99" },
-  { label: "Satisfacción laboral vs experiencia profesional", x: "yearsCodeProNum", y: "jobSat" },
+  {
+    label: "Salario anual P99 vs experiencia profesional",
+    x: "yearsCodeProNum",
+    y: "convertedCompYearlyP99",
+    interpretation: "La pendiente indica el cambio promedio estimado en salario por cada año adicional de experiencia profesional dentro de la muestra.",
+  },
+  {
+    label: "Satisfacción laboral vs salario anual P99",
+    x: "convertedCompYearlyP99",
+    y: "jobSat",
+    interpretation: "Este modelo revisa si ganar más se asocia con mayor satisfacción laboral dentro de la muestra.",
+  },
+  {
+    label: "Satisfacción laboral vs experiencia profesional",
+    x: "yearsCodeProNum",
+    y: "jobSat",
+    interpretation: "Este modelo secundario revisa si la experiencia se asocia con la satisfacción laboral reportada.",
+  },
 ] as const;
 
 export function RegressionCorrelation({ rows, official }: { rows: DeveloperResponse[]; official: OfficialWorkbookData }) {
@@ -19,7 +36,8 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
   const pair = PAIRS[pairIndex];
   const result = useMemo(() => {
     const points = regressionPoints(rows, pair.x, pair.y);
-    return points.length >= 2 ? { ...linearRegression(points), scope: "sample_500" as const } : null;
+    const model = tryLinearRegression(points);
+    return model ? { ...model, scope: "sample_500" as const } : null;
   }, [pair, rows]);
   const residualBins = result ? histogramBins(result.diagnostics.residuals.map((item) => item.residual), 6) : [];
   const officialRegression = official.regressionSummary;
@@ -30,7 +48,7 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Regresión y correlación</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Modelo lineal simple; lectura exploratoria y no causal.</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Modelo lineal simple; lectura exploratoria y no causal. No se implementa regresión múltiple porque requiere explicar variables dummy.</p>
           </div>
           <select className="control" value={pairIndex} onChange={(event) => setPairIndex(Number(event.target.value))}>
             {PAIRS.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
@@ -62,6 +80,17 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
 
       {result ? (
         <div className="grid gap-5 xl:grid-cols-2">
+          <section className="app-card p-5 xl:col-span-2">
+            <h3 className="text-base font-bold text-slate-950 dark:text-white">Interpretación del modelo</h3>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              <p className="rounded-2xl tinted-panel p-4 text-sm leading-6 text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                {pair.interpretation} El intercepto representa el valor esperado de Y cuando X es 0; puede no tener interpretación práctica si X=0 no es un caso realista.
+              </p>
+              <p className="rounded-2xl tinted-panel p-4 text-sm leading-6 text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                Pearson mide fuerza y dirección de asociación. R² indica qué proporción de la variación observada queda explicada por este modelo lineal simple. Esta relación no debe interpretarse como causalidad.
+              </p>
+            </div>
+          </section>
           <ChartCard title="Histograma de residuos" description={result.diagnostics.normalityNote}>
             <ResponsiveChart>
               <BarChart data={residualBins} margin={{ top: 8, right: 12, left: -16, bottom: 20 }}>
@@ -94,6 +123,33 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
               <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900">Durbin-Watson: <strong>{result.diagnostics.durbinWatson?.toFixed(3) ?? "N/A"}</strong></div>
               <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900">Sesgo residuos: <strong>{result.diagnostics.residualSkewness?.toFixed(3) ?? "N/A"}</strong></div>
               <div className="rounded-2xl tinted-panel p-4 dark:bg-slate-900">Curtosis residuos: <strong>{result.diagnostics.residualKurtosis?.toFixed(3) ?? "N/A"}</strong></div>
+            </div>
+          </section>
+          <section className="app-card p-5 xl:col-span-2">
+            <div className="mb-3">
+              <h3 className="text-base font-bold text-slate-950 dark:text-white">Tabla de residuos</h3>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Primeras 30 observaciones válidas del modelo seleccionado.</p>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+              <table className="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
+                <thead className="table-head">
+                  <tr>
+                    {["Observación", "Valor ajustado", "Residuo", "Residuo absoluto"].map((header) => (
+                      <th key={header} className="px-4 py-3 font-bold">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-ink-800">
+                  {result.diagnostics.residuals.slice(0, 30).map((row) => (
+                    <tr key={row.index}>
+                      <td className="px-4 py-3 font-semibold">{row.index}</td>
+                      <td className="px-4 py-3">{formatNumber(row.fitted)}</td>
+                      <td className="px-4 py-3">{formatNumber(row.residual)}</td>
+                      <td className="px-4 py-3">{formatNumber(Math.abs(row.residual))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
         </div>

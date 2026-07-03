@@ -4,13 +4,14 @@ import type {
   DeveloperVariableId,
   VariableDefinition,
 } from "../types/developer";
+import { DATA_SOURCE } from "../config/dataSource";
 
 export const CLEAN_JSON_FILE = "/data/stackoverflow/stackoverflow_clean.json";
 export const CLEAN_CSV_FILE = "/data/stackoverflow/stackoverflow_clean.csv";
-export const REFERENCE_WORKBOOK_FILE = "/data/stackoverflow/Excel datos de semestral esatdistik.xlsx";
+export const REFERENCE_WORKBOOK_FILE = DATA_SOURCE.workbookPath;
 export const DATA_FILE = REFERENCE_WORKBOOK_FILE;
 
-export const SOURCE_FILES = ["Excel datos de semestral esatdistik.xlsx", "Muestra_limpia_500"];
+export const SOURCE_FILES = ["Excel datos de semestral esatdistik.xlsx", DATA_SOURCE.activeSheet];
 
 export const REQUIRED_SHEETS = [
   "Portada",
@@ -23,7 +24,7 @@ export const REQUIRED_SHEETS = [
   "Correl_Regresion",
   "Probabilidades",
   "Datos_graficas",
-  "Muestra_limpia_500",
+  DATA_SOURCE.activeSheet,
 ] as const;
 
 export const RAW_COLUMNS = {

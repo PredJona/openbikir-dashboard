@@ -67,6 +67,10 @@ export function linearRegression(points: RegressionPoint[]): RegressionResult {
   };
 }
 
+export function tryLinearRegression(points: RegressionPoint[]): RegressionResult | null {
+  return points.length >= 2 ? linearRegression(points) : null;
+}
+
 export function correlationStrength(value: number): string {
   const abs = Math.abs(value);
   if (abs < 0.2) return "muy débil";

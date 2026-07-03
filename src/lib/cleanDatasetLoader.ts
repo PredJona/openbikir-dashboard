@@ -1,7 +1,7 @@
 import type { DataScope, DeveloperResponse, ReferenceProbabilityRow } from "../types/developer";
 import { CLEAN_JSON_FILE, RAW_COLUMNS, normalizeText } from "./developerVariables";
 import { parseNumber, parseYearsCodePro } from "./developerNormalization";
-import { buildProbabilityRow } from "./probability";
+import { buildProbabilityRow, type RawProbabilityInput } from "./probability";
 import { finiteNumbers, quantile } from "./stats";
 
 type CleanJsonRow = Record<string, unknown>;
@@ -159,38 +159,64 @@ export function buildDatasetProbabilities(rows: DeveloperResponse[], scope: Data
     "P(D)": "D = salario limpio sobre Q3 de ConvertedCompYearlyP99.",
     "P(E)": "E = experiencia profesional mayor a 10 años.",
     "P(A ∩ B)": "Usa IA y trabaja remoto.",
-    "P(A ∩ C)": "Usa IA y reporta satisfacción laboral alta.",
-    "P(B ∩ D)": "Trabaja remoto y tiene salario limpio sobre Q3.",
-    "P(D | B)": "Entre quienes trabajan remoto, proporción con salario limpio sobre Q3.",
     "P(C | A)": "Entre quienes usan IA, proporción con satisfacción laboral alta.",
+    "P(C | B)": "Entre quienes trabajan remoto, proporción con satisfacción laboral alta.",
     "P(D | E)": "Entre quienes tienen más de 10 años de experiencia, proporción con salario limpio sobre Q3.",
     "P(A | B)": "Entre quienes trabajan remoto, proporción que usa IA.",
   };
 
+  const formulas: Record<string, string> = {
+    "P(A)": "n(A) / n",
+    "P(B)": "n(B) / n",
+    "P(C)": "n(C) / n",
+    "P(D)": "n(D) / n",
+    "P(A ∩ B)": "n(A ∩ B) / n",
+    "P(A | B)": "n(A ∩ B) / n(B)",
+    "P(D | E)": "n(D ∩ E) / n(E)",
+    "P(C | A)": "n(C ∩ A) / n(A)",
+    "P(C | B)": "n(C ∩ B) / n(B)",
+  };
+
+  const safeProbabilityRow = (input: RawProbabilityInput): ReferenceProbabilityRow => {
+    if (!Number.isFinite(input.numerator) || !Number.isFinite(input.denominator) || input.denominator <= 0) {
+      return {
+        event: input.event,
+        numerator: Number.isFinite(input.numerator) ? input.numerator : 0,
+        denominator: Number.isFinite(input.denominator) ? input.denominator : 0,
+        probability: 0,
+        percentage: 0,
+        formula: input.formula || "Probabilidad = Numerador / Denominador",
+        definition: input.definition || "",
+        excelProbability: input.excelProbability ?? null,
+        recalculatedProbability: 0,
+        recalculatedPercentage: 0,
+        isValid: false,
+        warning: "Denominador cero; no se puede calcular esta probabilidad condicional.",
+        scope,
+      };
+    }
+
+    return buildProbabilityRow(input, scope);
+  };
+
   const row = (event: string, numerator: number, denominator: number) =>
-    buildProbabilityRow(
-      {
-        event,
-        numerator,
-        denominator,
-        formula: "Probabilidad = Numerador / Denominador",
-        definition: definitions[event],
-      },
-      scope,
-    );
+    safeProbabilityRow({
+      event,
+      numerator,
+      denominator,
+      formula: formulas[event] || "Numerador / Denominador",
+      definition: definitions[event],
+    });
 
   return [
     row("P(A)", setA.size, total),
     row("P(B)", setB.size, total),
     row("P(C)", setC.size, total),
     row("P(D)", setD.size, total),
-    row("P(E)", setE.size, total),
     row("P(A ∩ B)", intersectionSize(setA, setB), total),
-    row("P(A ∩ C)", intersectionSize(setA, setC), total),
-    row("P(B ∩ D)", intersectionSize(setB, setD), total),
-    row("P(D | B)", intersectionSize(setD, setB), setB.size),
-    row("P(C | A)", intersectionSize(setC, setA), setA.size),
-    row("P(D | E)", intersectionSize(setD, setE), setE.size),
     row("P(A | B)", intersectionSize(setA, setB), setB.size),
+    row("P(D | E)", intersectionSize(setD, setE), setE.size),
+    row("P(C | A)", intersectionSize(setC, setA), setA.size),
+    row("P(C | B)", intersectionSize(setC, setB), setB.size),
   ];
 }

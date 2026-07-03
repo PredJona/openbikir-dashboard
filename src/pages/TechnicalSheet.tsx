@@ -1,7 +1,9 @@
 import { CheckCircle2, CircleDotDashed, Clock3 } from "lucide-react";
 import type { PageId } from "../components/layout/Sidebar";
 import { SOURCE_FILES } from "../lib/developerVariables";
-import type { DataSourceType, OfficialWorkbookData } from "../types/developer";
+import type { DataSourceType, DeveloperResponse, OfficialWorkbookData } from "../types/developer";
+import { DataQualityTable } from "../components/tables/DataQualityTable";
+import { buildDataQualityRows } from "../lib/dataQuality";
 
 function buildItems(totalRows: number, sampleRows: number, sourceName: string): Array<{ title: string; status: "completado" | "parcial" | "pendiente"; evidence: string; page: PageId }> {
   return [
@@ -32,6 +34,7 @@ interface TechnicalSheetProps {
   referenceSourceName?: string;
   referenceSourceType?: Extract<DataSourceType, "official" | "uploaded">;
   official: OfficialWorkbookData;
+  rows: DeveloperResponse[];
 }
 
 export function TechnicalSheet({
@@ -43,6 +46,7 @@ export function TechnicalSheet({
   referenceSourceName = "Excel datos de semestral esatdistik.xlsx",
   referenceSourceType = "official",
   official,
+  rows,
 }: TechnicalSheetProps) {
   const items = buildItems(totalRows, sampleRows, sourceName);
   const methodology = [
@@ -99,6 +103,8 @@ export function TechnicalSheet({
           </article>
         ))}
       </section>
+
+      <DataQualityTable rows={buildDataQualityRows(rows)} description="Válidos y faltantes por variable usada en los análisis principales." />
 
       <section className="grid gap-4 lg:grid-cols-2">
         <article className="app-card p-5">

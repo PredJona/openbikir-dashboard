@@ -1,4 +1,4 @@
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import type { ReactElement } from "react";
 import { DashboardShell } from "./components/layout/DashboardShell";
@@ -14,6 +14,7 @@ import { RegressionCorrelation } from "./pages/RegressionCorrelation";
 import { SalaryComparisons } from "./pages/SalaryComparisons";
 import { SettingsPage } from "./pages/Settings";
 import { TechnicalSheet } from "./pages/TechnicalSheet";
+import { DataLoadError } from "./components/DataLoadError";
 
 function AppContent() {
   const [activePage, setActivePage] = useState<PageId>("dashboard");
@@ -34,11 +35,7 @@ function AppContent() {
   if (data.error && !data.rows.length) {
     return (
       <div className="app-shell grid min-h-screen place-items-center px-4 text-slate-900 dark:text-white">
-        <div className="app-card max-w-lg border-amber-200 p-6">
-          <AlertTriangle className="h-8 w-8 text-amber-600" />
-          <h1 className="mt-4 text-lg font-bold">No se pudo cargar el dataset</h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{data.error}</p>
-        </div>
+        <DataLoadError message={data.error} />
       </div>
     );
   }
@@ -65,6 +62,7 @@ function AppContent() {
         referenceSourceName={data.referenceSourceName}
         referenceSourceType={data.referenceSourceType}
         official={data.official}
+        rows={data.rows}
       />
     ),
     settings: <SettingsPage />,
@@ -84,9 +82,7 @@ function AppContent() {
       onResetOfficial={data.resetToOfficial}
     >
       {data.error ? (
-        <section className="app-card border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
-          {data.error}
-        </section>
+        <DataLoadError message={data.error} compact />
       ) : null}
       {pages[activePage]}
     </DashboardShell>

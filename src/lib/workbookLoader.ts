@@ -15,6 +15,7 @@ import type {
 import { buildProbabilityRow } from "./probability";
 import { DATA_FILE, REQUIRED_SHEETS, normalizeKey, normalizeText } from "./developerVariables";
 import { missingSampleColumns, normalizeDeveloperRow, parseNumber, resolveSampleColumns } from "./developerNormalization";
+import { DATA_SOURCE } from "../config/dataSource";
 
 type SheetRows = unknown[][];
 type RowObject = Record<string, unknown>;
@@ -280,13 +281,13 @@ function parseProbabilities(rows: RowObject[]) {
 }
 
 function parseSample(workbook: XLSX.WorkBook) {
-  const rawRows = sheetObjects(workbook, "Muestra_limpia_500");
-  if (!rawRows.length) throw new Error('La hoja "Muestra_limpia_500" no contiene filas.');
+  const rawRows = sheetObjects(workbook, DATA_SOURCE.activeSheet);
+  if (!rawRows.length) throw new Error(`La hoja "${DATA_SOURCE.activeSheet}" no contiene filas.`);
   const headers = Object.keys(rawRows[0] ?? {});
   const columns = resolveSampleColumns(headers);
   const missing = missingSampleColumns(columns);
   if (missing.length) {
-    throw new Error(`Faltan columnas requeridas en Muestra_limpia_500: ${missing.map((label) => `"${label}"`).join(", ")}.`);
+    throw new Error(`Faltan columnas requeridas en ${DATA_SOURCE.activeSheet}: ${missing.map((label) => `"${label}"`).join(", ")}.`);
   }
   const rows = rawRows.map((row, index) => normalizeDeveloperRow(row, columns, index));
   return rows;
@@ -331,7 +332,7 @@ export function parseWorkbook(buffer: ArrayBuffer, sourceName: string, sourceTyp
     sourceType,
     referenceSourceName: sourceName,
     referenceSourceType: sourceType === "uploaded" ? "uploaded" : "official",
-    sheetName: "Muestra_limpia_500",
+    sheetName: DATA_SOURCE.activeSheet,
     loadedAt: new Date().toISOString(),
   };
 }

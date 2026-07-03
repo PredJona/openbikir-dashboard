@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { correlationStrength, durbinWatson, linearRegression, pearsonCorrelation } from "../lib/regression";
+import { correlationStrength, durbinWatson, linearRegression, pearsonCorrelation, tryLinearRegression } from "../lib/regression";
 import type { RegressionPoint } from "../types/developer";
 
 const perfectCorrelation: RegressionPoint[] = [
@@ -62,6 +62,14 @@ describe("linearRegression", () => {
   it("throws for less than 2 points", () => {
     const single = [{ x: 1, y: 2, label: "A" }];
     expect(() => linearRegression(single)).toThrow();
+  });
+
+  it("returns null through safe wrapper for less than 2 points", () => {
+    expect(tryLinearRegression([{ x: 1, y: 2, label: "A" }])).toBeNull();
+  });
+
+  it("returns a model through safe wrapper when enough data exists", () => {
+    expect(tryLinearRegression(perfectCorrelation)?.rSquared).toBeCloseTo(1, 6);
   });
 });
 

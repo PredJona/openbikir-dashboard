@@ -7,12 +7,14 @@ import { InsightCard } from "../components/cards/InsightCard";
 import { BarChartCard } from "../components/charts/BarChartCard";
 import { PieChartCard } from "../components/charts/PieChartCard";
 import { DataTable } from "../components/tables/DataTable";
+import { DataQualityTable } from "../components/tables/DataQualityTable";
 import { VARIABLE_BY_ID } from "../lib/developerVariables";
 import { categorySeries } from "../lib/chartHelpers";
 import { dashboardInsight, dataQualityInsight, salaryInsight } from "../lib/insights";
 import { descriptiveSummary, finiteNumbers, formatNumber } from "../lib/stats";
 import { buildFrequencyTable } from "../lib/frequencies";
 import { groupedNumericSummary, topGroups } from "../lib/groupedAnalysis";
+import { buildDataQualityRows } from "../lib/dataQuality";
 
 interface DashboardProps {
   workbook: WorkbookLoadResult;
@@ -39,6 +41,7 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
   const aiRows = useMemo(() => buildFrequencyTable(rows.map((row) => row.aiSelect)), [rows]);
   const remoteRows = useMemo(() => buildFrequencyTable(rows.map((row) => row.remoteWork)), [rows]);
   const remoteSalary = useMemo(() => topGroups(groupedNumericSummary(rows, "remoteWork", "convertedCompYearlyP99", 1), 4), [rows]);
+  const qualityRows = useMemo(() => buildDataQualityRows(rows), [rows]);
   const descriptiveCards = useMemo(
     () => [
       { label: "ConvertedCompYearlyP99", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.convertedCompYearlyP99))) },
@@ -96,6 +99,8 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
           })}
         </div>
       </section>
+
+      <DataQualityTable rows={qualityRows} description="Explica por qué algunos análisis tienen menor n válido que la muestra total de 500." />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard title="Muestra activa" value={summary.sampleResponses.toLocaleString("es-PA")} detail="Filas desde Muestra_limpia_500." icon={Database} />
