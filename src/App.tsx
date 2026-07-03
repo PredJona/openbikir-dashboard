@@ -48,7 +48,7 @@ function AppContent() {
   }
 
   const pages: Record<PageId, ReactElement> = {
-    dashboard: <Dashboard workbook={data.workbook} summary={data.summary} warnings={data.warnings} />,
+    dashboard: <Dashboard workbook={data.workbook} summary={data.summary} warnings={data.warnings} onNavigate={setActivePage} />,
     data: <DataExplorer rows={data.rows} warnings={data.warnings} />,
     frequencies: <FrequencyAnalysis rows={data.rows} official={data.official} />,
     descriptive: <DescriptiveStats rows={data.rows} official={data.official} />,

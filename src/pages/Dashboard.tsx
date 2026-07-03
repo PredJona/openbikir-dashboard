@@ -1,6 +1,7 @@
-import { BadgeDollarSign, Bot, Database, Globe2, Percent, Rows3, Sigma, Users } from "lucide-react";
+import { BadgeDollarSign, Bot, ClipboardCheck, Database, FileSpreadsheet, Globe2, LineChart, Percent, Rows3, Sigma, Users } from "lucide-react";
 import { useMemo } from "react";
 import type { WorkbookLoadResult, WorkbookSummary } from "../types/developer";
+import type { PageId } from "../components/layout/Sidebar";
 import { StatCard } from "../components/cards/StatCard";
 import { InsightCard } from "../components/cards/InsightCard";
 import { BarChartCard } from "../components/charts/BarChartCard";
@@ -17,13 +18,23 @@ interface DashboardProps {
   workbook: WorkbookLoadResult;
   summary: WorkbookSummary;
   warnings: string[];
+  onNavigate: (page: PageId) => void;
 }
 
 function scopePill(label: string) {
   return <span className="accent-pill">{label}</span>;
 }
 
-export function Dashboard({ workbook, summary, warnings }: DashboardProps) {
+const analysisRoute: Array<{ page: PageId; title: string; detail: string; icon: typeof FileSpreadsheet }> = [
+  { page: "frequencies", title: "Frecuencias", detail: "Distribución por categorías.", icon: FileSpreadsheet },
+  { page: "descriptive", title: "Medidas descriptivas", detail: "Centro, dispersión y forma.", icon: Sigma },
+  { page: "salary", title: "Comparaciones salariales", detail: "Medianas y grupos.", icon: BadgeDollarSign },
+  { page: "regression", title: "Regresión y correlación", detail: "Asociaciones lineales.", icon: LineChart },
+  { page: "probabilities", title: "Probabilidad", detail: "Eventos simples y condicionales.", icon: Percent },
+  { page: "technical", title: "Ficha técnica", detail: "Fuente, muestra y límites.", icon: ClipboardCheck },
+];
+
+export function Dashboard({ workbook, summary, warnings, onNavigate }: DashboardProps) {
   const rows = workbook.sampleRows;
   const aiRows = useMemo(() => buildFrequencyTable(rows.map((row) => row.aiSelect)), [rows]);
   const remoteRows = useMemo(() => buildFrequencyTable(rows.map((row) => row.remoteWork)), [rows]);
@@ -39,6 +50,53 @@ export function Dashboard({ workbook, summary, warnings }: DashboardProps) {
 
   return (
     <>
+      <section className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
+        <article className="app-card p-5">
+          <p className="muted-label">Pregunta de investigación</p>
+          <h2 className="mt-2 text-xl font-bold text-slate-950 dark:text-white">Relaciones estadísticas en perfiles de desarrolladores</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            Este dashboard analiza una muestra limpia de 500 respuestas del Stack Overflow Developer Survey 2024 para estudiar asociaciones entre experiencia profesional, modalidad laboral, adopción de IA, salario anual y satisfacción laboral. Los resultados son descriptivos y exploratorios; no prueban causalidad.
+          </p>
+        </article>
+
+        <article className="app-card p-5">
+          <p className="muted-label">Contexto de la muestra</p>
+          <div className="mt-3 grid gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <p><strong>Fuente:</strong> Muestra_limpia_500 del workbook Excel del proyecto.</p>
+            <p><strong>Tamaño:</strong> {summary.sampleResponses.toLocaleString("es-PA")} registros limpios.</p>
+            <p><strong>Variables:</strong> país, modalidad, perfil, industria, IA, experiencia, salario, satisfacción y edad.</p>
+            <p><strong>Salarios válidos:</strong> {summary.salaryValidSample.toLocaleString("es-PA")} · <strong>JobSat válido:</strong> {summary.jobSatValidSample.toLocaleString("es-PA")}.</p>
+            <p className="rounded-xl bg-amber-50 px-3 py-2 font-semibold text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+              Los faltantes se conservan en la base y se excluyen solo del cálculo donde no aplican.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section className="app-card p-5">
+        <div className="mb-4">
+          <p className="muted-label">Ruta del análisis</p>
+          <h2 className="mt-1 text-base font-bold text-slate-950 dark:text-white">Secuencia recomendada para la sustentación</h2>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {analysisRoute.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.page}
+                type="button"
+                className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-card transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-soft dark:border-slate-700 dark:bg-ink-800"
+                onClick={() => onNavigate(item.page)}
+              >
+                <Icon className="h-5 w-5 accent-text" />
+                <p className="mt-3 font-bold text-slate-950 dark:text-white">{item.title}</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.detail}</p>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard title="Muestra activa" value={summary.sampleResponses.toLocaleString("es-PA")} detail="Filas desde Muestra_limpia_500." icon={Database} />
         <StatCard title="Fuente Excel" value="Excel" detail="Workbook oficial del proyecto." icon={Rows3} />

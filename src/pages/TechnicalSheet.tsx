@@ -45,6 +45,33 @@ export function TechnicalSheet({
   official,
 }: TechnicalSheetProps) {
   const items = buildItems(totalRows, sampleRows, sourceName);
+  const methodology = [
+    {
+      title: "Unidad de análisis",
+      text: "Cada fila representa una respuesta individual de un desarrollador o persona vinculada con programación.",
+    },
+    {
+      title: "Población de interés",
+      text: "Desarrolladores y personas relacionadas con programación que respondieron la encuesta Stack Overflow Developer Survey 2024.",
+    },
+    {
+      title: "Muestra usada",
+      text: `${sampleRows.toLocaleString("es-PA")} registros limpios de la hoja Muestra_limpia_500.`,
+    },
+    {
+      title: "Tipo de estudio",
+      text: "Investigación cuantitativa, descriptiva, correlacional y no experimental.",
+    },
+    {
+      title: "Fuente de datos",
+      text: "Stack Overflow Developer Survey 2024, procesada en un archivo Excel del proyecto semestral.",
+    },
+    {
+      title: "Alcance",
+      text: "Los resultados describen asociaciones observadas en sample_500; no prueban causalidad.",
+    },
+  ];
+
   return (
     <>
       <section className="app-card p-5">
@@ -62,6 +89,15 @@ export function TechnicalSheet({
           <span className="accent-pill">historical_reference</span>
           <span className="accent-pill">validated_reference</span>
         </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {methodology.map((item) => (
+          <article key={item.title} className="app-card p-5">
+            <p className="muted-label">{item.title}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.text}</p>
+          </article>
+        ))}
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">
@@ -88,7 +124,9 @@ export function TechnicalSheet({
           <h3 className="font-bold text-slate-950 dark:text-white">Limitaciones metodológicas</h3>
           <div className="mt-3 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
             <p>La app recalcula desde sample_500, no desde los agregados del Excel ni desde las 65k respuestas.</p>
-            <p>La muestra de 500 es la fuente principal visible; los archivos de 65k quedan como trazabilidad técnica fuera del flujo principal.</p>
+            <p>La encuesta es voluntaria y la muestra usada es de 500 registros.</p>
+            <p>Hay datos faltantes en salario, satisfacción e industria, además de valores extremos en salario.</p>
+            <p>Algunos grupos pueden tener pocos casos válidos y deben interpretarse con cautela.</p>
             <p>La columna Probabilidad Excel histórica está fuera del rango [0,1] y se ignora; se usa numerador / denominador.</p>
             <p>Las relaciones se describen como asociaciones, no como causalidad.</p>
           </div>
