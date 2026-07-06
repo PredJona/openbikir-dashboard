@@ -14,10 +14,13 @@
   --accent-contrast: #FFFFFF;
   --app-bg: #EAF3EF;
   --grid-line: rgba(15, 118, 110, 0.18);
+  --tooltip-bg: #FFFFFF;
+  --tooltip-border: rgba(15, 23, 42, 0.1);
+  --tooltip-text: #1E293B;
   --chart-1: #0F766E;
-  --chart-2: #57A7A0;
-  --chart-3: #9FCBC8;
-  --chart-4: #0C605B;
+  --chart-2: #2563EB;
+  --chart-3: #F97316;
+  --chart-4: #EC4899;
   --chart-5: #38BDF8;
   --chart-6: #F59E0B;
   --chart-7: #64748B;
@@ -30,6 +33,9 @@
 
 .dark {
   color-scheme: dark;
+  --tooltip-bg: #1E293B;
+  --tooltip-border: rgba(148, 163, 184, 0.25);
+  --tooltip-text: #F1F5F9;
 }
 
 body {
@@ -39,6 +45,14 @@ body {
   overflow-x: hidden;
   background: var(--app-bg);
   color: #1f2937;
+}
+
+.density-comfortable {
+  --chart-min-height: 21rem;
+}
+
+.density-compact {
+  --chart-min-height: 18rem;
 }
 
 button,
@@ -56,8 +70,41 @@ select {
     background: #0f172a;
   }
 
+  .app-shell .grid > * {
+    min-width: 0;
+  }
+
   .app-card {
     @apply rounded-2xl border border-slate-200/70 bg-white shadow-card dark:border-slate-700/70 dark:bg-ink-800;
+  }
+
+  .app-card-hero {
+    @apply app-card relative overflow-hidden;
+    box-shadow: 0 22px 55px -18px rgba(15, 23, 42, 0.28);
+  }
+
+  .app-card-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .card-subtitle {
+    @apply text-sm text-slate-500 dark:text-slate-400;
+  }
+
+  .num-cell {
+    @apply text-right tabular-nums;
+  }
+
+  .table-body {
+    @apply divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-ink-800;
+  }
+
+  .table-body > tr:nth-child(even) {
+    @apply bg-slate-50/70 dark:bg-slate-800/40;
   }
 
   .control {
@@ -138,4 +185,17 @@ select {
   .muted-label {
     @apply text-xs font-semibold uppercase text-slate-500 dark:text-slate-400;
   }
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: var(--tooltip-bg) !important;
+  border-color: var(--tooltip-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  padding: 10px 12px !important;
+}
+
+.recharts-tooltip-wrapper .recharts-tooltip-label,
+.recharts-tooltip-wrapper .recharts-tooltip-item {
+  color: var(--tooltip-text) !important;
 }

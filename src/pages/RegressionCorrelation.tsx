@@ -15,21 +15,31 @@ const PAIRS = [
     label: "Salario anual P99 vs experiencia profesional",
     x: "yearsCodeProNum",
     y: "convertedCompYearlyP99",
+    xLabel: "Experiencia profesional",
+    yLabel: "Salario anual P99",
     interpretation: "La pendiente indica el cambio promedio estimado en salario por cada año adicional de experiencia profesional dentro de la muestra.",
   },
   {
     label: "Satisfacción laboral vs salario anual P99",
     x: "convertedCompYearlyP99",
     y: "jobSat",
+    xLabel: "Salario anual P99",
+    yLabel: "Satisfacción laboral",
     interpretation: "Este modelo revisa si ganar más se asocia con mayor satisfacción laboral dentro de la muestra.",
   },
   {
     label: "Satisfacción laboral vs experiencia profesional",
     x: "yearsCodeProNum",
     y: "jobSat",
+    xLabel: "Experiencia profesional",
+    yLabel: "Satisfacción laboral",
     interpretation: "Este modelo secundario revisa si la experiencia se asocia con la satisfacción laboral reportada.",
   },
 ] as const;
+
+function yHatEquation(result: { intercept: number; slope: number }) {
+  return `ŷ = ${result.intercept.toFixed(3)} ${result.slope >= 0 ? "+" : "-"} ${Math.abs(result.slope).toFixed(3)}x`;
+}
 
 export function RegressionCorrelation({ rows, official }: { rows: DeveloperResponse[]; official: OfficialWorkbookData }) {
   const [pairIndex, setPairIndex] = useState(0);
@@ -44,11 +54,11 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
 
   return (
     <>
-      <section className="app-card p-5">
+      <section className="app-card-hero p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Regresión y correlación</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Modelo lineal simple; lectura exploratoria y no causal. No se implementa regresión múltiple porque requiere explicar variables dummy.</p>
+            <p className="mt-1 card-subtitle">Modelo lineal simple; lectura exploratoria y no causal. No se implementa regresion multiple porque requiere explicar variables dummy.</p>
           </div>
           <select className="control" value={pairIndex} onChange={(event) => setPairIndex(Number(event.target.value))}>
             {PAIRS.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
@@ -65,7 +75,7 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
 
       {result ? (
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard title="Ecuación muestra" value={result.equation} detail={`n = ${result.sampleSize.toLocaleString("es-PA")}; sample_500.`} icon={FunctionSquare} />
+          <StatCard title="Ecuación muestra" value={yHatEquation(result)} detail={`n = ${result.sampleSize.toLocaleString("es-PA")}; sample_500.`} icon={FunctionSquare} />
           <StatCard title="Pendiente muestra" value={result.slope.toFixed(3)} detail="Cambio estimado en Y por unidad de X." icon={TrendingUp} />
           <StatCard title="Pearson muestra" value={result.pearson.toFixed(3)} detail={`Relación ${result.strength}.`} icon={Activity} />
           <StatCard title="R² muestra" value={`${(result.rSquared * 100).toFixed(1)}%`} detail="Variación explicada por el modelo." icon={Percent} />
@@ -76,7 +86,7 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
         </section>
       )}
 
-      <ScatterRegressionCard title={pair.label} result={result} />
+      <ScatterRegressionCard title={pair.label} result={result} xLabel={pair.xLabel} yLabel={pair.yLabel} />
 
       {result ? (
         <div className="grid gap-5 xl:grid-cols-2">
@@ -91,25 +101,25 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
               </p>
             </div>
           </section>
-          <ChartCard title="Histograma de residuos" description={result.diagnostics.normalityNote}>
+          <ChartCard title="Histograma de residuos" description={result.diagnostics.normalityNote} minHeight={340}>
             <ResponsiveChart>
-              <BarChart data={residualBins} margin={{ top: 8, right: 12, left: -16, bottom: 20 }}>
+              <BarChart data={residualBins} margin={{ top: 8, right: 16, left: -8, bottom: 34 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-line)" />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                <Tooltip />
+                <XAxis dataKey="name" height={42} tick={{ fontSize: 10 }} minTickGap={6} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
+                <Tooltip formatter={(value) => [Number(value).toLocaleString("es-PA"), "Frecuencia"]} />
                 <Bar dataKey="value" fill="var(--accent)" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveChart>
           </ChartCard>
-          <ChartCard title="Residuos vs valores ajustados" description={result.diagnostics.homoscedasticityNote}>
+          <ChartCard title="Residuos vs valores ajustados" description={result.diagnostics.homoscedasticityNote} minHeight={340}>
             <ResponsiveChart>
-              <ScatterChart margin={{ top: 8, right: 12, left: -16, bottom: 20 }}>
+              <ScatterChart margin={{ top: 8, right: 16, left: 4, bottom: 28 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-line)" />
-                <XAxis dataKey="fitted" type="number" tick={{ fontSize: 12 }} />
-                <YAxis dataKey="residual" type="number" tick={{ fontSize: 12 }} />
-                <Tooltip />
-                <Scatter data={result.diagnostics.residuals} fill="var(--chart-2)" />
+                <XAxis dataKey="fitted" type="number" tick={{ fontSize: 12 }} label={{ value: "Ajustado", position: "insideBottom", offset: -12 }} />
+                <YAxis dataKey="residual" type="number" tick={{ fontSize: 12 }} label={{ value: "Residuo", angle: -90, position: "insideLeft" }} />
+                <Tooltip formatter={(value) => [Number(value).toLocaleString("es-PA", { maximumFractionDigits: 2 }), "Valor"]} />
+                <Scatter data={result.diagnostics.residuals} fill="var(--chart-2)" fillOpacity={0.68} />
               </ScatterChart>
             </ResponsiveChart>
           </ChartCard>
@@ -128,24 +138,24 @@ export function RegressionCorrelation({ rows, official }: { rows: DeveloperRespo
           <section className="app-card p-5 xl:col-span-2">
             <div className="mb-3">
               <h3 className="text-base font-bold text-slate-950 dark:text-white">Tabla de residuos</h3>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Primeras 30 observaciones válidas del modelo seleccionado.</p>
+              <p className="mt-1 card-subtitle">Primeras 30 observaciones validas del modelo seleccionado.</p>
             </div>
             <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
               <table className="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
                 <thead className="table-head">
                   <tr>
-                    {["Observación", "Valor ajustado", "Residuo", "Residuo absoluto"].map((header) => (
-                      <th key={header} className="px-4 py-3 font-bold">{header}</th>
+                    {["Observacion", "Valor ajustado", "Residuo", "Residuo absoluto"].map((header) => (
+                      <th key={header} className="px-4 py-3 font-bold num-cell">{header}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-ink-800">
+                <tbody className="table-body">
                   {result.diagnostics.residuals.slice(0, 30).map((row) => (
                     <tr key={row.index}>
-                      <td className="px-4 py-3 font-semibold">{row.index}</td>
-                      <td className="px-4 py-3">{formatNumber(row.fitted)}</td>
-                      <td className="px-4 py-3">{formatNumber(row.residual)}</td>
-                      <td className="px-4 py-3">{formatNumber(Math.abs(row.residual))}</td>
+                      <td className="px-4 py-3 font-semibold num-cell">{row.index}</td>
+                      <td className="px-4 py-3 num-cell">{formatNumber(row.fitted)}</td>
+                      <td className="px-4 py-3 num-cell">{formatNumber(row.residual)}</td>
+                      <td className="px-4 py-3 num-cell">{formatNumber(Math.abs(row.residual))}</td>
                     </tr>
                   ))}
                 </tbody>

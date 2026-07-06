@@ -15,6 +15,7 @@ import { descriptiveSummary, finiteNumbers, formatNumber } from "../lib/stats";
 import { buildFrequencyTable } from "../lib/frequencies";
 import { groupedNumericSummary, topGroups } from "../lib/groupedAnalysis";
 import { buildDataQualityRows } from "../lib/dataQuality";
+import { translateCategory, translateName } from "../lib/categoryLabels";
 
 interface DashboardProps {
   workbook: WorkbookLoadResult;
@@ -44,9 +45,9 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
   const qualityRows = useMemo(() => buildDataQualityRows(rows), [rows]);
   const descriptiveCards = useMemo(
     () => [
-      { label: "ConvertedCompYearlyP99", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.convertedCompYearlyP99))) },
-      { label: "YearsCodeProNum", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.yearsCodeProNum))) },
-      { label: "JobSat", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.jobSat))) },
+      { label: "Salario anual P99", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.convertedCompYearlyP99))) },
+      { label: "Anios experiencia pro", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.yearsCodeProNum))) },
+      { label: "Satisfaccion laboral", summary: descriptiveSummary(finiteNumbers(rows.map((row) => row.jobSat))) },
     ],
     [rows],
   );
@@ -54,7 +55,7 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
   return (
     <>
       <section className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
-        <article className="app-card p-5">
+        <article className="app-card-hero p-5">
           <p className="muted-label">Pregunta de investigación</p>
           <h2 className="mt-2 text-xl font-bold text-slate-950 dark:text-white">Relaciones estadísticas en perfiles de desarrolladores</h2>
           <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
@@ -93,7 +94,7 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
               >
                 <Icon className="h-5 w-5 accent-text" />
                 <p className="mt-3 font-bold text-slate-950 dark:text-white">{item.title}</p>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.detail}</p>
+                <p className="mt-1 card-subtitle">{item.detail}</p>
               </button>
             );
           })}
@@ -106,10 +107,10 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
         <StatCard title="Muestra activa" value={summary.sampleResponses.toLocaleString("es-PA")} detail="Filas desde Muestra_limpia_500." icon={Database} />
         <StatCard title="Fuente Excel" value="Excel" detail="Workbook oficial del proyecto." icon={Rows3} />
         <StatCard title="Variables" value={String(summary.variablesAnalyzed)} detail="Variables principales integradas." icon={Sigma} />
-        <StatCard title="IA: Yes" value={`${summary.aiAdoptionPercent.toFixed(1)}%`} detail="Recalculado desde la muestra." icon={Bot} />
-        <StatCard title="Remote" value={`${summary.remoteWorkPercent.toFixed(1)}%`} detail="Frecuencia recalculada desde sample_500." icon={Percent} />
+        <StatCard title="IA: Si" value={`${summary.aiAdoptionPercent.toFixed(1)}%`} detail="Recalculado desde la muestra." icon={Bot} />
+        <StatCard title="Remoto" value={`${summary.remoteWorkPercent.toFixed(1)}%`} detail="Frecuencia recalculada desde sample_500." icon={Percent} />
         <StatCard title="Salarios <= P99" value={summary.salaryValidSample.toLocaleString("es-PA")} detail="n válido dentro de la muestra." icon={BadgeDollarSign} />
-        <StatCard title="País líder" value={summary.topCountrySample} detail="Mayor frecuencia sin contar Sin dato." icon={Globe2} />
+        <StatCard title="País líder" value={translateCategory(summary.topCountrySample)} detail="Mayor frecuencia sin contar Sin dato." icon={Globe2} />
         <StatCard title="Alcance" value="Exploratorio" detail="La muestra no se presenta como censo." icon={Users} />
       </section>
 
@@ -136,17 +137,17 @@ export function Dashboard({ workbook, summary, warnings, onNavigate }: Dashboard
       </div>
 
       <section className="grid gap-5 xl:grid-cols-2">
-        <PieChartCard title="Adopción de IA - muestra 500" data={aiRows.map((row) => ({ name: row.category, value: row.absolute }))} />
-        <BarChartCard title="Modalidad laboral - muestra 500" data={remoteRows.map((row) => ({ name: row.category, value: row.absolute }))} />
-        <BarChartCard title="Países - muestra 500" data={categorySeries(rows, VARIABLE_BY_ID.country).slice(0, 8)} />
-        <BarChartCard title="Mediana salarial P99 por modalidad" data={remoteSalary.map((row) => ({ name: row.category, value: row.median ?? 0 }))} />
+        <PieChartCard title="Adopcion de IA - muestra 500" data={aiRows.map((row) => ({ name: translateCategory(row.category), value: row.absolute, percentage: row.percentage }))} topN="all" />
+        <BarChartCard title="Modalidad laboral - muestra 500" data={remoteRows.map((row) => ({ name: translateCategory(row.category), value: row.absolute, percentage: row.percentage }))} multiColor topN="all" />
+        <BarChartCard title="Paises - muestra 500" data={categorySeries(rows, VARIABLE_BY_ID.country).map(translateName)} multiColor />
+        <BarChartCard title="Mediana salarial P99 por modalidad" data={remoteSalary.map((row) => ({ name: translateCategory(row.category), value: row.median ?? 0, fullName: translateCategory(row.category) }))} multiColor topN="all" valueFormatter={(value) => formatNumber(value)} />
       </section>
 
       <section className="app-card p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">Resumen descriptivo recalculado</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Scope: sample_500. Salario usa ConvertedCompYearlyP99.</p>
+            <h2 className="text-base font-bold text-slate-950 dark:text-white">Resumen estadistico</h2>
+            <p className="mt-1 card-subtitle">Scope: sample_500. Salario usa Salario anual P99.</p>
           </div>
           <span className="text-sm font-semibold accent-text">Salario medio P99: {formatNumber(descriptiveCards[0]?.summary.mean ?? null)}</span>
         </div>

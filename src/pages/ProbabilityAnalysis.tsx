@@ -1,13 +1,51 @@
 import { useMemo } from "react";
 import { BarChartCard } from "../components/charts/BarChartCard";
-import type { DeveloperResponse, OfficialWorkbookData } from "../types/developer";
+import type { DeveloperResponse, OfficialWorkbookData, ReferenceProbabilityRow } from "../types/developer";
 import { probabilityExplanation, probabilityType } from "../lib/probability";
 import { probabilityInsight } from "../lib/insights";
 import { buildDatasetProbabilities } from "../lib/cleanDatasetLoader";
 
+function ProbabilityRowsTable({ title, badge, rows }: { title: string; badge: string; rows: ReferenceProbabilityRow[] }) {
+  return (
+    <section className="app-card p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-bold text-slate-950 dark:text-white">{title}</h3>
+        <span className="accent-pill">{badge}</span>
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+        <table className="min-w-[980px] divide-y divide-slate-200 text-sm dark:divide-slate-700">
+          <thead className="table-head">
+            <tr>
+              {["Evento", "Formula", "Numerador", "Denominador", "Decimal", "%", "Interpretacion"].map((header, index) => (
+                <th key={header} className={`px-4 py-3 font-bold ${index >= 2 && index <= 5 ? "num-cell" : "text-left"}`}>{header}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="table-body">
+            {rows.map((row) => (
+              <tr key={row.event} className={row.warning ? "bg-amber-50/70 dark:bg-amber-500/10" : ""}>
+                <td className="px-4 py-3 font-semibold">{row.event}</td>
+                <td className="px-4 py-3 font-mono text-xs">{row.formula}</td>
+                <td className="px-4 py-3 num-cell">{row.numerator.toLocaleString("es-PA")}</td>
+                <td className="px-4 py-3 num-cell">{row.denominator.toLocaleString("es-PA")}</td>
+                <td className="px-4 py-3 num-cell">{row.recalculatedProbability.toFixed(4)}</td>
+                <td className="px-4 py-3 num-cell">{row.recalculatedPercentage.toFixed(2)}%</td>
+                <td className="px-4 py-3">{probabilityExplanation(row)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export function ProbabilityAnalysis({ rows: dataRows, official }: { rows: DeveloperResponse[]; official: OfficialWorkbookData }) {
   const rows = useMemo(() => buildDatasetProbabilities(dataRows), [dataRows]);
   const referenceRows = official.probabilities;
+  const simpleRows = rows.filter((row) => probabilityType(row.event) === "simple");
+  const jointRows = rows.filter((row) => probabilityType(row.event) === "joint");
+  const conditionalRows = rows.filter((row) => probabilityType(row.event) === "conditional");
   const invalidExcel = referenceRows.filter((row) => row.warning?.includes("Probabilidad Excel")).length;
   const salaryHigh = rows.find((row) => row.event === "P(D)");
   const salaryHighExperienced = rows.find((row) => row.event === "P(D | E)");
@@ -25,7 +63,7 @@ export function ProbabilityAnalysis({ rows: dataRows, official }: { rows: Develo
 
   return (
     <>
-      <section className="app-card p-5">
+      <section className="app-card-hero p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Probabilidades</h2>
@@ -41,45 +79,29 @@ export function ProbabilityAnalysis({ rows: dataRows, official }: { rows: Develo
         <h3 className="text-base font-bold text-slate-950 dark:text-white">Eventos estadísticos</h3>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {events.map(([symbol, description]) => (
-            <article key={symbol} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-ink-700/70">
-              <p className="text-xl font-black text-teal-700 dark:text-teal-300">{symbol}</p>
+            <article key={symbol} className="rounded-2xl border accent-border accent-soft p-4 dark:border-slate-700 dark:bg-slate-800">
+              <p className="text-xl font-black accent-text">{symbol}</p>
               <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-        <section className="app-card p-5">
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
-            <table className="min-w-[1280px] divide-y divide-slate-200 text-sm dark:divide-slate-700">
-              <thead className="table-head">
-                <tr>
-                  {["Evento", "Tipo", "Fórmula", "Numerador", "Denominador", "Decimal", "%", "Interpretación", "Validación"].map((header) => (
-                    <th key={header} className="px-4 py-3 font-bold">{header}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-ink-800">
-                {rows.map((row) => (
-                  <tr key={row.event} className={row.warning ? "bg-amber-50/70 dark:bg-amber-500/10" : ""}>
-                    <td className="px-4 py-3 font-semibold">{row.event}</td>
-                    <td className="px-4 py-3 capitalize">{probabilityType(row.event)}</td>
-                    <td className="px-4 py-3 font-mono text-xs">{row.formula}</td>
-                    <td className="px-4 py-3">{row.numerator.toLocaleString("es-PA")}</td>
-                    <td className="px-4 py-3">{row.denominator.toLocaleString("es-PA")}</td>
-                    <td className="px-4 py-3">{row.recalculatedProbability.toFixed(4)}</td>
-                    <td className="px-4 py-3">{row.recalculatedPercentage.toFixed(2)}%</td>
-                    <td className="px-4 py-3">{probabilityExplanation(row)}</td>
-                    <td className="px-4 py-3">{row.warning ?? "OK"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+      <div className="grid gap-5 xl:grid-cols-[1fr_0.9fr]">
+        <div className="grid gap-5">
+          <ProbabilityRowsTable title="Probabilidades simples" badge="marginales" rows={simpleRows} />
+          <ProbabilityRowsTable title="Probabilidades conjuntas" badge="intersecciones" rows={jointRows} />
+          <ProbabilityRowsTable title="Probabilidades condicionales" badge="condicionales" rows={conditionalRows} />
+        </div>
 
-        <BarChartCard title="Probabilidades recalculadas" data={rows.map((row) => ({ name: row.event, value: row.recalculatedPercentage }))} />
+        <BarChartCard
+          title="Probabilidades recalculadas"
+          data={rows.map((row) => ({ name: row.event, value: row.recalculatedPercentage, fullName: row.definition || row.event }))}
+          multiColor
+          topN="all"
+          showPercent={false}
+          valueFormatter={(value) => `${value.toFixed(2)}%`}
+        />
       </div>
 
       {salaryHigh && salaryHighExperienced && salaryComparison !== null ? (
@@ -106,23 +128,23 @@ export function ProbabilityAnalysis({ rows: dataRows, official }: { rows: Develo
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-bold text-slate-950 dark:text-white">Referencia histórica del Excel</h3>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Se conserva para validación; no controla el cálculo principal.</p>
+            <p className="mt-1 card-subtitle">Se conserva para validacion; no controla el calculo principal.</p>
           </div>
           <span className="accent-pill">historical_reference</span>
         </div>
         <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
           <table className="min-w-[860px] divide-y divide-slate-200 text-sm dark:divide-slate-700">
             <thead className="table-head">
-              <tr>{["Evento", "Numerador", "Denominador", "B/C", "%", "Validación"].map((header) => <th key={header} className="px-4 py-3 font-bold">{header}</th>)}</tr>
+              <tr>{["Evento", "Numerador", "Denominador", "B/C", "%", "Validacion"].map((header, index) => <th key={header} className={`px-4 py-3 font-bold ${index >= 1 && index <= 4 ? "num-cell" : "text-left"}`}>{header}</th>)}</tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-ink-800">
+            <tbody className="table-body">
               {referenceRows.map((row) => (
                 <tr key={row.event} className={row.warning ? "bg-amber-50/70 dark:bg-amber-500/10" : ""}>
                   <td className="px-4 py-3 font-semibold">{row.event}</td>
-                  <td className="px-4 py-3">{row.numerator.toLocaleString("es-PA")}</td>
-                  <td className="px-4 py-3">{row.denominator.toLocaleString("es-PA")}</td>
-                  <td className="px-4 py-3">{row.recalculatedProbability.toFixed(4)}</td>
-                  <td className="px-4 py-3">{row.recalculatedPercentage.toFixed(2)}%</td>
+                  <td className="px-4 py-3 num-cell">{row.numerator.toLocaleString("es-PA")}</td>
+                  <td className="px-4 py-3 num-cell">{row.denominator.toLocaleString("es-PA")}</td>
+                  <td className="px-4 py-3 num-cell">{row.recalculatedProbability.toFixed(4)}</td>
+                  <td className="px-4 py-3 num-cell">{row.recalculatedPercentage.toFixed(2)}%</td>
                   <td className="px-4 py-3">{row.warning ?? "OK"}</td>
                 </tr>
               ))}

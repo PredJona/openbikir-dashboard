@@ -234,3 +234,32 @@ src/pages/TechnicalSheet.tsx
 ## 15. Estado actual
 
 La aplicacion esta configurada para usar `sample_500` como fuente principal visible. El dataset completo limpio queda documentado como insumo reproducible no usado por la UI activa.
+
+## 16. Checklist visual y responsive
+
+Antes de cerrar cambios visuales del dashboard, revisar manualmente:
+
+| Página | Criterios de aceptación visual |
+|---|---|
+| Dashboard | KPIs legibles, gráficos con etiquetas no superpuestas y tabla de datos con scroll interno. |
+| Base de datos | Filtros, paginación y tabla ancha sin romper el ancho de pantalla. |
+| Frecuencias | Variables con muchas categorías usan barras horizontales o Top N + Otros; tooltip conserva etiqueta completa. |
+| Medidas descriptivas | Histograma, boxplot y tabla de medidas mantienen altura suficiente en laptop y móvil. |
+| Comparaciones salariales | Selector Top 5 / Top 10 / Todos funciona; mediana es la métrica principal; grupos pequeños muestran cautela. |
+| Regresión y correlación | Scatter ocupa ancho amplio, puntos no saturan la vista, recta de regresión visible y ecuación en formato `ŷ = a + bx`. |
+| Probabilidades | Eventos simples, conjuntos, condicionales y referencia histórica están separados visualmente; tablas usan scroll horizontal. |
+| Ficha técnica | Tarjetas y tablas no quedan comprimidas en móvil. |
+| Configuración | Densidad cómoda aumenta espacio visual; densidad compacta no rompe etiquetas ni tablas. |
+
+Viewports mínimos:
+
+- Laptop/escritorio: ancho igual o mayor a 1280 px.
+- Tablet: ancho aproximado 768 px.
+- Móvil: ancho aproximado 390 px.
+
+Verificaciones globales:
+
+- No modificar `useWorkbookData`, loaders, normalización ni fórmulas estadísticas durante mejoras visuales.
+- Confirmar que la fuente activa visible sigue siendo `Muestra_limpia_500` con scope `sample_500`.
+- Confirmar dark mode en tooltips, tablas y tarjetas.
+- Confirmar que no aparece lenguaje causal nuevo en comparaciones o regresión.

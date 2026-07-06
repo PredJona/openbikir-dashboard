@@ -36,7 +36,7 @@ export function DescriptiveStats({ rows, official }: { rows: DeveloperResponse[]
       buildFrequencyTable(
         numeric.map((value) => String(value)),
         ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
-      ).map((row) => ({ name: row.category, value: row.absolute })),
+      ).map((row) => ({ name: row.category, value: row.absolute, percentage: row.percentage })),
     [numeric],
   );
   const officialRow = official.descriptives.find((item) => item.variable === variable.sourceColumn);
@@ -45,11 +45,11 @@ export function DescriptiveStats({ rows, official }: { rows: DeveloperResponse[]
 
   return (
     <>
-      <section className="app-card p-5">
+      <section className="app-card-hero p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-950 dark:text-white">Medidas descriptivas</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Las medidas se activan según el tipo de variable y alcance disponible.</p>
+            <p className="mt-1 card-subtitle">Las medidas se activan segun el tipo de variable y alcance disponible.</p>
           </div>
           <select className="control" value={variableId} onChange={(event) => setVariableId(event.target.value as DeveloperVariableId)}>
             {VARIABLES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
@@ -93,7 +93,7 @@ export function DescriptiveStats({ rows, official }: { rows: DeveloperResponse[]
 
       {showSatisfactionDistribution ? (
         <section className="grid gap-5 xl:grid-cols-2">
-          <BarChartCard title="Distribución de satisfacción laboral" data={satisfactionDistribution} />
+          <BarChartCard title="Distribucion de satisfaccion laboral" data={satisfactionDistribution} multiColor topN="all" />
           <section className="app-card p-5">
             <p className="muted-label">Lectura de escala</p>
             <h3 className="mt-1 text-base font-bold text-slate-950 dark:text-white">Satisfacción laboral 0-10</h3>

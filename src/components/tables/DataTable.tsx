@@ -10,20 +10,23 @@ import {
 } from "@tanstack/react-table";
 import { Download, RotateCcw, Search } from "lucide-react";
 import type { DeveloperResponse } from "../../types/developer";
+import { translateCategory } from "../../lib/categoryLabels";
 
 const columns: ColumnDef<DeveloperResponse>[] = [
   { accessorKey: "responseId", header: "ID" },
-  { accessorKey: "country", header: "País" },
-  { accessorKey: "remoteWork", header: "Modalidad" },
+  { accessorKey: "country", header: "País", cell: ({ getValue }) => translateCategory(String(getValue() ?? "")) },
+  { accessorKey: "remoteWork", header: "Modalidad", cell: ({ getValue }) => translateCategory(String(getValue() ?? "")) },
   { accessorKey: "devType", header: "Perfil" },
   { accessorKey: "industry", header: "Industria" },
-  { accessorKey: "aiSelect", header: "IA" },
+  { accessorKey: "aiSelect", header: "IA", cell: ({ getValue }) => translateCategory(String(getValue() ?? "")) },
   { accessorKey: "yearsCodeProNum", header: "Experiencia" },
   { accessorKey: "convertedCompYearly", header: "Salario USD" },
   { accessorKey: "convertedCompYearlyP99", header: "Salario <= P99" },
   { accessorKey: "jobSat", header: "JobSat" },
   { accessorKey: "age", header: "Edad" },
 ];
+
+const numericColumns = new Set(["yearsCodeProNum", "convertedCompYearly", "convertedCompYearlyP99", "jobSat"]);
 
 function unique(rows: DeveloperResponse[], key: keyof DeveloperResponse): string[] {
   return [...new Set(rows.map((row) => String(row[key] ?? "")).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
@@ -96,7 +99,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-bold text-slate-950 dark:text-white">Muestra activa normalizada</h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{filtered.length} registros visibles de {rows.length}</p>
+          <p className="mt-1 card-subtitle">{filtered.length} registros visibles de {rows.length}; los campos vacios corresponden a respuestas faltantes.</p>
         </div>
         <div className="flex gap-2">
           <button type="button" className="soft-button" onClick={() => downloadCsv(filtered)}>
@@ -115,15 +118,15 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
         </label>
         <select className="control" value={country} onChange={(event) => setCountry(event.target.value)}>
           <option value="all">País</option>
-          {unique(rows, "country").map((item) => <option key={item}>{item}</option>)}
+          {unique(rows, "country").map((item) => <option key={item} value={item}>{translateCategory(item)}</option>)}
         </select>
         <select className="control" value={remoteWork} onChange={(event) => setRemoteWork(event.target.value)}>
           <option value="all">Modalidad</option>
-          {unique(rows, "remoteWork").map((item) => <option key={item}>{item}</option>)}
+          {unique(rows, "remoteWork").map((item) => <option key={item} value={item}>{translateCategory(item)}</option>)}
         </select>
         <select className="control" value={aiSelect} onChange={(event) => setAiSelect(event.target.value)}>
           <option value="all">Adopción IA</option>
-          {unique(rows, "aiSelect").map((item) => <option key={item}>{item}</option>)}
+          {unique(rows, "aiSelect").map((item) => <option key={item} value={item}>{translateCategory(item)}</option>)}
         </select>
         <select className="control" value={age} onChange={(event) => setAge(event.target.value)}>
           <option value="all">Edad</option>
@@ -137,7 +140,7 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>
                 {group.headers.map((header) => (
-                  <th key={header.id} className="px-4 py-3 font-bold">
+                  <th key={header.id} className={`px-4 py-3 font-bold ${numericColumns.has(header.column.id) ? "num-cell" : "text-left"}`}>
                     <button type="button" onClick={header.column.getToggleSortingHandler()} className="flex items-center gap-1">
                       {flexRender(header.column.columnDef.header, header.getContext())}
                       <span>{header.column.getIsSorted() === "asc" ? "↑" : header.column.getIsSorted() === "desc" ? "↓" : ""}</span>
@@ -147,11 +150,11 @@ export function DataTable({ rows, compact = false }: { rows: DeveloperResponse[]
               </tr>
             ))}
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-ink-800">
+          <tbody className="table-body">
             {table.getRowModel().rows.map((row) => (
               <tr key={row.id} className={row.original.warnings.length ? "bg-amber-50/70 dark:bg-amber-500/10" : ""}>
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="px-4 py-3 text-slate-700 dark:text-slate-200">
+                  <td key={cell.id} className={`px-4 py-3 text-slate-700 dark:text-slate-200 ${numericColumns.has(cell.column.id) ? "num-cell" : ""}`}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}

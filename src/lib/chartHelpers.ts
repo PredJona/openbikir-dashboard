@@ -12,6 +12,101 @@ export const CHART_COLORS = [
   "var(--chart-8)",
 ];
 
+export interface ChartLayoutDecision {
+  orientation: "vertical" | "horizontal";
+  topN: number | "all";
+  tickMaxChars: number;
+  tickMaxLines: number;
+  minHeight: number;
+  yAxisWidth: number;
+}
+
+export interface ChartDisplayRow {
+  name: string;
+  value: number;
+  percentage?: number;
+  color?: string;
+  fullName?: string;
+}
+
+export function truncateLabel(label: string, maxLength = 18): string {
+  const normalized = String(label ?? "").replace(/\s+/g, " ").trim();
+  if (maxLength <= 3 || normalized.length <= maxLength) return normalized;
+  return `${normalized.slice(0, maxLength - 3).trimEnd()}...`;
+}
+
+export function wrapLabel(label: string, maxCharsPerLine = 12, maxLines = 2): string[] {
+  const words = String(label ?? "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  if (!words.length) return [""];
+
+  const lines: string[] = [];
+  let current = "";
+
+  words.forEach((word) => {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length <= maxCharsPerLine) {
+      current = next;
+      return;
+    }
+    if (current) lines.push(current);
+    current = word.length > maxCharsPerLine ? truncateLabel(word, maxCharsPerLine) : word;
+  });
+
+  if (current) lines.push(current);
+  if (lines.length <= maxLines) return lines;
+
+  const visible = lines.slice(0, maxLines);
+  visible[maxLines - 1] = truncateLabel(`${visible[maxLines - 1]} ${lines[maxLines] ?? ""}`, maxCharsPerLine);
+  return visible;
+}
+
+export function formatAxisLabel(label: string): string {
+  return truncateLabel(String(label ?? "").replace(/\s+/g, " ").trim(), 18);
+}
+
+export function getChartLayoutByCardinality(categories: string[]): ChartLayoutDecision {
+  const clean = categories.map((item) => String(item ?? "").trim()).filter(Boolean);
+  const longest = clean.reduce((max, item) => Math.max(max, item.length), 0);
+  const hasLongLabels = longest > 18;
+  const hasManyCategories = clean.length > 8;
+  const orientation = hasLongLabels || hasManyCategories ? "horizontal" : "vertical";
+  const topN = clean.length > 10 ? 8 : "all";
+
+  return {
+    orientation,
+    topN,
+    tickMaxChars: orientation === "horizontal" ? 24 : 12,
+    tickMaxLines: orientation === "horizontal" ? 2 : 2,
+    minHeight: orientation === "horizontal" ? Math.max(320, Math.min(620, clean.length * 36 + 96)) : 320,
+    yAxisWidth: orientation === "horizontal" ? Math.min(220, Math.max(116, longest * 6 + 28)) : 48,
+  };
+}
+
+export function groupTopNWithOther<T extends ChartDisplayRow>(
+  rows: T[],
+  topN: number | "all" = "all",
+  otherLabel = "Otros",
+): Array<T | ChartDisplayRow> {
+  if (topN === "all" || rows.length <= topN) return rows;
+  const head = rows.slice(0, topN);
+  const tail = rows.slice(topN);
+  const otherValue = tail.reduce((total, row) => total + row.value, 0);
+  const otherPercentage = tail.some((row) => row.percentage !== undefined)
+    ? tail.reduce((total, row) => total + (row.percentage ?? 0), 0)
+    : undefined;
+
+  return [
+    ...head,
+    {
+      name: otherLabel,
+      fullName: tail.map((row) => row.fullName ?? row.name).join(", "),
+      value: otherValue,
+      percentage: otherPercentage,
+      color: "var(--chart-7)",
+    },
+  ];
+}
+
 export function chartSuitability(variable: VariableDefinition, chartType: ChartType): string | null {
   if (variable.recommendedCharts.includes(chartType)) return null;
   if (variable.kind === "nominal") {

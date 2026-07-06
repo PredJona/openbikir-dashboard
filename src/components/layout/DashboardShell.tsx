@@ -38,11 +38,11 @@ export function DashboardShell({
   const transition = preferences.animations ? { duration: 0.24 } : { duration: 0 };
 
   return (
-    <div className="app-shell min-h-screen text-slate-900 dark:text-slate-100">
+    <div className={`app-shell density-${preferences.density} min-h-screen text-slate-900 dark:text-slate-100`}>
       {menuOpen ? <button className="fixed inset-0 z-30 bg-slate-950/30 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Cerrar menú" /> : null}
       <div className="flex">
         <Sidebar activePage={activePage} onChangePage={onChangePage} open={menuOpen} onClose={() => setMenuOpen(false)} totalRows={totalRows} sourceType={sourceType} />
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 max-w-full flex-1 overflow-x-hidden">
           <Header
             activePage={activePage}
             sourceName={sourceName}
@@ -62,7 +62,7 @@ export function DashboardShell({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: preferences.animations ? -8 : 0 }}
               transition={transition}
-              className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${preferences.density === "compact" ? "space-y-4" : "space-y-6"}`}
+              className={`mx-auto w-full max-w-7xl min-w-0 px-4 py-6 sm:px-6 ${preferences.density === "compact" ? "space-y-4" : "space-y-6"}`}
             >
               {children}
             </motion.div>
