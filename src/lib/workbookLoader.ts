@@ -53,7 +53,7 @@ function validateSheets(workbook: XLSX.WorkBook) {
 }
 
 function parseMetadata(rows: SheetRows): WorkbookMetadata {
-  const title = normalizeText(rows[4]?.[0]).replace(/^Tema:\s*/i, "") || "StackDev Stats Dashboard";
+  const title = normalizeText(rows[4]?.[0]).replace(/^Tema:\s*/i, "") || "OpenByKir Dashboard";
   const source = normalizeText(rows[5]?.[0]).replace(/^Fuente:\s*/i, "");
   const notes = rows
     .slice(9)

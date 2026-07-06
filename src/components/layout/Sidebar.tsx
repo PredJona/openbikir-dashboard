@@ -58,7 +58,7 @@ export function Sidebar({ activePage, onChangePage, open, onClose, totalRows, so
           <BarChart3 className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-sm font-bold text-slate-950 dark:text-white">StackDev Stats</p>
+          <p className="text-sm font-bold text-slate-950 dark:text-white">OpenByKir</p>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Dashboard TIC</p>
         </div>
       </div>
